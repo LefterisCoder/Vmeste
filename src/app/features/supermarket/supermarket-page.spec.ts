@@ -17,6 +17,7 @@ class FakeRepository implements SupermarketRepository {
   readonly add = vi.fn(async () => undefined);
   readonly addForRecipe = vi.fn(async () => undefined);
   readonly setTicked = vi.fn(async () => undefined);
+  readonly setAmount = vi.fn(async () => undefined);
   readonly remove = vi.fn(async () => undefined);
   onChange(listener: () => void): () => void {
     this.notify = listener;
@@ -122,6 +123,23 @@ describe('SupermarketPage', () => {
     await page.click(page.input('Yogurt'));
     expect(page.input('Yogurt').checked).toBe(false);
     expect(page.text).toContain('That didn’t save.');
+  });
+
+  it('buys more or less of an item', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    await page.click(page.button('More: Lemons'));
+    expect(repository.setAmount).toHaveBeenLastCalledWith('lemons', { value: 4, unit: null });
+    await page.click(page.button('Less: Lemons'));
+    expect(repository.setAmount).toHaveBeenLastCalledWith('lemons', { value: 2, unit: null });
+    // One onion cannot become less, and feta is in the basket already.
+    expect(() => page.button('Less: Onion')).toThrow();
+    expect(() => page.button('More: Feta')).toThrow();
+  });
+
+  it('removes one item', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    await page.click(page.button('Remove Lemons'));
+    expect(repository.remove).toHaveBeenCalledExactlyOnceWith(['lemons']);
   });
 
   it('removes exactly the ticked items', async () => {

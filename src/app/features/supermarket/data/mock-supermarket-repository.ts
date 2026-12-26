@@ -1,4 +1,5 @@
 import { inject, Service, signal } from '@angular/core';
+import { Amount } from '../../../core/amounts/amount';
 import { newId } from '../../../core/ids/new-id';
 import { Listeners } from '../../../core/listeners/listeners';
 import { mockLatency } from '../../../core/mock/mock-support';
@@ -45,6 +46,10 @@ export class MockSupermarketRepository implements SupermarketRepository {
 
   async setTicked(id: string, ticked: boolean): Promise<void> {
     this.#change({ kind: 'tick', id, ticked });
+  }
+
+  async setAmount(id: string, amount: Amount): Promise<void> {
+    this.#change({ kind: 'amount', id, amount });
   }
 
   async remove(ids: readonly string[]): Promise<void> {

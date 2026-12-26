@@ -89,6 +89,10 @@ export class SupabaseSupermarketRepository implements SupermarketRepository {
     this.#change({ kind: 'tick', id, ticked });
   }
 
+  async setAmount(id: string, amount: Amount): Promise<void> {
+    this.#change({ kind: 'amount', id, amount });
+  }
+
   async remove(ids: readonly string[]): Promise<void> {
     this.#change({ kind: 'remove', ids });
   }
@@ -186,6 +190,12 @@ export class SupabaseSupermarketRepository implements SupermarketRepository {
         return;
       case 'tick':
         await table.update({ ticked: change.ticked }).eq('id', change.id).throwOnError();
+        return;
+      case 'amount':
+        await table
+          .update({ amount_value: change.amount.value, amount_unit: change.amount.unit })
+          .eq('id', change.id)
+          .throwOnError();
         return;
       case 'remove':
         await table.delete().in('id', change.ids).throwOnError();

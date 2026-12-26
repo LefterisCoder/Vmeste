@@ -129,6 +129,15 @@ describe('SupabaseSupermarketRepository', () => {
     expect(changesSent()).toMatchObject([{ body: { name, aisle: 'dairy' } }]);
   });
 
+  it('sends a new amount', async () => {
+    const repository = await open();
+    await repository.setAmount('milk', { value: 2, unit: 'liter' });
+    await vi.waitFor(() => expect(repository.waiting()).toBe(0));
+    expect(changesSent()).toMatchObject([
+      { path: 'shopping_items?id=eq.milk', body: { amount_value: 2, amount_unit: 'liter' } },
+    ]);
+  });
+
   it('sends the same change again with the same id when the answer got lost', async () => {
     const repository = await open();
     status = ({ method }) => (method === 'POST' ? 500 : 200);

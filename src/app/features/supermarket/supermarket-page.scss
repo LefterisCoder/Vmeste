@@ -139,19 +139,72 @@ ul {
   list-style: none;
 }
 
-.row {
+/* Closes the gap that a removed item leaves. */
+li {
   display: grid;
+  grid-template-rows: 1fr;
+}
+
+.leaving {
+  animation: collapse 0.2s ease-out forwards;
+}
+
+@keyframes collapse {
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+/* As wide as the page, so that a swiped row slides off the edge. */
+app-swipe-to-remove {
+  min-width: 0;
+  min-height: 0;
+  margin-inline: calc(-1 * var(--space-page));
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-inline: var(--space-page);
+  border-bottom: 1px solid var(--color-line);
+}
+
+label {
+  display: grid;
+  flex: 1;
   grid-template-areas:
-    'check name amount person'
-    'check recipe amount person';
-  grid-template-columns: auto 1fr auto auto;
+    'check name'
+    'check recipe';
+  grid-template-columns: auto 1fr;
   align-items: center;
   align-content: center;
   column-gap: 0.75rem;
+  min-width: 0;
   min-height: 3.125rem;
   padding: 0.375rem 0;
-  border-bottom: 1px solid var(--color-line);
   cursor: pointer;
+}
+
+.quantity {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  app-haptic-button {
+    width: 2.75rem;
+    height: 3rem;
+    border-radius: var(--radius-field);
+  }
+
+  app-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0.3125rem;
+    border-radius: 50%;
+    background: var(--color-selected);
+  }
 }
 
 .checkbox {
@@ -176,15 +229,10 @@ ul {
 }
 
 .amount {
-  grid-area: amount;
   color: var(--color-muted);
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-app-person-mark {
-  grid-area: person;
 }
 
 /* Muted text rather than transparency, which would drop below the AA contrast. */

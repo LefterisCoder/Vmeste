@@ -26,6 +26,14 @@ describe('applyChange', () => {
     expect(apply(add)).toMatchObject([{ name: SOUP.name, aisle: 'cupboard', recipe: null }]);
   });
 
+  it('changes the amount of one item', () => {
+    const amount = { value: 6, unit: null };
+    const [first, ...others] = SAMPLE_SHOPPING_ITEMS;
+    const change = { kind: 'amount', id: first.id, amount } as const;
+    expect(applyChange(SAMPLE_SHOPPING_ITEMS, change)).toEqual([{ ...first, amount }, ...others]);
+    expect(apply(change)).toEqual([]);
+  });
+
   it('does not bring back an item that is gone', () => {
     expect(apply({ kind: 'tick', id: 'gone', ticked: true })).toEqual([]);
   });

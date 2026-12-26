@@ -73,30 +73,56 @@
         <h2 [id]="'aisle-' + group.id">{{ group.name }}</h2>
         <ul>
           @for (item of group.items; track item.id) {
-            <li>
-              <label class="row" [class.ticked]="item.ticked">
-                <input
-                  #checkbox
-                  type="checkbox"
-                  class="checkbox"
-                  [checked]="item.ticked"
-                  (change)="tick(item.id, checkbox)"
-                />
-                <span class="name">
-                  <span class="text">{{ item.name }}</span>
-                  @if (item.waiting) {
-                    <app-icon class="not-sent" name="waiting" />
-                    <span class="visually-hidden">{{ i18n.translate('supermarket.notSent') }}</span>
-                  }
-                </span>
-                @if (item.recipe) {
-                  <span class="recipe">{{ item.recipe }}</span>
-                }
-                @if (item.amount) {
-                  <span class="amount">{{ item.amount }}</span>
-                }
-                <app-person-mark [people]="item.addedBy" [label]="item.addedByLabel" />
-              </label>
+            <li animate.leave="leaving">
+              <app-swipe-to-remove
+                [text]="i18n.translate('supermarket.remove')"
+                [label]="i18n.translate('supermarket.removeItem', { name: item.name })"
+                (removed)="remove(item.id)"
+              >
+                <div class="row" [class.ticked]="item.ticked">
+                  <label>
+                    <input
+                      #checkbox
+                      type="checkbox"
+                      class="checkbox"
+                      [checked]="item.ticked"
+                      (change)="tick(item.id, checkbox)"
+                    />
+                    <span class="name">
+                      <span class="text">{{ item.name }}</span>
+                      @if (item.waiting) {
+                        <app-icon class="not-sent" name="waiting" />
+                        <span class="visually-hidden">{{
+                          i18n.translate('supermarket.notSent')
+                        }}</span>
+                      }
+                    </span>
+                    @if (item.recipe) {
+                      <span class="recipe">{{ item.recipe }}</span>
+                    }
+                  </label>
+                  <div class="quantity">
+                    @if (item.less; as less) {
+                      <app-haptic-button
+                        [label]="i18n.translate('supermarket.less', { name: item.name })"
+                        (pressed)="setAmount(item.id, less)"
+                      >
+                        <app-icon name="less" />
+                      </app-haptic-button>
+                    }
+                    <span class="amount" aria-live="polite">{{ item.amount }}</span>
+                    @if (item.more; as more) {
+                      <app-haptic-button
+                        [label]="i18n.translate('supermarket.more', { name: item.name })"
+                        (pressed)="setAmount(item.id, more)"
+                      >
+                        <app-icon name="add" />
+                      </app-haptic-button>
+                    }
+                  </div>
+                  <app-person-mark [people]="item.addedBy" [label]="item.addedByLabel" />
+                </div>
+              </app-swipe-to-remove>
             </li>
           }
         </ul>

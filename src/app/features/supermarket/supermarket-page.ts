@@ -1,16 +1,20 @@
 import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { form, FormField, FormRoot, maxLength } from '@angular/forms/signals';
+import { Amount } from '../../core/amounts/amount';
 import { I18n } from '../../core/i18n/i18n';
 import type { TranslationKey } from '../../core/i18n/translations/en';
 import { People } from '../../core/people/people';
+import { HapticButton } from '../../shared/haptics/haptic-button';
 import { Icon } from '../../shared/icon/icon';
 import { liveResource } from '../../shared/live-resource/live-resource';
 import { LoadError } from '../../shared/load-error/load-error';
 import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
 import { PersonMark } from '../../shared/person-mark/person-mark';
+import { SwipeToRemove } from '../../shared/swipe-to-remove/swipe-to-remove';
 import { Aisle, ShoppingItem } from './data/shopping-item';
 import { SUPERMARKET_REPOSITORY } from './data/supermarket-repository';
 import { groupByAisle } from './group-by-aisle';
+import { lessOf, moreOf } from './change-amount';
 import { findProduct, Product, suggestProducts } from './products';
 
 const AISLE_NAMES: Readonly<Record<Aisle, TranslationKey>> = {
@@ -30,7 +34,16 @@ const MAX_NAME_LENGTH = 80;
 
 @Component({
   selector: 'app-supermarket-page',
-  imports: [FormField, FormRoot, Icon, LoadError, OfflineNotice, PersonMark],
+  imports: [
+    FormField,
+    FormRoot,
+    HapticButton,
+    Icon,
+    LoadError,
+    OfflineNotice,
+    PersonMark,
+    SwipeToRemove,
+  ],
   templateUrl: './supermarket-page.html',
   styleUrl: './supermarket-page.scss',
 })
@@ -95,6 +108,9 @@ export class SupermarketPage {
             })
           : null,
         amount: item.amount && this.i18n.amount(item.amount),
+        // What is in the basket already keeps its amount.
+        more: item.ticked ? undefined : moreOf(item.amount),
+        less: item.ticked ? undefined : lessOf(item.amount),
         addedBy: [item.addedBy],
         addedByLabel: this.i18n.translate('supermarket.addedBy', {
           name: this.#people.nameOf(item.addedBy),
@@ -122,6 +138,14 @@ export class SupermarketPage {
     if (!(await this.#save(() => this.#repository.setTicked(id, ticked)))) {
       checkbox.checked = !ticked;
     }
+  }
+
+  protected async setAmount(id: string, amount: Amount): Promise<void> {
+    await this.#save(() => this.#repository.setAmount(id, amount));
+  }
+
+  protected async remove(id: string): Promise<void> {
+    await this.#save(() => this.#repository.remove([id]));
   }
 
   protected async removeTicked(): Promise<void> {

@@ -9,6 +9,7 @@ const ICON_PATHS = {
   settings:
     'M4 7h9M19 7h1M4 17h1M11 17h9M18.6 7a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0M10.6 17a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0',
   add: 'M12 5v14M5 12h14',
+  less: 'M5 12h14',
   back: 'M15 5l-7 7 7 7',
   close: 'M6 6l12 12M18 6L6 18',
   share: 'M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2',

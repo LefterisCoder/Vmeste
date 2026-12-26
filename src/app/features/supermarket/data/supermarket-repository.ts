@@ -1,4 +1,5 @@
 import { inject, InjectionToken, Signal } from '@angular/core';
+import { Amount } from '../../../core/amounts/amount';
 import { Backend } from '../../../core/backend/backend';
 import { MockSupermarketRepository } from './mock-supermarket-repository';
 import { SupabaseSupermarketRepository } from './supabase-supermarket-repository';
@@ -25,6 +26,7 @@ export interface SupermarketRepository {
     ingredients: readonly RecipeIngredient[],
   ): Promise<void>;
   setTicked(id: string, ticked: boolean): Promise<void>;
+  setAmount(id: string, amount: Amount): Promise<void>;
   /**
    * Removes exactly these items. Naming them keeps one that the other person ticked meanwhile,
    * even when the change is only sent later.

@@ -1,0 +1,49 @@
+:host {
+  --button-width: 6.5rem;
+
+  position: relative;
+  display: block;
+  overflow: hidden;
+  /* Up and down still scrolls the page. Sideways is ours. */
+  touch-action: pan-y;
+}
+
+:host(.uncovered) {
+  background: var(--color-error);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  background: var(--color-surface);
+  transition: transform 0.2s ease-out;
+}
+
+:host(.swiping) {
+  user-select: none;
+
+  .content {
+    transition: none;
+  }
+}
+
+app-haptic-button {
+  --focus-color: var(--color-surface);
+
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--button-width);
+  background: var(--color-error);
+  color: var(--color-surface);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.text {
+  transition: transform 0.15s ease-out;
+}
+
+/* On an iPhone this is the only sign that letting go now removes the row. */
+:host(.will-remove) .text {
+  transform: scale(1.25);
+}

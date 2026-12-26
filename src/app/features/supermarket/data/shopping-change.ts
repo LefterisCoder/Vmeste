@@ -1,3 +1,4 @@
+import type { Amount } from '../../../core/amounts/amount';
 import type { PersonId } from '../../../core/people/people';
 import { Aisle, RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
 
@@ -17,6 +18,7 @@ export type ShoppingChange =
       readonly by: PersonId;
     }
   | { readonly kind: 'tick'; readonly id: string; readonly ticked: boolean }
+  | { readonly kind: 'amount'; readonly id: string; readonly amount: Amount }
   | { readonly kind: 'remove'; readonly ids: readonly string[] };
 
 export interface NewIngredient extends RecipeIngredient {
@@ -55,6 +57,10 @@ export function applyChange(
         item.id === change.id && item.ticked !== change.ticked
           ? { ...item, ticked: change.ticked }
           : item,
+      );
+    case 'amount':
+      return items.map((item) =>
+        item.id === change.id ? { ...item, amount: change.amount } : item,
       );
     case 'remove':
       return items.filter(({ id }) => !change.ids.includes(id));
