@@ -49,7 +49,6 @@ export const el: Translations = {
   'amount.teaspoon': '{{ count }} κ.γ.',
 
   'food.title': 'Τι θα φάμε;',
-  'food.week': 'Η εβδομάδα μας',
   'food.search': 'Ψάξε φαγητό',
   'food.filter': 'Εμφάνιση',
   'food.all': 'Όλα',
@@ -65,6 +64,24 @@ export const el: Translations = {
   'food.loading': 'Φορτώνουν οι συνταγές',
   'food.error': 'Δεν φορτώθηκαν οι συνταγές.',
   'food.stale': 'Δεν ήρθαν οι νέες συνταγές. Βλέπεις τις τελευταίες που έχουμε.',
+
+  'dinner.title': 'Απόψε',
+  'dinner.yes': 'Ναι, το θέλω',
+  'dinner.no': 'Όχι απόψε',
+  'dinner.how':
+    'Σύρε δεξιά για ναι, αριστερά για όχι. Όταν θέλετε και οι δύο ένα πιάτο, εμφανίζεται εδώ.',
+  'dinner.back': 'Ένα πίσω',
+  'dinner.matches': 'Το θέλετε και οι δύο',
+  'dinner.match': 'Θέλετε και οι δύο: {{ recipe }}!',
+  'dinner.eat': 'Αυτό θα φάμε απόψε',
+  'dinner.eatRecipe': 'Απόψε θα φάμε: {{ recipe }}',
+  'dinner.planned': 'Το αποψινό φαγητό',
+  'dinner.week': 'Πρόσθεσε τα υλικά στην εβδομάδα μας',
+  'dinner.done': 'Αυτά ήταν όλα για σήμερα.',
+  'dinner.error': 'Δεν μπορέσαμε να φορτώσουμε τα αποψινά πιάτα.',
+  'dinner.stale':
+    'Δεν μπορέσαμε να φέρουμε τις τελευταίες ψήφους. Αυτές είναι οι τελευταίες που έχουμε.',
+  'dinner.loading': 'Φόρτωση των αποψινών πιάτων',
 
   'week.title': 'Η εβδομάδα μας',
   'week.today': 'Σήμερα',

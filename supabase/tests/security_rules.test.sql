@@ -223,6 +223,20 @@ select isnt_empty($$ delete from planned_meals where date = '2026-12-29' returni
 select throws_ok($$ insert into planned_meals (date, recipe_id) values ('2026-12-30', '') $$, '23514', null,
   'a planned day has a recipe');
 
+-- Tonight -----------------------------------------------------------------------------------
+select lives_ok($$ insert into dinner_votes (date, recipe_id, wanted) values ('2026-12-28', 'soup', true) $$, 'B votes');
+select lives_ok($$ insert into dinner_votes (date, recipe_id, wanted) values ('2026-12-28', 'soup', true)
+  on conflict (date, person, recipe_id) do update
+  set date = excluded.date, recipe_id = excluded.recipe_id, wanted = excluded.wanted $$, 'B can send a vote again');
+select throws_ok($$ insert into dinner_votes (date, person, recipe_id, wanted) values ('2026-12-28', 'a', 'soup', true) $$,
+  '42501', null, 'B cannot vote as A');
+select pg_temp.sign_in('a');
+select isnt_empty($$ select 1 from dinner_votes where person = 'b' and wanted $$, 'A sees what B wants');
+select is_empty($$ update dinner_votes set wanted = false returning recipe_id $$, 'A cannot change a vote of B');
+select is_empty($$ delete from dinner_votes returning recipe_id $$, 'A cannot take back a vote of B');
+select throws_ok($$ update dinner_votes set person = 'a' $$, '42501', null, 'or make it their own');
+select pg_temp.sign_in('b');
+
 -- Likes and profiles ------------------------------------------------------------------------
 select lives_ok($$ insert into recipe_likes (recipe_id) values ('soup') $$, 'B likes a recipe');
 select throws_ok($$ insert into recipe_likes (person, recipe_id) values ('a', 'soup') $$, '42501', null,
@@ -236,11 +250,13 @@ select pg_temp.sign_in('c');
 select is((select count(*) from profiles) + (select count(*) from daily_steps)
   + (select count(*) from shopping_items) + (select count(*) from wishes)
   + (select count(*) from recipe_likes) + (select count(*) from purchases)
-  + (select count(*) from often_bought) + (select count(*) from planned_meals) + (select count(*) from steps_connections), 0::bigint,
+  + (select count(*) from often_bought) + (select count(*) from planned_meals) + (select count(*) from dinner_votes)
+  + (select count(*) from steps_connections), 0::bigint,
   'a stranger sees nothing');
 select throws_ok($$ insert into shopping_items (name) values ('"Spam"') $$, null, null, 'a stranger adds nothing');
 select throws_ok($$ insert into wishes (name, owner) values ('Spam', 'a') $$, null, null, 'not even a wish');
 select throws_ok($$ insert into planned_meals (date, recipe_id) values ('2027-01-01', 'spam') $$, '42501', null, 'or a meal');
+select throws_ok($$ insert into dinner_votes (date, recipe_id, wanted) values ('2027-01-01', 'spam', true) $$, null, null, 'a stranger has no vote');
 select is_empty($$ update planned_meals set recipe_id = 'spam' returning date $$, 'a stranger changes no plan');
 select throws_ok($$ select correct_steps('2026-12-25', 1) $$, null, null, 'or steps');
 select throws_ok($$ insert into profiles values

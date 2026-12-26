@@ -4,7 +4,7 @@ import { titleKey } from './core/i18n/translated-title-strategy';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'steps' },
-  // Before the recipes, so that food/week is not taken for one.
+  // Before the recipes, so that food/week and food/tonight are not taken for one.
   {
     path: '',
     component: TabLayout,
@@ -19,6 +19,12 @@ export const routes: Routes = [
         path: 'food',
         title: titleKey('nav.food'),
         loadComponent: () => import('./features/food/food-page/food-page').then((m) => m.FoodPage),
+      },
+      {
+        path: 'food/tonight',
+        title: titleKey('dinner.title'),
+        loadComponent: () =>
+          import('./features/food/tonight-page/tonight-page').then((m) => m.TonightPage),
       },
       {
         path: 'food/week',

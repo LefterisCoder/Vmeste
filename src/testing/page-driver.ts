@@ -12,6 +12,13 @@ export function stubDialog(): void {
   };
 }
 
+/** jsdom has no animations and no media queries. Animations end at once. */
+export function stubAnimate(): void {
+  HTMLElement.prototype.animate = () =>
+    ({ finished: Promise.resolve(), cancel: () => undefined }) as unknown as Animation;
+  window.matchMedia = () => ({ matches: false }) as MediaQueryList;
+}
+
 /** Uses a page the way a person does: by the names of its buttons and fields. */
 export class PageDriver {
   private constructor(readonly fixture: ComponentFixture<unknown>) {}

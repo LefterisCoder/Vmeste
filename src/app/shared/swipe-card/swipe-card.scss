@@ -1,0 +1,30 @@
+:host {
+  position: relative;
+  display: block;
+  /* Up and down still scrolls the page. Sideways is ours. */
+  touch-action: pan-y;
+  user-select: none;
+  transition: transform 0.2s ease-out;
+}
+
+:host(.swiping) {
+  transition: none;
+}
+
+.stamp {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-weight: 700;
+
+  &.yes {
+    right: auto;
+    left: 1rem;
+    background: var(--color-accent);
+  }
+}

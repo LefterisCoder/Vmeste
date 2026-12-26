@@ -46,6 +46,43 @@ export type Database = {
           },
         ];
       };
+      dinner_votes: {
+        Row: {
+          date: string;
+          person: string;
+          recipe_id: string;
+          wanted: boolean;
+        };
+        ComputedFields: never;
+        Insert: {
+          date: string;
+          person?: string;
+          recipe_id: string;
+          wanted: boolean;
+        };
+        Update: {
+          date?: string;
+          person?: string;
+          recipe_id?: string;
+          wanted?: boolean;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'dinner_votes_person_fkey';
+            columns: ['person'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['person'];
+          },
+          {
+            foreignKeyName: 'dinner_votes_person_fkey';
+            columns: ['person'];
+            isOneToOne: false;
+            referencedRelation: 'steps_connections';
+            referencedColumns: ['person'];
+          },
+        ];
+      };
       planned_meals: {
         Row: {
           added: boolean;

@@ -45,6 +45,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - Load data that both phones can change with `liveResource()`. It shows what the phone saved, reloads on changes and keeps the last value when a load fails.
 - To add a recipe, add an entry to a file in `features/food/data/recipes` and a drawing to `public/dishes`. Every text is needed in all three languages, and amounts must survive rounding to quarters.
 - The supermarket page suggests every recipe ingredient and `features/supermarket/data/everyday-products.ts`. A new aisle also needs a migration, applied before the app is deployed: the database refuses aisles it does not know.
+- "Tonight" keeps one vote per person, day and recipe in `dinner_votes`. A recipe that both want is a match, which can be put in the week plan.
 - "Our week" keeps one recipe per day in `planned_meals`. `added` says whether its ingredients are on the list, so that two phones never add them twice. Changing the recipe resets it.
 - "Buy again" shows the view `often_bought`. A database trigger fills `purchases` when an item is ticked, and forgets it when it is unticked.
 - Recipe amounts are for one person. Format them with `I18n.amount()` after `scaleAmount()`.

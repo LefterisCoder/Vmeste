@@ -49,7 +49,6 @@ export const ru: Translations = {
   'amount.teaspoon': '{{ count }} ч. л.',
 
   'food.title': 'Что будем есть?',
-  'food.week': 'Наша неделя',
   'food.search': 'Найти блюдо',
   'food.filter': 'Показать',
   'food.all': 'Все',
@@ -65,6 +64,23 @@ export const ru: Translations = {
   'food.loading': 'Загружаем рецепты',
   'food.error': 'Не удалось загрузить рецепты.',
   'food.stale': 'Не удалось получить новые рецепты. Показаны последние сохранённые.',
+
+  'dinner.title': 'Ужин сегодня',
+  'dinner.yes': 'Да, хочу',
+  'dinner.no': 'Не сегодня',
+  'dinner.how':
+    'Смахни вправо, если да, и влево, если нет. Когда вы оба хотите одно блюдо, оно появится здесь.',
+  'dinner.back': 'На одно назад',
+  'dinner.matches': 'Хотите вы оба',
+  'dinner.match': 'Вы оба хотите: {{ recipe }}!',
+  'dinner.eat': 'Едим это сегодня',
+  'dinner.eatRecipe': 'Едим сегодня: {{ recipe }}',
+  'dinner.planned': 'Сегодняшний ужин',
+  'dinner.week': 'Добавить продукты в «Нашей неделе»',
+  'dinner.done': 'На сегодня это всё.',
+  'dinner.error': 'Не удалось загрузить блюда на сегодня.',
+  'dinner.stale': 'Не удалось получить последние голоса. Показаны последние сохранённые.',
+  'dinner.loading': 'Загружаем блюда на сегодня',
 
   'week.title': 'Наша неделя',
   'week.today': 'Сегодня',
