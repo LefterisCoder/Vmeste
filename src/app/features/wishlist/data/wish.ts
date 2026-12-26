@@ -8,9 +8,18 @@ export interface NewWish {
   /** Whole cents, so totals never pick up rounding errors. Null when nobody knows the price. */
   readonly priceCents: number | null;
   readonly note: string;
+  /** Where it was found. */
+  readonly link: string | null;
   readonly owner: WishOwner;
   /** Hidden from the other person. */
   readonly surprise: boolean;
+}
+
+/** What the page of a shop says about a product. */
+export interface Product {
+  readonly name: string | null;
+  /** Null when the page doesn't say, or not in euros. */
+  readonly priceCents: number | null;
 }
 
 /** Only the edited fields, so an edit never undoes what the other phone changed meanwhile. */

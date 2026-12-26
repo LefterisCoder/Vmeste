@@ -2,6 +2,7 @@ import {
   afterNextRender,
   Component,
   computed,
+  effect,
   ElementRef,
   inject,
   Injector,
@@ -18,16 +19,23 @@ import { saveFailedMessage } from '../../../shared/connectivity/save-failed-mess
 import { BottomSheet } from '../../../shared/bottom-sheet/bottom-sheet';
 import { NewWish, Wish, WishChanges, WishOwner } from '../data/wish';
 import { WISHLIST_REPOSITORY } from '../data/wishlist-repository';
+import { parseLink } from '../parse-link';
 import { parsePrice } from '../parse-price';
 
 interface WishForm {
   readonly name: string;
   readonly price: string;
   readonly note: string;
+  readonly link: string;
   readonly owner: WishOwner;
   readonly surprise: boolean;
 }
 
+type LookUpStatus =
+  'wishlist.lookingUp' | 'wishlist.lookedUp' | 'wishlist.noPrice' | 'wishlist.notReadable';
+
+/** Long enough to finish typing. A pasted link hardly notices it. */
+const LOOK_UP_DELAY_MS = 400;
 const MAX_NAME_LENGTH = 80;
 const MAX_NOTE_LENGTH = 200;
 
@@ -59,6 +67,7 @@ export class WishSheet {
   protected readonly confirmingDelete = signal(false);
   protected readonly deleting = signal(false);
   protected readonly deleteFailed = signal(false);
+  protected readonly lookUpStatus = signal<LookUpStatus | null>(null);
   protected readonly wishName = computed(() => this.i18n.pick(this.wish()?.name ?? ''));
   protected readonly title = computed(() =>
     this.wish()
@@ -75,6 +84,7 @@ export class WishSheet {
       name: this.wishName(),
       price: wish?.priceCents == null ? '' : this.i18n.editableEuros(wish.priceCents),
       note: this.i18n.pick(wish?.note ?? ''),
+      link: wish?.link ?? '',
       owner: wish?.owner ?? 'both',
       surprise: wish?.surprise ?? false,
     };
@@ -88,6 +98,9 @@ export class WishSheet {
       validate(path.price, ({ value }) =>
         value().trim() && parsePrice(value()) === null ? { kind: 'price' } : undefined,
       );
+      validate(path.link, ({ value }) =>
+        value().trim() && !parseLink(value()) ? { kind: 'link' } : undefined,
+      );
       maxLength(path.note, MAX_NOTE_LENGTH);
     },
     {
@@ -97,7 +110,9 @@ export class WishSheet {
           return undefined;
         },
         onInvalid: (field) =>
-          (field.name().invalid() ? field.name() : field.price()).focusBoundControl(),
+          [field.link(), field.name(), field.price()]
+            .find((control) => control.invalid())
+            ?.focusBoundControl(),
       },
     },
   );
@@ -107,6 +122,26 @@ export class WishSheet {
     ...this.#people.profiles().map(({ id, displayName }) => ({ id, name: displayName })),
   ]);
   protected readonly otherName = computed(() => this.#people.nameOf(this.#people.otherPerson()));
+
+  readonly #link = computed(() => parseLink(this.#model().link));
+  /** What the last link filled in, which the next one may replace. Typed text always stays. */
+  readonly #filled = new Map<'name' | 'price', string>();
+
+  constructor() {
+    effect((onCleanup) => {
+      const link = this.#link();
+      this.lookUpStatus.set(null);
+      if (!link || link === this.wish()?.link) {
+        return;
+      }
+      let outdated = false;
+      const timer = setTimeout(() => void this.#lookUp(link, () => outdated), LOOK_UP_DELAY_MS);
+      onCleanup(() => {
+        outdated = true;
+        clearTimeout(timer);
+      });
+    });
+  }
 
   protected cancel(): void {
     this.sheet().close();
@@ -138,6 +173,30 @@ export class WishSheet {
     this.deleted.emit();
   }
 
+  async #lookUp(link: string, isOutdated: () => boolean): Promise<void> {
+    this.lookUpStatus.set('wishlist.lookingUp');
+    const { name, priceCents } = await this.#repository
+      .lookUp(link)
+      .catch(() => ({ name: null, priceCents: null }));
+    if (isOutdated()) {
+      return;
+    }
+    const price = priceCents === null ? '' : this.i18n.editableEuros(priceCents);
+    this.#fillIn('name', name ?? '');
+    this.#fillIn('price', price);
+    this.lookUpStatus.set(
+      price ? 'wishlist.lookedUp' : name ? 'wishlist.noPrice' : 'wishlist.notReadable',
+    );
+  }
+
+  #fillIn(field: 'name' | 'price', text: string): void {
+    const current = this.#model()[field];
+    if (!current.trim() || current === this.#filled.get(field)) {
+      this.#model.update((model) => ({ ...model, [field]: text }));
+      this.#filled.set(field, text);
+    }
+  }
+
   async #save(value: WishForm): Promise<void> {
     const wish = this.wish();
     this.saveFailed.set(false);
@@ -166,11 +225,12 @@ export class WishSheet {
   }
 }
 
-function toNewWish({ name, price, note, owner, surprise }: WishForm): NewWish {
+function toNewWish({ name, price, note, link, owner, surprise }: WishForm): NewWish {
   return {
     name: name.trim(),
     priceCents: parsePrice(price),
     note: note.trim(),
+    link: parseLink(link),
     owner,
     surprise,
   };
@@ -181,6 +241,7 @@ function changedFields(before: NewWish, after: NewWish): WishChanges {
     ...(after.name !== before.name && { name: after.name }),
     ...(after.priceCents !== before.priceCents && { priceCents: after.priceCents }),
     ...(after.note !== before.note && { note: after.note }),
+    ...(after.link !== before.link && { link: after.link }),
     ...(after.owner !== before.owner && { owner: after.owner }),
     ...(after.surprise !== before.surprise && { surprise: after.surprise }),
   };

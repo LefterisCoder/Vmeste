@@ -4,7 +4,7 @@ import { LiveUpdates } from '../../../core/backend/live-updates';
 import { SavedData } from '../../../core/offline/saved-data';
 import { newId } from '../../../core/ids/new-id';
 import type { PersonId } from '../../../core/people/people';
-import { NewWish, Wish, WishChanges, WishOwner } from './wish';
+import { NewWish, Product, Wish, WishChanges, WishOwner } from './wish';
 import type { WishlistRepository } from './wishlist-repository';
 
 /** Nothing here filters surprises: the database never sends the other person's. */
@@ -18,7 +18,7 @@ export class SupabaseWishlistRepository implements WishlistRepository {
     const { data } = await this.#backend.client
       .from('wishes')
       .select(
-        'id, name, priceCents:price_cents, note, owner, surprise, createdBy:created_by, bought',
+        'id, name, priceCents:price_cents, note, link, owner, surprise, createdBy:created_by, bought',
       )
       .order('created_at', { ascending: false })
       .order('id')
@@ -61,6 +61,16 @@ export class SupabaseWishlistRepository implements WishlistRepository {
   async setBought(id: string, bought: boolean): Promise<void> {
     await this.#backend.client.from('wishes').update({ bought }).eq('id', id).throwOnError();
     this.#live.changed('wishes');
+  }
+
+  async lookUp(link: string): Promise<Product> {
+    const { data, error } = await this.#backend.client.functions.invoke<Product>('product', {
+      body: { link },
+    });
+    if (!data) {
+      throw error ?? new Error('No answer');
+    }
+    return data;
   }
 
   onChange(listener: () => void): () => void {

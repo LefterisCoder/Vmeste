@@ -73,7 +73,7 @@
         <h2 [id]="'aisle-' + group.id">{{ group.name }}</h2>
         <ul>
           @for (item of group.items; track item.id) {
-            <li animate.leave="leaving">
+            <li class="removable" animate.leave="leaving">
               <app-swipe-to-remove
                 [text]="i18n.translate('supermarket.remove')"
                 [label]="i18n.translate('supermarket.removeItem', { name: item.name })"

@@ -4,7 +4,7 @@ import { Listeners } from '../../../core/listeners/listeners';
 import { mockLatency } from '../../../core/mock/mock-support';
 import { People } from '../../../core/people/people';
 import { SAMPLE_WISHES } from './sample-wishes';
-import { NewWish, Wish, WishChanges } from './wish';
+import { NewWish, Product, Wish, WishChanges } from './wish';
 import type { WishlistRepository } from './wishlist-repository';
 
 /**
@@ -49,6 +49,11 @@ export class MockWishlistRepository implements WishlistRepository {
 
   async setBought(id: string, bought: boolean): Promise<void> {
     this.#change(this.#wishes.map((wish) => (wish.id === id ? { ...wish, bought } : wish)));
+  }
+
+  async lookUp(): Promise<Product> {
+    await mockLatency();
+    return { name: 'Coffee machine', priceCents: 149_90 };
   }
 
   onChange(listener: () => void): () => void {

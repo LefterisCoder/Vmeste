@@ -23,6 +23,35 @@
   } @else {
     <form [formRoot]="form">
       <div class="field">
+        <label for="wish-link">
+          {{ i18n.translate('wishlist.link') }}
+          <span class="field-hint">({{ i18n.translate('wishlist.optional') }})</span>
+        </label>
+        <input
+          id="wish-link"
+          type="text"
+          inputmode="url"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          [placeholder]="i18n.translate('wishlist.linkHint')"
+          aria-describedby="wish-link-error wish-link-status"
+          [attr.aria-invalid]="form.link().touched() && form.link().invalid()"
+          [formField]="form.link"
+        />
+        <p id="wish-link-error" class="field-error" role="alert">
+          @if (form.link().touched() && form.link().invalid()) {
+            {{ i18n.translate('wishlist.linkInvalid') }}
+          }
+        </p>
+        <p id="wish-link-status" class="link-status" role="status">
+          @if (lookUpStatus(); as status) {
+            {{ i18n.translate(status) }}
+          }
+        </p>
+      </div>
+
+      <div class="field">
         <label for="wish-name">{{ i18n.translate('wishlist.name') }}</label>
         <input
           id="wish-name"

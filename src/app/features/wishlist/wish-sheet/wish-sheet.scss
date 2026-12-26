@@ -17,6 +17,16 @@ legend {
   font-weight: 600;
 }
 
+/* Always there, so the fields below don't move when the text comes and goes. */
+.link-status {
+  min-height: 1.25rem;
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
 .chip {
   position: relative;
   background: var(--color-selected);

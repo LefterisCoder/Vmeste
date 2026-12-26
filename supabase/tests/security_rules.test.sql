@@ -57,8 +57,9 @@ delete from realtime.messages;
 select pg_temp.sign_in('a');
 select lives_ok($$ insert into wishes (id, name, owner, surprise, price_cents) values
   ('10000000-0000-4000-8000-000000000002', 'Secret', 'b', true, 4500) $$, 'A adds a surprise');
-select lives_ok($$ update wishes set name = 'Bigger secret', bought = true
+select lives_ok($$ update wishes set name = 'Bigger secret', bought = true, link = 'https://shop.gr/secret'
   where id = '10000000-0000-4000-8000-000000000002' $$, 'A changes the surprise');
+select throws_ok($$ update wishes set link = 'javascript:alert(1)' $$, '23514', null, 'a link is a web address');
 select is((select count(*) from wishes)::int, 2, 'A sees both');
 reset role;
 select is(pg_temp.pings(), 'person:a wishes, person:a wishes', 'only A hears about the surprise');
@@ -67,6 +68,7 @@ select is(pg_temp.pings(), 'person:a wishes, person:a wishes', 'only A hears abo
 select pg_temp.sign_in('b');
 select is((select string_agg(name, ',') from wishes), 'Visible', 'B sees only the normal wish');
 select is((select coalesce(sum(price_cents), 0) from wishes)::int, 0, 'totals do not give it away');
+select is((select count(link) from wishes)::int, 0, 'and neither do links');
 select is_empty($$ update wishes set bought = false
   where id = '10000000-0000-4000-8000-000000000002' returning id $$, 'B cannot change it');
 select is_empty($$ delete from wishes

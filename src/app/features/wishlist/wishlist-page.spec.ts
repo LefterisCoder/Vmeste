@@ -3,7 +3,7 @@ import { PageDriver, stubDialog } from '../../../testing/page-driver';
 import { I18n } from '../../core/i18n/i18n';
 import { provideI18n } from '../../core/i18n/provide-i18n';
 import { SAMPLE_WISHES } from './data/sample-wishes';
-import { Wish } from './data/wish';
+import { Product, Wish } from './data/wish';
 import { WISHLIST_REPOSITORY, WishlistRepository } from './data/wishlist-repository';
 import { WishlistPage } from './wishlist-page';
 
@@ -15,6 +15,10 @@ class FakeRepository implements WishlistRepository {
   readonly add = vi.fn(async () => undefined);
   readonly update = vi.fn(async () => undefined);
   readonly delete = vi.fn(async () => undefined);
+  readonly lookUp = vi.fn(async (): Promise<Product> => ({
+    name: 'Tent for two',
+    priceCents: 89_90,
+  }));
   readonly setBought = vi.fn(async () => undefined);
   onChange(listener: () => void): () => void {
     this.notify = listener;
@@ -36,7 +40,7 @@ describe('WishlistPage', () => {
 
   it('shows each wish and what is still to buy', async () => {
     const page = await PageDriver.open(WishlistPage);
-    expect(page.text).toContain('Air fryer For the kitchen €120');
+    expect(page.text).toContain('Air fryer For the kitchen example.com €120');
     expect(page.text).toContain('Silver earrings Hidden from Olena €45');
     // 120 + 95 + 60 + 80 + 45. The lamp for 35 is already bought.
     expect(page.text).toContain('Still to buy €400');
@@ -76,6 +80,7 @@ describe('WishlistPage', () => {
       name: 'Tent',
       priceCents: 8990,
       note: 'Green',
+      link: null,
       owner: 'b',
       surprise: true,
     });
@@ -155,20 +160,114 @@ describe('WishlistPage', () => {
   it('deletes a wish only after asking', async () => {
     const page = await PageDriver.open(WishlistPage);
     await page.click(page.button('Edit Air fryer'));
-    await page.click(page.button('Delete'));
+    const deleteButton = () =>
+      [...page.element.querySelectorAll<HTMLButtonElement>('dialog button')].find(
+        ({ textContent }) => textContent.trim() === 'Delete',
+      ) ?? page.button('No delete button in the sheet');
+    await page.click(deleteButton());
     expect(page.text).toContain('Delete Air fryer?');
     await page.click(page.button('Keep it'));
     expect(page.input('What is it?').value).toBe('Air fryer');
     expect(repository.delete).not.toHaveBeenCalled();
 
-    await page.click(page.button('Delete'));
+    await page.click(deleteButton());
     repository.delete.mockRejectedValueOnce(new Error('offline'));
-    await page.click(page.button('Delete'));
+    await page.click(deleteButton());
     expect(page.text).toContain('That didn’t delete.');
 
-    await page.click(page.button('Delete'));
+    await page.click(deleteButton());
     expect(repository.delete).toHaveBeenLastCalledWith('air-fryer');
     expect(page.element.querySelector('dialog')).toBeNull();
+  });
+
+  it('deletes a wish from its row, and keeps it when that fails', async () => {
+    const page = await PageDriver.open(WishlistPage);
+    const row = () => page.button('Delete Air fryer').closest('li');
+    repository.delete.mockRejectedValueOnce(new Error('offline'));
+    await page.click(page.button('Delete Air fryer'));
+    expect(page.text).toContain('That didn’t delete.');
+    expect(row()?.classList).not.toContain('leaving');
+
+    await page.click(page.button('Delete Air fryer'));
+    expect(repository.delete).toHaveBeenLastCalledWith('air-fryer');
+    expect(page.text).not.toContain('That didn’t delete.');
+    expect(row()?.classList).toContain('leaving');
+  });
+
+  it('links to the shop', async () => {
+    const page = await PageDriver.open(WishlistPage);
+    const link = page.element.querySelector('a');
+    expect(link?.textContent).toBe('example.com');
+    expect(link?.href).toBe('https://www.example.com/air-fryer');
+    expect(link?.rel).toContain('noopener');
+  });
+
+  describe('with the link of a shop', () => {
+    const lookedUp = async (page: PageDriver, link: string) => {
+      await page.type('Link', link);
+      await new Promise((resolve) => setTimeout(resolve, 450));
+      await page.settle();
+    };
+
+    it('fills in the name and the price', async () => {
+      const page = await PageDriver.open(WishlistPage);
+      await page.click(page.button('Add something'));
+      await lookedUp(page, 'Look! https://shop.gr/tent');
+      expect(repository.lookUp).toHaveBeenCalledExactlyOnceWith('https://shop.gr/tent');
+      expect(page.input('What is it?').value).toBe('Tent for two');
+      expect(page.input('Price in euros').value).toBe('89.90');
+      expect(page.text).toContain('Filled in from the shop.');
+
+      await page.click(page.button('Add to wishlist'));
+      expect(repository.add).toHaveBeenCalledWith(
+        expect.objectContaining({
+          name: 'Tent for two',
+          priceCents: 89_90,
+          link: 'https://shop.gr/tent',
+        }),
+      );
+    });
+
+    it('never replaces typed text, but does replace what an earlier link filled in', async () => {
+      const page = await PageDriver.open(WishlistPage);
+      await page.click(page.button('Add something'));
+      await page.type('What is it?', 'Our tent');
+      await lookedUp(page, 'https://shop.gr/tent');
+      expect(page.input('What is it?').value).toBe('Our tent');
+
+      repository.lookUp.mockResolvedValueOnce({ name: 'Lamp', priceCents: null });
+      await lookedUp(page, 'https://shop.gr/lamp');
+      expect(page.input('What is it?').value).toBe('Our tent');
+      expect(page.input('Price in euros').value).toBe('');
+      expect(page.text).toContain('We couldn’t find the price.');
+    });
+
+    it('still saves the link when the shop cannot be read', async () => {
+      repository.lookUp.mockRejectedValueOnce(new Error('offline'));
+      const page = await PageDriver.open(WishlistPage);
+      await page.click(page.button('Add something'));
+      await lookedUp(page, 'shop.gr/tent');
+      expect(page.text).toContain('This shop doesn’t let us read it.');
+      await page.type('What is it?', 'Tent');
+      await page.click(page.button('Add to wishlist'));
+      expect(repository.add).toHaveBeenCalledWith(
+        expect.objectContaining({ name: 'Tent', priceCents: null, link: 'https://shop.gr/tent' }),
+      );
+    });
+
+    it('asks for a real link, and looks nothing up for one that was saved before', async () => {
+      const page = await PageDriver.open(WishlistPage);
+      await page.click(page.button('Edit Air fryer'));
+      await page.settle();
+      expect(repository.lookUp).not.toHaveBeenCalled();
+      await page.type('Link', 'a red lamp');
+      await page.click(page.button('Save'));
+      expect(page.text).toContain('This doesn’t look like a link.');
+      expect(repository.update).not.toHaveBeenCalled();
+      await page.type('Link', '');
+      await page.click(page.button('Save'));
+      expect(repository.update).toHaveBeenCalledExactlyOnceWith('air-fryer', { link: null });
+    });
   });
 
   it('has empty, error and outdated states', async () => {

@@ -92,7 +92,7 @@ form {
   }
 }
 
-/* With a signal a change is sent within moments, so don't flash these. */
+/* With a signal a change is sent within moments, so don't flash these or move the list. */
 .waiting,
 .not-sent {
   animation: appear 0s 1.5s backwards;
@@ -100,6 +100,11 @@ form {
 
 @keyframes appear {
   from {
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
     visibility: hidden;
   }
 }
@@ -139,30 +144,6 @@ ul {
   list-style: none;
 }
 
-/* Closes the gap that a removed item leaves. */
-li {
-  display: grid;
-  grid-template-rows: 1fr;
-}
-
-.leaving {
-  animation: collapse 0.2s ease-out forwards;
-}
-
-@keyframes collapse {
-  to {
-    grid-template-rows: 0fr;
-    opacity: 0;
-  }
-}
-
-/* As wide as the page, so that a swiped row slides off the edge. */
-app-swipe-to-remove {
-  min-width: 0;
-  min-height: 0;
-  margin-inline: calc(-1 * var(--space-page));
-}
-
 .row {
   display: flex;
   gap: 0.5rem;
@@ -193,7 +174,7 @@ label {
   align-items: center;
 
   app-haptic-button {
-    width: 2.75rem;
+    width: var(--touch-target);
     height: 3rem;
     border-radius: var(--radius-field);
   }
@@ -233,6 +214,20 @@ label {
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* Keeps the room of a missing button or number, so that names don't wrap when they come and go. */
+.quantity .amount {
+  min-width: 1.5rem;
+  text-align: center;
+
+  &:first-child {
+    margin-left: var(--touch-target);
+  }
+
+  &:last-child {
+    margin-right: var(--touch-target);
+  }
 }
 
 /* Muted text rather than transparency, which would drop below the AA contrast. */

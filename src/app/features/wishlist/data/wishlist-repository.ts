@@ -2,7 +2,7 @@ import { inject, InjectionToken } from '@angular/core';
 import { Backend } from '../../../core/backend/backend';
 import { MockWishlistRepository } from './mock-wishlist-repository';
 import { SupabaseWishlistRepository } from './supabase-wishlist-repository';
-import { NewWish, Wish, WishChanges } from './wish';
+import { NewWish, Product, Wish, WishChanges } from './wish';
 
 export interface WishlistRepository {
   /**
@@ -21,6 +21,8 @@ export interface WishlistRepository {
   /** Also succeeds when the other phone has already deleted it. */
   delete(id: string): Promise<void>;
   setBought(id: string, bought: boolean): Promise<void>;
+  /** Reads the page of a shop. Many shops don't allow that, and then little or nothing is known. */
+  lookUp(link: string): Promise<Product>;
   /**
    * Calls `listener` after any visible change, from either phone. A surprise by the other
    * person must stay silent. Returns a function that stops it.

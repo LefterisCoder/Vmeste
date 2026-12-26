@@ -64,6 +64,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - `Account` decides whether the screens open. An account without a row in `profiles` has no access.
 - Face ID is a passkey (`FaceId`). It shows only when the phone supports it and passkeys are on in the Supabase dashboard. Passkeys belong to one web address, so set the relying party to the final one and keep it.
 - Steps arrive through the Edge Function `supabase/functions/steps`, which only passes them to `record_steps()`. Keep the rules in that database function, where they are tested. `docs/steps-shortcut.md` explains the Shortcut.
+- The Edge Function `supabase/functions/product` reads the name and price behind a shop's link. It opens only public addresses (`safe-link.ts`). `src/testing/product-function.spec.ts` tests it.
 
 ## Without a signal
 

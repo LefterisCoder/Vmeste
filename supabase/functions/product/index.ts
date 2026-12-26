@@ -1,0 +1,79 @@
+// Reads the name and the price of a product from the link of a shop:
+//   POST, signed in as one of the two people, { "link": "https://…" }
+// A web app cannot open the pages of other sites itself.
+import { loadPage } from './load-page.ts';
+import { nameFromLink, type Product, readProduct } from './read-product.ts';
+import { readLink } from './safe-link.ts';
+
+/** Safe for any site, because a browser never adds the session of the app by itself. */
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers':
+    'authorization, apikey, content-type, x-client-info, x-supabase-api-version',
+  'Access-Control-Allow-Methods': 'POST',
+  'Access-Control-Max-Age': '86400',
+};
+
+Deno.serve(async (request) => {
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: CORS });
+  }
+  if (request.method !== 'POST') {
+    return answer(405, { message: 'Use POST' });
+  }
+  if (!(await isOneOfUs(request))) {
+    return answer(403, { message: 'Only for the people who use Vmeste' });
+  }
+  const link = readLink(await readBody(request));
+  if (!link) {
+    return answer(400, { message: 'Send { "link": "https://…" }' });
+  }
+  return answer(200, await findProduct(link));
+});
+
+async function findProduct(link: URL): Promise<Product> {
+  try {
+    const page = await loadPage(link, resolve);
+    if (page) {
+      return readProduct(page.html, page.url);
+    }
+  } catch (error) {
+    // Not the link: it may be a surprise.
+    console.warn('Could not read a page:', error instanceof Error ? error.name : 'unknown');
+  }
+  return { name: nameFromLink(link), priceCents: null };
+}
+
+/** Asks the database as the caller. Its rules show profiles only to the two people. */
+async function isOneOfUs(request: Request): Promise<boolean> {
+  const authorization = request.headers.get('Authorization');
+  const apikey = request.headers.get('apikey');
+  if (!authorization || !apikey) {
+    return false;
+  }
+  const response = await fetch(
+    `${Deno.env.get('SUPABASE_URL')}/rest/v1/profiles?select=person&limit=1`,
+    { headers: { Authorization: authorization, apikey } },
+  );
+  return response.ok && ((await response.json()) as unknown[]).length === 1;
+}
+
+async function readBody(request: Request): Promise<unknown> {
+  try {
+    return ((await request.json()) as { link?: unknown } | null)?.link;
+  } catch {
+    return null;
+  }
+}
+
+async function resolve(hostname: string): Promise<readonly string[]> {
+  const answers = await Promise.allSettled([
+    Deno.resolveDns(hostname, 'A'),
+    Deno.resolveDns(hostname, 'AAAA'),
+  ]);
+  return answers.flatMap((found) => (found.status === 'fulfilled' ? found.value : []));
+}
+
+function answer(status: number, body: object): Response {
+  return Response.json(body, { status, headers: CORS });
+}

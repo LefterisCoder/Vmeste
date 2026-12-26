@@ -160,6 +160,7 @@ export type Database = {
           created_at: string;
           created_by: string;
           id: string;
+          link: string | null;
           name: string;
           note: string;
           owner: string;
@@ -172,6 +173,7 @@ export type Database = {
           created_at?: string;
           created_by?: string;
           id?: string;
+          link?: string | null;
           name: string;
           note?: string;
           owner: string;
@@ -183,6 +185,7 @@ export type Database = {
           created_at?: string;
           created_by?: string;
           id?: string;
+          link?: string | null;
           name?: string;
           note?: string;
           owner?: string;

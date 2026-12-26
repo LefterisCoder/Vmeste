@@ -30,14 +30,33 @@ describe('SupabaseWishlistRepository', () => {
     await expect(repository.update('x', { name: 'Lamp' })).rejects.toThrow('no longer exists');
   });
 
+  it('asks the server about a link', async () => {
+    const product = { name: 'Lamp', priceCents: 35_00 };
+    const { repository, requests } = await setup(() => ({ body: product }));
+    expect(await repository.lookUp('https://shop.gr/lamp')).toEqual(product);
+    expect(requests[0]).toMatchObject({
+      method: 'POST',
+      path: '/functions/v1/product',
+      body: { link: 'https://shop.gr/lamp' },
+    });
+  });
+
   it('leaves who added it to the database', async () => {
     const { repository, requests } = await setup(() => ({}));
-    await repository.add({ name: 'Lamp', priceCents: 35_00, note: '', owner: 'b', surprise: true });
+    await repository.add({
+      name: 'Lamp',
+      priceCents: 35_00,
+      note: '',
+      link: null,
+      owner: 'b',
+      surprise: true,
+    });
     expect(requests[0].body).toEqual({
       id: expect.stringMatching(/^[\da-f-]{36}$/) as string,
       name: 'Lamp',
       price_cents: 35_00,
       note: '',
+      link: null,
       owner: 'b',
       surprise: true,
     });

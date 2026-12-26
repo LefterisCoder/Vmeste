@@ -50,6 +50,7 @@ ul {
   column-gap: 0.75rem;
   position: relative;
   min-height: 4.75rem;
+  margin-inline: var(--space-page);
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--color-line);
 }
@@ -98,6 +99,19 @@ app-person-mark {
   span {
     display: block;
   }
+}
+
+/* Above the rest of the row, and tall enough for a thumb. */
+.shop {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  max-width: 100%;
+  min-height: var(--touch-target);
+  margin-block: -0.75rem;
+  padding: 0.8125rem 1rem 0.8125rem 0;
+  color: var(--color-accent);
+  font-weight: 500;
 }
 
 .price {
