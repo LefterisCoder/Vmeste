@@ -1,12 +1,12 @@
-/* The coloured top of a tab. It stays in reach while the list below it scrolls. */
+/* The coloured top of a tab, under the bar with our logo. It stays in reach while the list below it scrolls. */
 .page-header {
   position: sticky;
   z-index: 1;
-  top: 0;
+  top: calc(var(--brand-bar-height) + env(safe-area-inset-top));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
-  padding: calc(1.5rem + env(safe-area-inset-top)) var(--space-page) 1.25rem;
+  padding: 1.25rem var(--space-page);
   background: var(--page-tint, var(--color-water));
 }
 
@@ -15,6 +15,13 @@
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.5px;
+}
+
+/* Short phones: more room for the list. */
+@media (max-height: 700px) {
+  .page-header {
+    padding-block: 0.625rem;
+  }
 }
 
 /* Landscape and the smallest phones: the list needs the height more than the header does. */

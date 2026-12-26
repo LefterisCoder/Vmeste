@@ -3,7 +3,7 @@
   flex: 1;
   flex-direction: column;
   gap: 0.75rem;
-  padding: calc(1.5rem + env(safe-area-inset-top)) var(--space-page) 1.25rem;
+  padding: 1.25rem var(--space-page);
   background: var(--color-food);
 }
 

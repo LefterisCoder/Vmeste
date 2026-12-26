@@ -234,18 +234,18 @@ app-load-error {
   border-radius: var(--radius-sheet);
 }
 
-/* The smallest phones: a new match should be in view without scrolling. */
-@media (max-height: 640px) {
+/* Short phones: a new match should be in view without scrolling. */
+@media (max-height: 700px) {
   .card {
-    min-height: 13rem;
+    min-height: 11.5rem;
     padding: 0.75rem 1rem;
 
     img {
-      height: 7rem;
+      height: 5.5rem;
     }
   }
 
   .skeleton {
-    height: 13rem;
+    height: 11.5rem;
   }
 }
