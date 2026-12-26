@@ -65,6 +65,6 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 
 ## Going online
 
-- `docs/deploy.md` explains the hosting. The app may only connect to addresses in `public/_headers`, so add new ones there.
+- `docs/deploy.md` explains the hosting. The app may only connect to addresses in `vercel.json`, so add new ones there.
 - The service worker runs only in production builds. New kinds of files must be listed in `ngsw-config.json` to work offline.
 - Never reload the page without asking. `AppUpdates` offers new versions.
