@@ -6,6 +6,7 @@ import { FaceIdOffer } from './core/account/face-id-offer';
 import { SignInPage } from './core/account/sign-in-page';
 import { I18n } from './core/i18n/i18n';
 import { AppUpdates } from './core/pwa/app-updates';
+import { Reminders } from './core/push/reminders';
 import { UpdateNotice } from './core/pwa/update-notice';
 import { LoadError } from './shared/load-error/load-error';
 
@@ -65,6 +66,13 @@ export class App {
 
   constructor() {
     const injector = inject(Injector);
+    const reminders = inject(Reminders);
+    // Reminders are written on the server, so it has to know the language of this phone.
+    effect(() => {
+      if (this.account.required && this.account.status() === 'signedIn') {
+        void reminders.refresh(this.i18n.language());
+      }
+    });
     // Shopping changes that still wait are sent whichever screen opens first.
     effect(async () => {
       if (this.account.required && this.account.status() === 'signedIn') {

@@ -75,6 +75,23 @@ ul {
   cursor: pointer;
 }
 
+.matches {
+  justify-content: space-between;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+
+  &::after {
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-right: 0.25rem;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    content: '';
+    transform: rotate(45deg);
+  }
+}
+
 .name {
   display: block;
   font-weight: 600;

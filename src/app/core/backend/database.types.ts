@@ -83,6 +83,37 @@ export type Database = {
           },
         ];
       };
+      matches: {
+        Row: {
+          checked_at: string;
+          competition: string;
+          home: boolean;
+          id: string;
+          kickoff: string;
+          opponent: string;
+          time_known: boolean;
+        };
+        ComputedFields: never;
+        Insert: {
+          checked_at?: string;
+          competition: string;
+          home: boolean;
+          id: string;
+          kickoff: string;
+          opponent: string;
+          time_known: boolean;
+        };
+        Update: {
+          checked_at?: string;
+          competition?: string;
+          home?: boolean;
+          id?: string;
+          kickoff?: string;
+          opponent?: string;
+          time_known?: boolean;
+        };
+        Relationships: [];
+      };
       planned_meals: {
         Row: {
           added: boolean;
@@ -142,6 +173,49 @@ export type Database = {
           name?: NonNullable<Json>;
         };
         Relationships: [];
+      };
+      push_subscriptions: {
+        Row: {
+          auth: string;
+          endpoint: string;
+          language: string;
+          p256dh: string;
+          person: string;
+          time_zone: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          auth: string;
+          endpoint: string;
+          language: string;
+          p256dh: string;
+          person?: string;
+          time_zone: string;
+        };
+        Update: {
+          auth?: string;
+          endpoint?: string;
+          language?: string;
+          p256dh?: string;
+          person?: string;
+          time_zone?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'push_subscriptions_person_fkey';
+            columns: ['person'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['person'];
+          },
+          {
+            foreignKeyName: 'push_subscriptions_person_fkey';
+            columns: ['person'];
+            isOneToOne: false;
+            referencedRelation: 'steps_connections';
+            referencedColumns: ['person'];
+          },
+        ];
       };
       recipe_likes: {
         Row: {
@@ -313,9 +387,40 @@ export type Database = {
         Args: { ingredients: Json; recipe: string; title: Json };
         Returns: undefined;
       };
+      claim_reminders: {
+        Args: { at?: string };
+        Returns: {
+          auth: string;
+          competition: string;
+          days_before: number;
+          endpoint: string;
+          home: boolean;
+          kickoff: string;
+          language: string;
+          match_id: string;
+          moved: boolean;
+          opponent: string;
+          p256dh: string;
+          time_known: boolean;
+          time_zone: string;
+        }[];
+      };
       correct_steps: { Args: { day: string; steps: number }; Returns: undefined };
       create_steps_code: { Args: Record<PropertyKey, never>; Returns: string };
+      is_matches_schedule: { Args: { secret: string }; Returns: boolean };
+      push_keys: {
+        Args: { new_private_key?: string; new_public_key?: string };
+        Returns: {
+          private_key: string;
+          public_key: string;
+        }[];
+      };
       record_steps: { Args: { code: string; days: Json }; Returns: string };
+      return_reminder: {
+        Args: { days_before: number; endpoint: string; kickoff: string; match_id: string };
+        Returns: undefined;
+      };
+      save_matches: { Args: { feed: Json }; Returns: number };
     };
     Enums: {
       [_ in never]: never;

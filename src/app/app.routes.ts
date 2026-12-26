@@ -44,6 +44,12 @@ export const routes: Routes = [
           import('./features/wishlist/wishlist-page').then((m) => m.WishlistPage),
       },
       {
+        path: 'matches',
+        title: titleKey('matches.title'),
+        loadComponent: () =>
+          import('./features/matches/matches-page/matches-page').then((m) => m.MatchesPage),
+      },
+      {
         path: 'settings',
         title: titleKey('settings.title'),
         loadComponent: () =>

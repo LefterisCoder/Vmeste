@@ -1,0 +1,44 @@
+<header class="page-header">
+  <a class="back" routerLink="/settings" [attr.aria-label]="i18n.translate('matches.back')">
+    <app-icon name="back" />
+  </a>
+  <h1 class="page-title">{{ i18n.translate('matches.title') }}</h1>
+</header>
+
+<app-offline-notice />
+
+<div class="content">
+  <app-reminders-setting />
+
+  @if (rows(); as matches) {
+    @if (staleSince(); as date) {
+      <p class="stale">{{ i18n.translate('matches.stale', { date }) }}</p>
+    }
+    @if (matches.length > 0) {
+      <p class="about">{{ i18n.translate('matches.about') }}</p>
+    }
+    <ul>
+      @for (match of matches; track match.id) {
+        <li>
+          <span class="day">{{ match.day }}</span>
+          <span class="hours">{{ match.hours }}</span>
+          <span class="teams">{{ match.teams }}</span>
+          <span class="competition">{{ match.competition }}</span>
+        </li>
+      } @empty {
+        <li>{{ i18n.translate('matches.none') }}</li>
+      }
+    </ul>
+    <!-- The terms of the source ask for exactly this text. -->
+    <p class="source" lang="en">Football data provided by the Football-Data.org API</p>
+  } @else if (matches.failed()) {
+    <app-load-error message="matches.error" (retry)="matches.retry()" />
+  } @else {
+    <div role="status">
+      <span class="visually-hidden">{{ i18n.translate('matches.loading') }}</span>
+      @for (row of [1, 2, 3, 4]; track row) {
+        <div class="skeleton"></div>
+      }
+    </div>
+  }
+</div>

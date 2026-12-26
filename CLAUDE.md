@@ -65,6 +65,8 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - Live updates only name the list that changed, on a private channel per person. Don't use Postgres Changes: it announces deleted surprises.
 - After a schema change, generate `core/backend/database.types.ts` again.
 - `Account` decides whether the screens open. An account without a row in `profiles` has no access.
+- Arsenal's matches come from the Edge Function `supabase/functions/matches`, which pg_cron calls every hour. It reads football-data.org (`read-feed.ts`, with the secret `FOOTBALL_DATA_KEY`), whose free plan has no FA Cup or League Cup, and sends the reminders that `claim_reminders()` says are due. Keep those rules in the database function, where they are tested. It makes its own push keys the first time; replacing them turns reminders off on every phone. A new project needs its address in the vault as `project_url`.
+- `Reminders` turns them on for one phone. iPhones only allow that from the Home Screen.
 - Face ID is a passkey (`FaceId`). It shows only when the phone supports it and passkeys are on in the Supabase dashboard. Passkeys belong to one web address, so set the relying party to the final one and keep it.
 - Steps arrive through the Edge Function `supabase/functions/steps`, which only passes them to `record_steps()`. Keep the rules in that database function, where they are tested. `docs/steps-shortcut.md` explains the Shortcut.
 - The Edge Function `supabase/functions/product` reads the name and price behind a shop's link. It opens only public addresses (`safe-link.ts`). `src/testing/product-function.spec.ts` tests it.

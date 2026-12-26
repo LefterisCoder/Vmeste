@@ -4,6 +4,7 @@ import { PageDriver, stubDialog } from '../../../../testing/page-driver';
 import { addDays, LocalDate, toLocalDate } from '../../../core/dates/local-date';
 import { I18n } from '../../../core/i18n/i18n';
 import { provideI18n } from '../../../core/i18n/provide-i18n';
+import { MATCHES_REPOSITORY } from '../../matches/data/matches-repository';
 import { SUPERMARKET_REPOSITORY } from '../../supermarket/data/supermarket-repository';
 import { PlannedMeal } from '../data/planned-meal';
 import { RECIPES_REPOSITORY } from '../data/recipes-repository';
@@ -53,6 +54,13 @@ describe('WeekPage', () => {
             onChange: () => () => undefined,
           },
         },
+        {
+          provide: MATCHES_REPOSITORY,
+          useValue: {
+            load: async () => [{ kickoff: `${addDays(today, 5)}T21:00:00`, timeKnown: true }],
+            saved: () => undefined,
+          },
+        },
         { provide: SUPERMARKET_REPOSITORY, useValue: { load: async () => [], addForRecipe } },
       ],
     });
@@ -61,13 +69,14 @@ describe('WeekPage', () => {
 
   it('shows seven days, starting today', async () => {
     const page = await PageDriver.open(WeekPage);
-    const days = [...page.element.querySelectorAll('.day')].map((day) => day.textContent);
+    const days = [...page.element.querySelectorAll('.day')].map((day) => day.textContent.trim());
     expect(days).toHaveLength(7);
     expect(days[0]).toBe('Today');
     expect(new Set(days).size).toBe(7);
     expect(page.text).toContain('Today Spetzofai 55 min · 730 kcal Ingredients added');
     expect(page.text).toContain('Borscht');
     expect(page.text).toContain('Add ingredients for 1 day');
+    expect(days[5]).toMatch(/day\s+Arsenal 21:00–23:00$/);
   });
 
   it('plans a recipe that is searched for', async () => {

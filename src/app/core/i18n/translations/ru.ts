@@ -260,6 +260,28 @@ export const ru: Translations = {
   'install.add': 'Выбери «На экран „Домой“».',
   'install.open': 'Открой Vmeste оттуда и войди.',
 
+  'matches.title': 'Матчи «Арсенала»',
+  'matches.back': 'Назад к настройкам',
+  'matches.inWeek': '«Арсенал» {{ hours }}',
+  'matches.timeUnknown': 'время пока неизвестно',
+  'matches.about': 'В эти часы мы заняты. Матчей Кубка Англии и Кубка лиги в списке нет.',
+  'matches.none': 'Сейчас нет запланированных матчей.',
+  'matches.loading': 'Загружаем матчи',
+  'matches.error': 'Не удалось загрузить матчи.',
+  'matches.stale': 'Время последний раз проверялось {{ date }}. Оно могло измениться.',
+  'reminders.title': 'Напоминания на этом телефоне',
+  'reminders.about': 'В 10:00: за два дня, за день и в день матча.',
+  'reminders.isOn': 'Напоминания включены.',
+  'reminders.isOff': 'Напоминания выключены.',
+  'reminders.turnOn': 'Включить напоминания',
+  'reminders.turnOff': 'Выключить напоминания',
+  'reminders.denied':
+    'Уведомления для Vmeste запрещены. Разреши их в настройках телефона, в разделе «Уведомления».',
+  'reminders.failed': 'Не получилось. Проверь соединение и попробуй ещё раз.',
+  'reminders.needsInstall':
+    'Сначала добавь Vmeste на экран «Домой». Напоминания работают только оттуда.',
+  'reminders.unsupported': 'Этот браузер не умеет показывать напоминания.',
+
   'settings.title': 'Настройки',
   'settings.back': 'Назад к шагам',
   'settings.language': 'Язык',

@@ -79,6 +79,11 @@ img,
   line-height: 1.35;
 }
 
+.match {
+  color: var(--color-error);
+  white-space: nowrap;
+}
+
 .name {
   grid-area: name;
   min-width: 0;

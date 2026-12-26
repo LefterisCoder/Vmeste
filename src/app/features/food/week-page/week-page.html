@@ -17,7 +17,12 @@
         @if (day.recipe; as recipe) {
           <a [routerLink]="['/food', recipe.id]">
             <img [src]="recipe.image" alt="" width="64" height="64" />
-            <span class="day">{{ day.name }}</span>
+            <span class="day">
+              {{ day.name }}
+              @if (day.match) {
+                <span class="match">{{ day.match }}</span>
+              }
+            </span>
             <span class="name">{{ recipe.name }}</span>
             <span class="details">
               <span>{{ recipe.time }}</span> · <span>{{ recipe.calories }}</span>
@@ -37,7 +42,12 @@
         } @else {
           <button type="button" class="empty" (click)="open(day.date)">
             <span class="plate"><app-icon name="add" /></span>
-            <span class="day">{{ day.name }}</span>
+            <span class="day">
+              {{ day.name }}
+              @if (day.match) {
+                <span class="match">{{ day.match }}</span>
+              }
+            </span>
             <span class="name">{{ i18n.translate('week.choose') }}</span>
           </button>
         }

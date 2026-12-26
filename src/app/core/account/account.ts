@@ -3,6 +3,7 @@ import { inject, Service, signal } from '@angular/core';
 import { Backend, BackendClient } from '../backend/backend';
 import { LiveUpdates } from '../backend/live-updates';
 import { SavedData } from '../offline/saved-data';
+import { Reminders } from '../push/reminders';
 import { People, PersonId, Profile } from '../people/people';
 import { FaceId, wasCancelled } from './face-id';
 
@@ -27,6 +28,7 @@ export class Account {
   readonly #people = inject(People);
   readonly #faceId = inject(FaceId);
   readonly #saved = inject(SavedData);
+  readonly #reminders = inject(Reminders);
   readonly #window = inject(DOCUMENT).defaultView;
   readonly #status = signal<AccountStatus>('starting');
 
@@ -111,6 +113,8 @@ export class Account {
    */
   async signOut(): Promise<void> {
     const { client } = this.#backend;
+    // While the account may still remove this phone. The server also notices it by itself.
+    await this.#reminders.turnOff().catch(() => undefined);
     this.#signingOut = true;
     const { error } = await client.auth.signOut({ scope: 'local' });
     if (error) {

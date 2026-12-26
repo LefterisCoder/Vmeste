@@ -258,6 +258,28 @@ export const en = {
   'install.add': 'Choose “Add to Home Screen”.',
   'install.open': 'Open Vmeste from there and sign in.',
 
+  'matches.title': 'Arsenal matches',
+  'matches.back': 'Back to settings',
+  'matches.inWeek': 'Arsenal {{ hours }}',
+  'matches.timeUnknown': 'time not known yet',
+  'matches.about':
+    'We’re busy during these hours. FA Cup and League Cup matches are not in this list.',
+  'matches.none': 'No matches planned right now.',
+  'matches.loading': 'Loading the matches',
+  'matches.error': 'We couldn’t load the matches.',
+  'matches.stale': 'The times were last checked on {{ date }}. They may have changed.',
+  'reminders.title': 'Reminders on this phone',
+  'reminders.about': 'At 10:00: two days before, the day before and on the day.',
+  'reminders.isOn': 'Reminders are on.',
+  'reminders.isOff': 'Reminders are off.',
+  'reminders.turnOn': 'Turn on reminders',
+  'reminders.turnOff': 'Turn off reminders',
+  'reminders.denied':
+    'Notifications are blocked for Vmeste. Allow them in the settings of the phone, under Notifications.',
+  'reminders.failed': 'That didn’t work. Check your connection and try again.',
+  'reminders.needsInstall': 'Add Vmeste to your Home Screen first. Reminders only work from there.',
+  'reminders.unsupported': 'This browser can’t show reminders.',
+
   'settings.title': 'Settings',
   'settings.back': 'Back to steps',
   'settings.language': 'Language',

@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, resource, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { addDays, LocalDate } from '../../../core/dates/local-date';
 import { Today } from '../../../core/dates/today';
@@ -8,6 +8,8 @@ import { Icon } from '../../../shared/icon/icon';
 import { liveResource } from '../../../shared/live-resource/live-resource';
 import { LoadError } from '../../../shared/load-error/load-error';
 import { OfflineNotice } from '../../../shared/offline-notice/offline-notice';
+import { MATCHES_REPOSITORY } from '../../matches/data/matches-repository';
+import { matchDay, matchHours } from '../../matches/match-hours';
 import { SUPERMARKET_REPOSITORY } from '../../supermarket/data/supermarket-repository';
 import { PlannedMeal } from '../data/planned-meal';
 import { Recipe } from '../data/recipe';
@@ -31,6 +33,7 @@ export class WeekPage {
   readonly #plan = inject(WEEK_PLAN_REPOSITORY);
   readonly #recipes = inject(RECIPES_REPOSITORY);
   readonly #supermarket = inject(SUPERMARKET_REPOSITORY);
+  readonly #matchesRepository = inject(MATCHES_REPOSITORY);
   readonly #sessions = inject(RecipeSessions);
   readonly #today = inject(Today).date;
   protected readonly i18n = inject(I18n);
@@ -47,6 +50,11 @@ export class WeekPage {
     saved: () => this.#recipes.saved(),
     onChange: (listener) => this.#recipes.onChange(listener),
   });
+  readonly #matches = resource({ loader: () => this.#matchesRepository.load() });
+  readonly #knownMatches = computed(
+    () =>
+      (this.#matches.hasValue() ? this.#matches.value() : this.#matchesRepository.saved()) ?? [],
+  );
 
   protected readonly days = computed(() =>
     Array.from({ length: DAYS }, (_, index) => {
@@ -58,6 +66,7 @@ export class WeekPage {
         name: index === 0 ? this.i18n.translate('week.today') : this.i18n.weekdayLong(date),
         recipe: recipe && recipeCard(this.i18n, recipe),
         added: meal?.added ?? false,
+        match: this.#matchOn(date),
       };
     }),
   );
@@ -80,6 +89,12 @@ export class WeekPage {
   /** Whether the last change failed, in the sheet or on the page. */
   protected readonly failed = signal(false);
   protected readonly failedMessage = saveFailedMessage();
+
+  /** When we are busy on that day, such as "Arsenal 21:00–23:00". */
+  #matchOn(date: LocalDate): string | undefined {
+    const match = this.#knownMatches().find((other) => matchDay(other) === date);
+    return match && this.i18n.translate('matches.inWeek', { hours: matchHours(this.i18n, match) });
+  }
 
   protected open(date: LocalDate): void {
     this.failed.set(false);
