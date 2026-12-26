@@ -1,0 +1,121 @@
+<dialog appBottomSheet [attr.aria-label]="title()" [focusSheet]="!!wish()" (closed)="closed.emit()">
+  @if (confirmingDelete() && wish(); as current) {
+    <h2>{{ i18n.translate('wishlist.deleteQuestion', { item: wishName() }) }}</h2>
+    <p class="delete-note">{{ i18n.translate('wishlist.deleteNote') }}</p>
+    <p class="field-error" role="alert">
+      @if (deleteFailed()) {
+        {{ i18n.translate('wishlist.deleteFailed') }}
+      }
+    </p>
+    <div class="actions">
+      <button #keepButton type="button" class="button" (click)="keep()">
+        {{ i18n.translate('wishlist.keep') }}
+      </button>
+      <button
+        type="button"
+        class="button button--danger"
+        [disabled]="deleting()"
+        (click)="delete(current)"
+      >
+        {{ i18n.translate('wishlist.delete') }}
+      </button>
+    </div>
+  } @else {
+    <form [formRoot]="form">
+      <div class="field">
+        <label for="wish-name">{{ i18n.translate('wishlist.name') }}</label>
+        <input
+          id="wish-name"
+          type="text"
+          autocomplete="off"
+          aria-describedby="wish-name-error"
+          [attr.aria-invalid]="form.name().touched() && form.name().invalid()"
+          [formField]="form.name"
+        />
+        <p id="wish-name-error" class="field-error" role="alert">
+          @if (form.name().touched() && form.name().invalid()) {
+            {{ i18n.translate('wishlist.nameMissing') }}
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="wish-price">
+          {{ i18n.translate('wishlist.price') }}
+          <span class="field-hint">({{ i18n.translate('wishlist.optional') }})</span>
+        </label>
+        <input
+          id="wish-price"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          aria-describedby="wish-price-error"
+          [attr.aria-invalid]="form.price().touched() && form.price().invalid()"
+          [formField]="form.price"
+        />
+        <p id="wish-price-error" class="field-error" role="alert">
+          @if (form.price().touched() && form.price().invalid()) {
+            {{ i18n.translate('wishlist.priceInvalid') }}
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="wish-note">
+          {{ i18n.translate('wishlist.note') }}
+          <span class="field-hint">({{ i18n.translate('wishlist.optional') }})</span>
+        </label>
+        <input id="wish-note" type="text" autocomplete="off" [formField]="form.note" />
+      </div>
+
+      <fieldset>
+        <legend>{{ i18n.translate('wishlist.owner') }}</legend>
+        <div class="chips">
+          @for (owner of owners(); track owner.id) {
+            <label class="chip">
+              <input
+                type="radio"
+                class="visually-hidden"
+                [value]="owner.id"
+                [formField]="form.owner"
+              />
+              {{ owner.name }}
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      @if (canHide()) {
+        <label class="surprise">
+          <input type="checkbox" class="checkbox" [formField]="form.surprise" />
+          {{ i18n.translate('wishlist.surprise', { name: otherName() }) }}
+        </label>
+      }
+
+      <p class="field-error" role="alert">
+        @if (saveFailed()) {
+          {{ i18n.translate('common.saveFailed') }}
+        }
+      </p>
+
+      <div class="actions">
+        <button type="button" class="button" (click)="cancel()">
+          {{ i18n.translate('common.cancel') }}
+        </button>
+        <button type="submit" class="button button--primary" [disabled]="form().submitting()">
+          {{ i18n.translate(wish() ? 'wishlist.saveChanges' : 'wishlist.save') }}
+        </button>
+      </div>
+      @if (wish()) {
+        <button
+          #deleteButton
+          type="button"
+          class="button button--text delete"
+          (click)="askToDelete()"
+        >
+          {{ i18n.translate('wishlist.delete') }}
+        </button>
+      }
+    </form>
+  }
+</dialog>

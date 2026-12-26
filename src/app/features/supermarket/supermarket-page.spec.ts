@@ -1,0 +1,119 @@
+import { TestBed } from '@angular/core/testing';
+import { PageDriver } from '../../../testing/page-driver';
+import { I18n } from '../../core/i18n/i18n';
+import { provideI18n } from '../../core/i18n/provide-i18n';
+import { SAMPLE_SHOPPING_ITEMS } from './data/sample-shopping-items';
+import { ShoppingItem } from './data/shopping-item';
+import { SUPERMARKET_REPOSITORY, SupermarketRepository } from './data/supermarket-repository';
+import { SupermarketPage } from './supermarket-page';
+
+class FakeRepository implements SupermarketRepository {
+  items: readonly ShoppingItem[] = SAMPLE_SHOPPING_ITEMS;
+  notify: () => void = () => undefined;
+  readonly load = vi.fn(async (): Promise<readonly ShoppingItem[]> => this.items);
+  readonly add = vi.fn(async () => undefined);
+  readonly setTicked = vi.fn(async () => undefined);
+  readonly remove = vi.fn(async () => undefined);
+  onChange(listener: () => void): () => void {
+    this.notify = listener;
+    return () => undefined;
+  }
+}
+
+describe('SupermarketPage', () => {
+  let repository: FakeRepository;
+
+  beforeEach(async () => {
+    repository = new FakeRepository();
+    TestBed.configureTestingModule({
+      providers: [provideI18n(), { provide: SUPERMARKET_REPOSITORY, useValue: repository }],
+    });
+    await TestBed.inject(I18n).use('en');
+  });
+
+  it('shows the list by aisle with amounts, recipes and who added what', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    const headings = [...page.element.querySelectorAll('h2')].map((h) => h.textContent);
+    expect(headings).toEqual(['Vegetables', 'Meat and dairy', 'Cupboard']);
+    expect(page.text).toContain('6 left');
+    expect(page.text).toContain('Village sausage For Spetzofai 300 g');
+    expect(page.element.querySelector('[aria-label="Added by Oleksandra"]')).not.toBeNull();
+  });
+
+  it('shows items, units and recipes in the chosen language', async () => {
+    await TestBed.inject(I18n).use('el');
+    const page = await PageDriver.open(SupermarketPage);
+    expect(page.text).toContain('Χωριάτικο λουκάνικο Για σπετσοφάι 300 γρ.');
+    expect(page.text).toContain('Γιαούρτι 1 κιλό');
+  });
+
+  it('adds what was typed, without spaces around it, and clears the field', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    await page.type('Add an item', '  Milk ');
+    await page.click(page.button('Add'));
+    expect(repository.add).toHaveBeenCalledExactlyOnceWith('Milk');
+    expect(page.input('Add an item').value).toBe('');
+  });
+
+  it('ignores an empty item', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    await page.type('Add an item', '   ');
+    await page.click(page.button('Add'));
+    expect(repository.add).not.toHaveBeenCalled();
+  });
+
+  it('keeps the text when adding fails', async () => {
+    repository.add.mockRejectedValueOnce(new Error('full'));
+    const page = await PageDriver.open(SupermarketPage);
+    await page.type('Add an item', 'Milk');
+    await page.click(page.button('Add'));
+    expect(page.input('Add an item').value).toBe('Milk');
+    expect(page.text).toContain('That didn’t save.');
+  });
+
+  it('ticks an item, and unticks it again if that could not be saved', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    await page.click(page.input('Lemons'));
+    expect(repository.setTicked).toHaveBeenCalledWith('lemons', true);
+
+    repository.setTicked.mockRejectedValueOnce(new Error('full'));
+    await page.click(page.input('Yogurt'));
+    expect(page.input('Yogurt').checked).toBe(false);
+    expect(page.text).toContain('That didn’t save.');
+  });
+
+  it('removes exactly the ticked items', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    await page.click(page.button('Remove ticked items'));
+    expect(repository.remove).toHaveBeenCalledWith(['feta', 'coffee']);
+  });
+
+  it('shows changes from the other phone without touching what is being typed', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    await page.type('Add an item', 'Mil');
+    repository.items = [
+      ...repository.items,
+      { ...repository.items[0], id: 'eggs', name: 'Eggs', aisle: null },
+    ];
+    repository.notify();
+    await page.settle();
+    expect(page.text).toContain('Just added Eggs');
+    expect(page.text).toContain('7 left');
+    expect(page.input('Add an item').value).toBe('Mil');
+  });
+
+  it('has empty, error and outdated states', async () => {
+    repository.load.mockRejectedValueOnce(new Error('offline'));
+    const page = await PageDriver.open(SupermarketPage);
+    expect(page.text).toContain('We couldn’t load the list.');
+
+    repository.items = [];
+    await page.click(page.button('Try again'));
+    expect(page.text).toContain('Nothing to buy.');
+
+    repository.load.mockRejectedValueOnce(new Error('offline'));
+    repository.notify();
+    await page.settle();
+    expect(page.text).toContain('We couldn’t get the latest list.');
+  });
+});

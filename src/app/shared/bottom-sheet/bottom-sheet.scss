@@ -1,0 +1,32 @@
+:host {
+  width: 100%;
+  max-width: var(--page-max-width);
+  max-height: calc(100dvh - env(safe-area-inset-top) - 1rem);
+  margin: auto auto 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  animation: slide-up 200ms ease-out;
+}
+
+:host::backdrop {
+  background: rgb(18 52 59 / 55%);
+}
+
+.content {
+  padding: 1.5rem 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+:host(:focus-visible) {
+  outline: none;
+}

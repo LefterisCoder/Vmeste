@@ -1,0 +1,30 @@
+import { inject, InjectionToken } from '@angular/core';
+import { MockWishlistRepository } from './mock-wishlist-repository';
+import { NewWish, Wish, WishChanges } from './wish';
+
+export interface WishlistRepository {
+  /**
+   * Everything the signed-in person may see, newest first. The other person's surprises are
+   * left out before the data reaches the phone, so nothing in the app can count or show them.
+   */
+  load(): Promise<readonly Wish[]>;
+  add(wish: NewWish): Promise<void>;
+  /**
+   * Both people may edit any wish they can see, but only its creator may change `surprise`.
+   * Fails when the wish no longer exists.
+   */
+  update(id: string, changes: WishChanges): Promise<void>;
+  /** Also succeeds when the other phone has already deleted it. */
+  delete(id: string): Promise<void>;
+  setBought(id: string, bought: boolean): Promise<void>;
+  /**
+   * Calls `listener` after any visible change, from either phone. A surprise by the other
+   * person must stay silent. Returns a function that stops it.
+   */
+  onChange(listener: () => void): () => void;
+}
+
+/** Swapped for the real implementation in Phase 4. */
+export const WISHLIST_REPOSITORY = new InjectionToken<WishlistRepository>('WishlistRepository', {
+  factory: () => inject(MockWishlistRepository),
+});

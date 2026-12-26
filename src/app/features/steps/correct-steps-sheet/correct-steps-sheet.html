@@ -1,0 +1,40 @@
+<dialog appBottomSheet aria-labelledby="correct-steps-title" (closed)="closed.emit()">
+  <form [formRoot]="form">
+    <label id="correct-steps-title" for="correct-steps">
+      {{ i18n.translate('correct.label') }}
+    </label>
+    <div>
+      <input
+        id="correct-steps"
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        aria-describedby="correct-steps-error correct-steps-note"
+        [attr.aria-invalid]="form.steps().touched() && form.steps().invalid()"
+        [formField]="form.steps"
+      />
+      <p id="correct-steps-error" class="error" role="alert">{{ error() }}</p>
+    </div>
+    @if (corrected()) {
+      <p id="correct-steps-note" class="note">{{ i18n.translate('correct.active') }}</p>
+    }
+    <div class="actions">
+      <button type="button" class="button" (click)="cancel()">
+        {{ i18n.translate('common.cancel') }}
+      </button>
+      <button type="submit" class="button button--primary" [disabled]="busy()">
+        {{ i18n.translate('correct.save') }}
+      </button>
+    </div>
+    @if (corrected()) {
+      <button
+        type="button"
+        class="button button--text"
+        [disabled]="busy()"
+        (click)="useAutomatic()"
+      >
+        {{ i18n.translate('correct.useAutomatic') }}
+      </button>
+    }
+  </form>
+</dialog>

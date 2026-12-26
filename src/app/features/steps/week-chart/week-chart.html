@@ -1,0 +1,28 @@
+<div class="days" role="group" [attr.aria-label]="i18n.translate('steps.week')">
+  @for (day of columns(); track day.date) {
+    <button
+      type="button"
+      [attr.aria-label]="day.label"
+      [attr.aria-pressed]="day.date === selected()"
+      (click)="selected.set(day.date)"
+    >
+      <span class="bars">
+        @for (bar of day.bars; track bar.person) {
+          @if (bar.height !== null) {
+            <span
+              class="bar person-mark"
+              [attr.data-person]="bar.person"
+              [style.height.%]="bar.height"
+            ></span>
+          } @else {
+            <span class="bar"></span>
+          }
+        }
+      </span>
+      <span class="weekday">{{ day.weekday }}</span>
+    </button>
+  }
+</div>
+<div class="goal" aria-hidden="true">
+  <span>{{ i18n.translate('steps.goal') }}</span>
+</div>

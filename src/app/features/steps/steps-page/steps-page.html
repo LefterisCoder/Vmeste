@@ -1,0 +1,81 @@
+<header>
+  <app-route-map [route]="route()" [progress]="progress()" />
+  <a class="settings" routerLink="/settings" [attr.aria-label]="i18n.translate('settings.title')">
+    <app-icon name="settings" [strokeWidth]="2.2" />
+  </a>
+  <div class="summary">
+    @if (entries.value()) {
+      <h1>
+        <span class="total">{{ i18n.number(total()) }}</span>
+        {{ i18n.translate('steps.ofGoal', { goal: i18n.number(goalTogether) }) }}
+      </h1>
+      <p>{{ status() }}</p>
+    } @else {
+      <h1 class="visually-hidden">{{ i18n.translate('steps.title') }}</h1>
+    }
+  </div>
+</header>
+
+<app-offline-notice />
+
+@if (entries.value()) {
+  <div class="content">
+    @if (entries.failed()) {
+      <app-load-error message="steps.stale" (retry)="entries.retry()" />
+    }
+
+    <ul class="people">
+      @for (person of people(); track person.id) {
+        <li>
+          <span class="name">
+            <span class="dot person-mark" [attr.data-person]="person.id"></span>
+            <span class="display-name">{{ person.displayName }}</span>
+          </span>
+          <span class="steps">
+            @if (person.steps !== null) {
+              {{ i18n.number(person.steps) }}
+            } @else {
+              <span aria-hidden="true">–</span>
+              <span class="visually-hidden">{{ i18n.translate('steps.noData') }}</span>
+            }
+            <span class="goal">/ {{ i18n.number(goal) }}</span>
+          </span>
+        </li>
+      }
+    </ul>
+
+    <section aria-labelledby="route-title">
+      <div class="day">
+        <p>{{ dayName() }}</p>
+        <h2 id="route-title">{{ routeTitle() }}</h2>
+        <p class="updated">{{ updated() }}</p>
+      </div>
+      <app-week-chart [days]="days()" [goal]="goal" [(selected)]="selected" />
+      @if (isEmpty()) {
+        <p class="empty">{{ i18n.translate('steps.empty') }}</p>
+      }
+    </section>
+
+    <button type="button" class="button correct" (click)="correctToday()">
+      {{ i18n.translate('correct.open') }}
+    </button>
+  </div>
+} @else if (entries.failed()) {
+  <div class="content">
+    <app-load-error message="steps.error" (retry)="entries.retry()" />
+  </div>
+} @else {
+  <div class="content" role="status">
+    <span class="visually-hidden">{{ i18n.translate('steps.loading') }}</span>
+    <div class="skeleton skeleton--people"></div>
+    <div class="skeleton skeleton--chart"></div>
+  </div>
+}
+
+@if (correcting()) {
+  <app-correct-steps-sheet
+    [date]="today()"
+    [current]="myToday()"
+    (closed)="correcting.set(false)"
+  />
+}

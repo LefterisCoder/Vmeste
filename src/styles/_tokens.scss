@@ -1,0 +1,29 @@
+:root {
+  --color-ink: #12343b;
+  --color-muted: #45626a;
+  --color-surface: #fff;
+  --color-selected: #e3f1f3;
+  --color-line: #d5e2e4;
+  --color-accent: #2f4fd8;
+  --color-error: #a82a1e;
+
+  --color-person-a: #2f4fd8;
+  --color-person-b: #f2a31b;
+
+  --color-water: #bfe3e8;
+  --color-food: #dce9c4;
+  --color-land: var(--color-food);
+  --color-hills: #a9c286;
+  --color-supermarket: #fbe3ae;
+  --color-wishlist: #d9dffa;
+
+  --font-family: 'Commissioner Variable', system-ui, sans-serif;
+
+  --space-page: 1.5rem;
+  --touch-target: 2.75rem;
+  --radius-field: 0.875rem;
+  --radius-sheet: 1.5rem;
+  --radius-pill: 999px;
+  --tab-bar-height: 4.75rem;
+  --page-max-width: 30rem;
+}

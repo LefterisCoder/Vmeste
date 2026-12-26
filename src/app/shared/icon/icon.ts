@@ -1,0 +1,48 @@
+import { Component, computed, input } from '@angular/core';
+
+const ICON_PATHS = {
+  steps:
+    'M5 13V8a3 3 0 0 1 6 0c0 2-1 3-1 5zM5 16h5v1a2.5 2.5 0 0 1-5 0zM14 16v-5a3 3 0 0 1 6 0c0 2-1 3-1 5zM14 19h5a2.5 2.5 0 0 1-5 0z',
+  food: 'M3 11h18a9 9 0 0 1-5 8H8a9 9 0 0 1-5-8zM9 7c-1-1.5 1-2 0-4M14 7c-1-1.5 1-2 0-4',
+  supermarket: 'M3 10h18l-2 10H5zM7 10l4-7M17 10l-4-7M10 14v3M14 14v3',
+  wishlist: 'M3 4h8l10 10-7 7L3 11zM7.5 8h.01',
+  settings:
+    'M4 7h9M19 7h1M4 17h1M11 17h9M18.6 7a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0M10.6 17a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0',
+  add: 'M12 5v14M5 12h14',
+  back: 'M15 5l-7 7 7 7',
+} as const;
+
+export type IconName = keyof typeof ICON_PATHS;
+
+/** A decorative icon. The link or button around it carries the accessible name. */
+@Component({
+  selector: 'app-icon',
+  host: { 'aria-hidden': 'true' },
+  template: `
+    <svg viewBox="0 0 24 24" [attr.stroke-width]="strokeWidth()">
+      <path [attr.d]="path()" />
+    </svg>
+  `,
+  styles: `
+    :host {
+      display: block;
+      width: 1.625rem;
+      height: 1.625rem;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  `,
+})
+export class Icon {
+  readonly name = input.required<IconName>();
+  readonly strokeWidth = input(2);
+  protected readonly path = computed(() => ICON_PATHS[this.name()]);
+}

@@ -1,0 +1,25 @@
+/* The coloured top of a tab. It stays in reach while the list below it scrolls. */
+.page-header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+  padding: calc(1.5rem + env(safe-area-inset-top)) var(--space-page) 1.25rem;
+  background: var(--page-tint, var(--color-water));
+}
+
+.page-title {
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+/* Landscape and the smallest phones: the list needs the height more than the header does. */
+@media (max-height: 480px) {
+  .page-header {
+    position: static;
+  }
+}

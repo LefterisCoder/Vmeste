@@ -1,0 +1,81 @@
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Today } from '../../core/dates/today';
+import { I18n } from '../../core/i18n/i18n';
+import { Language, LANGUAGE_NAMES, LANGUAGES } from '../../core/i18n/language';
+import { People } from '../../core/people/people';
+import { BottomSheet } from '../../shared/bottom-sheet/bottom-sheet';
+import { Icon } from '../../shared/icon/icon';
+import { liveResource } from '../../shared/live-resource/live-resource';
+import { LoadError } from '../../shared/load-error/load-error';
+import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
+import { PersonMark } from '../../shared/person-mark/person-mark';
+import { STEPS_CONNECTION_REPOSITORY, StepsConnection } from './data/steps-connection';
+import { lastSent } from './last-sent';
+
+@Component({
+  selector: 'app-settings-page',
+  imports: [BottomSheet, Icon, LoadError, OfflineNotice, PersonMark, RouterLink],
+  templateUrl: './settings-page.html',
+  styleUrl: './settings-page.scss',
+})
+export class SettingsPage {
+  readonly #repository = inject(STEPS_CONNECTION_REPOSITORY);
+  readonly #people = inject(People);
+  readonly #today = inject(Today).date;
+  private readonly setUpSheet = viewChild(BottomSheet);
+  protected readonly i18n = inject(I18n);
+  protected readonly languages = LANGUAGES.map((id) => ({ id, name: LANGUAGE_NAMES[id] }));
+  protected readonly failed = signal(false);
+  protected readonly settingUp = signal(false);
+
+  protected readonly connections = liveResource<readonly StepsConnection[], 'status'>({
+    key: () => 'status',
+    load: () => this.#repository.load(),
+    onChange: (listener) => this.#repository.onChange(listener),
+  });
+  protected readonly statuses = computed(() =>
+    this.connections.value()?.map(({ person, lastSentAt }) => ({
+      person,
+      mark: [person],
+      name: this.#people.nameOf(person),
+      status: this.#describe(lastSentAt),
+    })),
+  );
+
+  protected async choose(language: Language, radio: HTMLInputElement): Promise<void> {
+    this.failed.set(false);
+    try {
+      await this.i18n.use(language);
+    } catch {
+      this.failed.set(true);
+      // The browser already moved the selection, so put it back on the active language.
+      radio.checked = false;
+      const active = radio.form?.elements.namedItem(`language-${this.i18n.language()}`);
+      if (active instanceof HTMLInputElement) {
+        active.checked = true;
+      }
+    }
+  }
+
+  protected closeSetUp(): void {
+    this.setUpSheet()?.close();
+  }
+
+  #describe(lastSentAt: string | null): string {
+    const sent = lastSent(lastSentAt, this.#today());
+    switch (sent.kind) {
+      case 'never':
+        return this.i18n.translate('settings.notConnected');
+      case 'today':
+        return this.i18n.translate('settings.sentToday', { time: this.i18n.time(sent.at) });
+      case 'yesterday':
+        return this.i18n.translate('settings.sentYesterday', { time: this.i18n.time(sent.at) });
+      case 'earlier':
+        return this.i18n.translate('settings.sentOn', {
+          date: this.i18n.dayAndMonth(sent.at),
+          time: this.i18n.time(sent.at),
+        });
+    }
+  }
+}

@@ -1,0 +1,6 @@
+/dist
+/.angular
+/coverage
+/design
+package-lock.json
+README.md

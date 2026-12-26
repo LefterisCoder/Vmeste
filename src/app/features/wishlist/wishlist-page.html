@@ -1,0 +1,106 @@
+<header class="page-header">
+  <div class="heading">
+    <h1 class="page-title">{{ i18n.translate('wishlist.title') }}</h1>
+    <button
+      #addButton
+      type="button"
+      class="icon-button"
+      [attr.aria-label]="i18n.translate('wishlist.add')"
+      (click)="adding.set(true)"
+    >
+      <app-icon name="add" [strokeWidth]="2.5" />
+    </button>
+  </div>
+  <div class="chips" role="group" [attr.aria-label]="i18n.translate('wishlist.filter')">
+    @for (option of filters(); track option.id) {
+      <button
+        type="button"
+        class="chip"
+        [attr.aria-pressed]="option.id === filter()"
+        (click)="filter.set(option.id)"
+      >
+        {{ option.name }}
+      </button>
+    }
+  </div>
+</header>
+
+<app-offline-notice />
+<p class="save-error" role="alert">
+  @if (saveFailed()) {
+    {{ i18n.translate('common.saveFailed') }}
+  }
+</p>
+
+<div class="content">
+  @if (wishes.value(); as all) {
+    @if (wishes.failed()) {
+      <app-load-error message="wishlist.stale" (retry)="wishes.retry()" />
+    }
+    <ul>
+      @for (wish of rows(); track wish.id) {
+        <li class="row" [class.bought]="wish.bought">
+          <app-person-mark [people]="wish.owners" [label]="wish.ownersLabel" />
+          <button
+            type="button"
+            class="name"
+            [attr.aria-label]="i18n.translate('wishlist.edit', { item: wish.name })"
+            (click)="editing.set(wish.wish)"
+          >
+            {{ wish.name }}
+          </button>
+          @if (wish.note || wish.hidden) {
+            <span class="note">
+              @if (wish.note) {
+                <span>{{ wish.note }}</span>
+              }
+              @if (wish.hidden) {
+                <span class="hidden">{{ wish.hidden }}</span>
+              }
+            </span>
+          }
+          @if (wish.price) {
+            <span class="price">{{ wish.price }}</span>
+          }
+          <label class="tick">
+            <input
+              #checkbox
+              type="checkbox"
+              class="checkbox"
+              [attr.aria-label]="i18n.translate('wishlist.bought', { item: wish.name })"
+              [checked]="wish.bought"
+              (change)="markBought(wish.id, checkbox)"
+            />
+          </label>
+        </li>
+      }
+    </ul>
+    @if (rows().length === 0) {
+      <p class="empty">
+        {{ i18n.translate(all.length === 0 ? 'wishlist.empty' : 'wishlist.emptyFilter') }}
+      </p>
+    }
+  } @else if (wishes.failed()) {
+    <app-load-error message="wishlist.error" (retry)="wishes.retry()" />
+  } @else {
+    <div role="status">
+      <span class="visually-hidden">{{ i18n.translate('wishlist.loading') }}</span>
+      @for (row of [1, 2, 3, 4]; track row) {
+        <div class="skeleton"></div>
+      }
+    </div>
+  }
+</div>
+
+@if (wishes.value()) {
+  <p class="total">
+    {{ i18n.translate('wishlist.total') }} <strong>{{ total() }}</strong>
+  </p>
+}
+
+@if (adding()) {
+  <app-wish-sheet (added)="added()" (closed)="adding.set(false)" />
+}
+@if (editing(); as wish) {
+  <app-wish-sheet [wish]="wish" (deleted)="deleted()" (closed)="editing.set(null)" />
+}

@@ -1,0 +1,45 @@
+.button {
+  min-height: 3.25rem;
+  padding: 0.375rem 1.25rem;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.button--primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.button--text {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-accent);
+}
+
+.button--danger {
+  border-color: var(--color-error);
+  background: var(--color-error);
+  color: var(--color-surface);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button--strong {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+@media (max-width: 360px) {
+  .button {
+    padding-inline: 0.75rem;
+  }
+}

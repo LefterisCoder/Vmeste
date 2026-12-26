@@ -1,0 +1,77 @@
+<header>
+  <a class="back" routerLink="/steps" [attr.aria-label]="i18n.translate('settings.back')">
+    <app-icon name="back" [strokeWidth]="2.5" />
+  </a>
+  <h1 class="page-title">{{ i18n.translate('settings.title') }}</h1>
+</header>
+
+<app-offline-notice />
+
+<div class="content">
+  <form>
+    <fieldset aria-describedby="language-note">
+      <legend class="section-title">{{ i18n.translate('settings.language') }}</legend>
+      <p id="language-note" class="note">{{ i18n.translate('settings.languageNote') }}</p>
+      @for (language of languages; track language.id) {
+        <label class="row language">
+          <input
+            #radio
+            type="radio"
+            class="radio"
+            name="language"
+            [id]="'language-' + language.id"
+            [value]="language.id"
+            [checked]="language.id === i18n.language()"
+            (change)="choose(language.id, radio)"
+          />
+          <span [lang]="language.id">{{ language.name }}</span>
+        </label>
+      }
+    </fieldset>
+    <p class="field-error" role="alert">
+      @if (failed()) {
+        {{ i18n.translate('settings.languageError') }}
+      }
+    </p>
+  </form>
+
+  <section aria-labelledby="automatic-title">
+    <h2 id="automatic-title" class="section-title">{{ i18n.translate('settings.automatic') }}</h2>
+    <p class="note">{{ i18n.translate('settings.automaticNote') }}</p>
+    @if (statuses(); as people) {
+      <ul>
+        @for (person of people; track person.person) {
+          <li class="row">
+            <app-person-mark aria-hidden="true" [people]="person.mark" />
+            <span>
+              <span class="name">{{ person.name }}</span>
+              <span class="status">{{ person.status }}</span>
+            </span>
+          </li>
+        }
+      </ul>
+    } @else if (connections.failed()) {
+      <app-load-error message="settings.statusError" (retry)="connections.retry()" />
+    } @else {
+      <div role="status">
+        <span class="visually-hidden">{{ i18n.translate('settings.statusLoading') }}</span>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+    }
+  </section>
+
+  <button type="button" class="button button--strong set-up" (click)="settingUp.set(true)">
+    {{ i18n.translate('settings.setUp') }}
+  </button>
+</div>
+
+@if (settingUp()) {
+  <dialog appBottomSheet aria-labelledby="set-up-title" (closed)="settingUp.set(false)">
+    <h2 id="set-up-title" class="section-title">{{ i18n.translate('settings.setUp') }}</h2>
+    <p class="set-up-text">{{ i18n.translate('settings.setUpSoon') }}</p>
+    <button type="button" class="button close" (click)="closeSetUp()">
+      {{ i18n.translate('common.close') }}
+    </button>
+  </dialog>
+}
