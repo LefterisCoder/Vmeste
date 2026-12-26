@@ -5,7 +5,7 @@
       [routerLink]="['/food', recipeId()]"
       [attr.aria-label]="i18n.translate('cook.stop')"
     >
-      <app-icon name="close" [strokeWidth]="2.5" />
+      <app-icon name="close" />
     </a>
     @if (steps(); as steps) {
       <p class="count">

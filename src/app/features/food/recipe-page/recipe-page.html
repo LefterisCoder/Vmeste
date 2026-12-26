@@ -1,7 +1,7 @@
 <main>
   <header>
     <a class="round back" routerLink="/food" [attr.aria-label]="i18n.translate('recipe.back')">
-      <app-icon name="back" [strokeWidth]="2.5" />
+      <app-icon name="back" />
     </a>
     @if (recipe(); as recipe) {
       <img [src]="recipe.image" alt="" width="204" height="204" />
@@ -12,7 +12,7 @@
         [attr.aria-pressed]="liked()"
         (click)="toggleLiked()"
       >
-        <app-icon name="heart" [strokeWidth]="2.2" />
+        <app-icon name="heart" />
       </button>
     }
   </header>

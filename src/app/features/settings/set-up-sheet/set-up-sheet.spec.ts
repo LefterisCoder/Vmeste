@@ -40,7 +40,7 @@ describe('SetUpSheet', () => {
 
     page.fixture.componentRef.setInput('lastSentAt', '2026-12-26T19:00:00Z');
     await page.settle();
-    expect(page.text).toContain('It works!');
+    expect(page.text).toContain('It works.');
   });
 
   it('warns before replacing a code that is in use', async () => {

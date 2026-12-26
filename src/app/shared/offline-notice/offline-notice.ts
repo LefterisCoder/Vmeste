@@ -12,7 +12,7 @@ import { Connectivity } from '../connectivity/connectivity';
   `,
   styles: `
     p {
-      padding: 0.625rem var(--space-page);
+      padding: 0.75rem var(--space-page);
       background: var(--color-selected);
       font-size: 0.875rem;
       line-height: 1.4;

@@ -20,7 +20,7 @@
 
 /* Stands in for content that is loading. */
 .skeleton {
-  border-radius: 0.75rem;
+  border-radius: var(--radius-field);
   background: var(--color-selected);
   animation: skeleton-pulse 1.2s ease-in-out infinite alternate;
 }

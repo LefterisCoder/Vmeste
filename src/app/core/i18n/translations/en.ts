@@ -200,7 +200,7 @@ export const en = {
   'setUp.runText':
     'Open Shortcuts and tap “Vmeste steps”. Allow it to read your steps and to send them, always. Then come back here.',
   'setUp.waiting': 'Waiting for your steps…',
-  'setUp.works': 'It works! Your steps have arrived.',
+  'setUp.works': 'It works. Your steps have arrived.',
   'setUp.automationTitle': 'Make it run by itself',
   'setUp.automationText':
     'In Shortcuts, open Automation and add a new one. Choose an app that you open every day, set it to run immediately when the app opens, and pick “Vmeste steps”.',

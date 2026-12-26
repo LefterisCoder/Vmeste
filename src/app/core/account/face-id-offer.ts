@@ -36,7 +36,7 @@ import { FaceId } from './face-id';
   styles: `
     h2 {
       font-size: 1.25rem;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.25;
     }
 

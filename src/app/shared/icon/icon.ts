@@ -21,7 +21,7 @@ export type IconName = keyof typeof ICON_PATHS;
   selector: 'app-icon',
   host: { 'aria-hidden': 'true' },
   template: `
-    <svg viewBox="0 0 24 24" [attr.stroke-width]="strokeWidth()">
+    <svg viewBox="0 0 24 24">
       <path [attr.d]="path()" />
     </svg>
   `,
@@ -38,6 +38,7 @@ export type IconName = keyof typeof ICON_PATHS;
       height: 100%;
       fill: var(--icon-fill, none);
       stroke: currentColor;
+      stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -45,6 +46,5 @@ export type IconName = keyof typeof ICON_PATHS;
 })
 export class Icon {
   readonly name = input.required<IconName>();
-  readonly strokeWidth = input(2);
   protected readonly path = computed(() => ICON_PATHS[this.name()]);
 }

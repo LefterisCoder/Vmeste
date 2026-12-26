@@ -51,7 +51,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 0.75rem;
-  padding: 1.125rem var(--space-page) 0;
+  padding: 1rem var(--space-page) 0;
 }
 
 .summary {
@@ -110,7 +110,7 @@ h1 {
 
 section {
   flex: 1;
-  padding: 0.875rem var(--space-page) 0.5rem;
+  padding: 0.75rem var(--space-page) 0.5rem;
 }
 
 h2 {
@@ -153,6 +153,7 @@ ul {
 .amount {
   grid-area: amount;
   color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -164,7 +165,7 @@ ul {
 }
 
 .field-error:not(:empty) {
-  margin-bottom: 0.625rem;
+  margin-bottom: 0.75rem;
 }
 
 .actions {

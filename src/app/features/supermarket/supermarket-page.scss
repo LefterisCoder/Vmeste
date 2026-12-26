@@ -18,30 +18,19 @@ form {
   display: flex;
   gap: 0.5rem;
 
-  input,
-  button {
-    height: 3.25rem;
-    border: 0;
-    border-radius: var(--radius-field);
-  }
-
   input {
     flex: 1;
     min-width: 0;
+    height: 3.25rem;
     padding: 0 1rem;
+    border: 0;
+    border-radius: var(--radius-field);
     background: var(--color-surface);
 
     &::placeholder {
       color: var(--color-muted);
       opacity: 1;
     }
-  }
-
-  button {
-    padding: 0 1.25rem;
-    background: var(--color-ink);
-    color: var(--color-surface);
-    font-weight: 600;
   }
 }
 
@@ -63,9 +52,9 @@ app-load-error {
 }
 
 h2 {
-  margin: 0.875rem 0 0.125rem;
+  margin: 0.75rem 0 0.125rem;
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 ul {
@@ -114,6 +103,7 @@ ul {
   grid-area: amount;
   color: var(--color-muted);
   font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -135,7 +125,7 @@ app-person-mark {
 
 .remove {
   width: 100%;
-  margin-top: 0.875rem;
+  margin-top: 0.75rem;
 }
 
 .skeleton {
