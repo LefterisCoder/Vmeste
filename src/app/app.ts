@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Account } from './core/account/account';
+import { FaceId } from './core/account/face-id';
+import { FaceIdOffer } from './core/account/face-id-offer';
 import { SignInPage } from './core/account/sign-in-page';
 import { I18n } from './core/i18n/i18n';
 import { LoadError } from './shared/load-error/load-error';
@@ -8,11 +10,16 @@ import { LoadError } from './shared/load-error/load-error';
 /** Opens the screens only for a signed-in person. The address stays, so links survive signing in. */
 @Component({
   selector: 'app-root',
-  imports: [LoadError, RouterOutlet, SignInPage],
+  imports: [FaceIdOffer, LoadError, RouterOutlet, SignInPage],
   template: `
     @switch (account.status()) {
       @case ('signedIn') {
         <router-outlet />
+        @if (faceId.offered()) {
+          @defer (on immediate) {
+            <app-face-id-offer />
+          }
+        }
       }
       @case ('signedOut') {
         @defer (on immediate) {
@@ -45,5 +52,6 @@ import { LoadError } from './shared/load-error/load-error';
 })
 export class App {
   protected readonly account = inject(Account);
+  protected readonly faceId = inject(FaceId);
   protected readonly i18n = inject(I18n);
 }

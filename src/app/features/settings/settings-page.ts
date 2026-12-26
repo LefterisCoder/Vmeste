@@ -11,12 +11,13 @@ import { liveResource } from '../../shared/live-resource/live-resource';
 import { LoadError } from '../../shared/load-error/load-error';
 import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
 import { PersonMark } from '../../shared/person-mark/person-mark';
+import { FaceIdSetting } from './face-id-setting/face-id-setting';
 import { STEPS_CONNECTION_REPOSITORY, StepsConnection } from './data/steps-connection';
 import { lastSent } from './last-sent';
 
 @Component({
   selector: 'app-settings-page',
-  imports: [BottomSheet, Icon, LoadError, OfflineNotice, PersonMark, RouterLink],
+  imports: [BottomSheet, FaceIdSetting, Icon, LoadError, OfflineNotice, PersonMark, RouterLink],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.scss',
 })

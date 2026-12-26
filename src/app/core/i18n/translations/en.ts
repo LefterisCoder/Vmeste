@@ -148,6 +148,21 @@ export const en = {
   'account.signOut': 'Sign out',
   'account.signOutFailed': 'That didn’t work. Check your connection and try again.',
 
+  'account.faceIdCancelled': 'Face ID wasn’t used. Try again, or use your password.',
+  'account.faceIdUnknown': 'Face ID no longer works for this account. Sign in with your password.',
+  'faceId.title': 'Face ID',
+  'faceId.signIn': 'Sign in with Face ID',
+  'faceId.offerTitle': 'Use Face ID next time?',
+  'faceId.offerText':
+    'Then you don’t need your password on this iPhone. Your face never leaves the phone.',
+  'faceId.turnOn': 'Turn on Face ID',
+  'faceId.turnOff': 'Turn off Face ID',
+  'faceId.notNow': 'Not now',
+  'faceId.isOn': 'You can sign in with Face ID.',
+  'faceId.isOff': 'You sign in with your password.',
+  'faceId.cancelled': 'Face ID wasn’t turned on. You can try again.',
+  'faceId.failed': 'That didn’t work. Check your connection and try again.',
+
   'settings.title': 'Settings',
   'settings.back': 'Back to steps',
   'settings.language': 'Language',

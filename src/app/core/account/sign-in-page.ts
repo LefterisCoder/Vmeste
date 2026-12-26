@@ -1,8 +1,9 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, resource, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { I18n } from '../i18n/i18n';
 import type { TranslationKey } from '../i18n/translations/en';
-import { Account } from './account';
+import { Account, SignInResult } from './account';
+import { FaceId } from './face-id';
 
 @Component({
   selector: 'app-sign-in-page',
@@ -12,6 +13,7 @@ import { Account } from './account';
 })
 export class SignInPage {
   readonly #account = inject(Account);
+  readonly #faceId = inject(FaceId);
   protected readonly i18n = inject(I18n);
   protected readonly error = signal<TranslationKey | null>(null);
 
@@ -27,10 +29,7 @@ export class SignInPage {
         action: async (field) => {
           this.error.set(null);
           const { email, password } = field().value();
-          const result = await this.#account.signIn(email.trim(), password);
-          if (result !== 'signedIn') {
-            this.error.set(`account.${result}`);
-          }
+          this.#explain(await this.#account.signIn(email.trim(), password));
           return undefined;
         },
         onInvalid: (field) => {
@@ -40,5 +39,23 @@ export class SignInPage {
       },
     },
   );
-  protected readonly busy = computed(() => this.form().submitting());
+  readonly #usingFaceId = signal(false);
+  protected readonly busy = computed(() => this.form().submitting() || this.#usingFaceId());
+  readonly #available = resource({ loader: () => this.#faceId.available() });
+  protected readonly faceIdAvailable = computed(
+    () => this.#available.hasValue() && this.#available.value(),
+  );
+
+  protected async useFaceId(): Promise<void> {
+    this.error.set(null);
+    this.#usingFaceId.set(true);
+    this.#explain(await this.#account.signInWithFaceId());
+    this.#usingFaceId.set(false);
+  }
+
+  #explain(result: SignInResult): void {
+    if (result !== 'signedIn') {
+      this.error.set(`account.${result}`);
+    }
+  }
 }

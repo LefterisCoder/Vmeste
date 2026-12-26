@@ -149,6 +149,23 @@ export const el: Translations = {
   'account.signOut': 'Αποσύνδεση',
   'account.signOutFailed': 'Δεν έγινε. Έλεγξε το δίκτυο και δοκίμασε ξανά.',
 
+  'account.faceIdCancelled':
+    'Το Face ID δεν χρησιμοποιήθηκε. Δοκίμασε ξανά ή γράψε τον κωδικό σου.',
+  'account.faceIdUnknown':
+    'Το Face ID δεν ισχύει πια για αυτόν τον λογαριασμό. Συνδέσου με τον κωδικό σου.',
+  'faceId.title': 'Face ID',
+  'faceId.signIn': 'Σύνδεση με Face ID',
+  'faceId.offerTitle': 'Με Face ID την επόμενη φορά;',
+  'faceId.offerText':
+    'Έτσι δεν χρειάζεσαι κωδικό σε αυτό το iPhone. Το πρόσωπό σου δεν φεύγει ποτέ από το κινητό.',
+  'faceId.turnOn': 'Ενεργοποίηση Face ID',
+  'faceId.turnOff': 'Απενεργοποίηση Face ID',
+  'faceId.notNow': 'Όχι τώρα',
+  'faceId.isOn': 'Μπορείς να συνδεθείς με Face ID.',
+  'faceId.isOff': 'Συνδέεσαι με τον κωδικό σου.',
+  'faceId.cancelled': 'Το Face ID δεν ενεργοποιήθηκε. Μπορείς να δοκιμάσεις ξανά.',
+  'faceId.failed': 'Δεν έγινε. Έλεγξε το δίκτυο και δοκίμασε ξανά.',
+
   'settings.title': 'Ρυθμίσεις',
   'settings.back': 'Πίσω στα βήματα',
   'settings.language': 'Γλώσσα',

@@ -3,10 +3,12 @@ import { inject, Service, signal } from '@angular/core';
 import { Backend, BackendClient } from '../backend/backend';
 import { LiveUpdates } from '../backend/live-updates';
 import { People, PersonId } from '../people/people';
+import { FaceId, wasCancelled } from './face-id';
 
 export type AccountStatus = 'starting' | 'signedOut' | 'signedIn' | 'unavailable';
 
-export type SignInResult = 'signedIn' | 'wrongDetails' | 'notAMember' | 'failed';
+export type SignInResult =
+  'signedIn' | 'wrongDetails' | 'faceIdCancelled' | 'faceIdUnknown' | 'notAMember' | 'failed';
 
 /** Who is using this phone. No screen opens before this is known. */
 @Service()
@@ -14,6 +16,7 @@ export class Account {
   readonly #backend = inject(Backend);
   readonly #live = inject(LiveUpdates);
   readonly #people = inject(People);
+  readonly #faceId = inject(FaceId);
   readonly #window = inject(DOCUMENT).defaultView;
   readonly #status = signal<AccountStatus>('starting');
 
@@ -54,11 +57,28 @@ export class Account {
       if (error) {
         return error.code === 'invalid_credentials' ? 'wrongDetails' : 'failed';
       }
-      if (!(await this.#enter(client, data.user.id))) {
-        return 'notAMember';
+      const result = await this.#open(client, data.user.id);
+      if (result === 'signedIn') {
+        void this.#faceId.offer();
       }
-      this.#status.set('signedIn');
-      return 'signedIn';
+      return result;
+    } catch {
+      return 'failed';
+    }
+  }
+
+  /** The passkey says which account it is for, so there is nothing to type. */
+  async signInWithFaceId(): Promise<SignInResult> {
+    try {
+      const client = await this.#backend.connect();
+      const { data, error } = await client.auth.signInWithPasskey();
+      if (error) {
+        if (wasCancelled(error)) {
+          return 'faceIdCancelled';
+        }
+        return isUnknownPasskey(error.code) ? 'faceIdUnknown' : 'failed';
+      }
+      return data.user ? await this.#open(client, data.user.id) : 'failed';
     } catch {
       return 'failed';
     }
@@ -70,6 +90,14 @@ export class Account {
     if (error) {
       throw error;
     }
+  }
+
+  async #open(client: BackendClient, userId: string): Promise<SignInResult> {
+    if (!(await this.#enter(client, userId))) {
+      return 'notAMember';
+    }
+    this.#status.set('signedIn');
+    return 'signedIn';
   }
 
   /** Loads the names and starts the live updates. False for an account without a profile. */
@@ -98,6 +126,11 @@ export class Account {
     });
     return true;
   }
+}
+
+/** Supabase answers "verification failed" for a passkey that was removed from the account. */
+function isUnknownPasskey(code: string | undefined): boolean {
+  return code === 'webauthn_credential_not_found' || code === 'webauthn_verification_failed';
 }
 
 function isTemporary(error: { readonly status?: number }): boolean {

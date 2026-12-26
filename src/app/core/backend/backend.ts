@@ -35,6 +35,19 @@ export class Backend {
     return this.#client;
   }
 
+  /** Whether passkeys are switched on in the Supabase dashboard. */
+  async passkeysEnabled(): Promise<boolean> {
+    if (!this.#settings) {
+      return false;
+    }
+    const { url, publishableKey } = this.#settings;
+    const response = await fetchWithTimeout(`${url}/auth/v1/settings`, {
+      headers: { apikey: publishableKey },
+    });
+    const settings = (await response.json()) as { readonly passkeys_enabled?: boolean };
+    return settings.passkeys_enabled === true;
+  }
+
   /** Available on every screen, because those open only after signing in. */
   get client(): BackendClient {
     if (!this.#client) {

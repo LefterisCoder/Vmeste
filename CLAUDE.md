@@ -60,3 +60,4 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - Live updates only name the list that changed, on a private channel per person. Don't use Postgres Changes: it announces deleted surprises.
 - After a schema change, generate `core/backend/database.types.ts` again.
 - `Account` decides whether the screens open. An account without a row in `profiles` has no access.
+- Face ID is a passkey (`FaceId`). It shows only when the phone supports it and passkeys are on in the Supabase dashboard. Passkeys belong to one web address, so set the relying party to the final one and keep it.

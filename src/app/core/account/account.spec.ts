@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { fakeBackend } from '../../../testing/fake-backend';
+import { Backend, BackendClient } from '../backend/backend';
 import { LiveUpdates } from '../backend/live-updates';
 import { People } from '../people/people';
 import { Account } from './account';
@@ -64,6 +65,23 @@ describe('Account', () => {
   it('tells wrong details apart from other failures', async () => {
     const { account } = await setup();
     expect(await account.signIn('ben@vmeste.test', 'wrong')).toBe('wrongDetails');
+    expect(account.status()).toBe('signedOut');
+  });
+
+  it('tells apart why Face ID did not work', async () => {
+    const { account } = await setup();
+    const signInWithPasskey = vi.fn();
+    vi.spyOn(TestBed.inject(Backend), 'connect').mockResolvedValue({
+      auth: { signInWithPasskey },
+    } as unknown as BackendClient);
+    const answer = (error: object) => signInWithPasskey.mockResolvedValueOnce({ error });
+
+    answer(Object.assign(new Error(), { name: 'NotAllowedError' }));
+    expect(await account.signInWithFaceId()).toBe('faceIdCancelled');
+    answer(Object.assign(new Error(), { code: 'webauthn_verification_failed' }));
+    expect(await account.signInWithFaceId()).toBe('faceIdUnknown');
+    answer(new Error('offline'));
+    expect(await account.signInWithFaceId()).toBe('failed');
     expect(account.status()).toBe('signedOut');
   });
 

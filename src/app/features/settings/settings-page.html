@@ -66,6 +66,7 @@
   </button>
 
   @if (account.required) {
+    <app-face-id-setting />
     <div class="account">
       <p>{{ i18n.translate('account.signedInAs', { name: myName() }) }}</p>
       <button type="button" class="button" [disabled]="signingOut()" (click)="signOut()">

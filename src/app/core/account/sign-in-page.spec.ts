@@ -3,17 +3,23 @@ import { PageDriver } from '../../../testing/page-driver';
 import { I18n } from '../i18n/i18n';
 import { provideI18n } from '../i18n/provide-i18n';
 import { Account } from './account';
+import { FaceId } from './face-id';
 import { SignInPage } from './sign-in-page';
 
 describe('SignInPage', () => {
   const signIn = vi.fn();
+  const signInWithFaceId = vi.fn();
+  const available = vi.fn();
 
-  const setup = async () => {
+  const setup = async (faceId = false) => {
     signIn.mockReset();
+    signInWithFaceId.mockReset();
+    available.mockReset().mockResolvedValue(faceId);
     TestBed.configureTestingModule({
       providers: [
         provideI18n(),
-        { provide: Account, useValue: { signIn, status: () => 'signedOut' } },
+        { provide: Account, useValue: { signIn, signInWithFaceId, status: () => 'signedOut' } },
+        { provide: FaceId, useValue: { available } },
       ],
     });
     await TestBed.inject(I18n).use('en');
@@ -45,5 +51,18 @@ describe('SignInPage', () => {
 
     await page.click(page.button('Sign in'));
     expect(page.text).not.toContain('don’t match');
+  });
+
+  it('offers Face ID only where it works', async () => {
+    expect((await setup()).text).not.toContain('Face ID');
+  });
+
+  it('signs in with Face ID and falls back to the password', async () => {
+    const page = await setup(true);
+    signInWithFaceId.mockResolvedValueOnce('faceIdCancelled');
+    await page.click(page.button('Sign in with Face ID'));
+    expect(page.text).toContain('Face ID wasn’t used. Try again, or use your password.');
+    expect(page.button('Sign in with Face ID').disabled).toBe(false);
+    expect(signIn).not.toHaveBeenCalled();
   });
 });

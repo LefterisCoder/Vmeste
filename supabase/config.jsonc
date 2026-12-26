@@ -3,5 +3,13 @@
   "$schema": "https://supabase.com/schemas/config/v1.json",
   "project_id": "vmeste",
   "db": { "major_version": 17 },
-  "auth": { "enable_signup": false },
+  "auth": {
+    "enable_signup": false,
+    "passkey": { "enabled": true },
+    "webauthn": {
+      "rp_display_name": "Vmeste",
+      "rp_id": "localhost",
+      "rp_origins": ["http://localhost:4200"],
+    },
+  },
 }

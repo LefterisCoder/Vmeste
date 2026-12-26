@@ -149,6 +149,21 @@ export const ru: Translations = {
   'account.signOut': 'Выйти',
   'account.signOutFailed': 'Не получилось. Проверь интернет и попробуй ещё раз.',
 
+  'account.faceIdCancelled': 'Face ID не сработал. Попробуй ещё раз или введи пароль.',
+  'account.faceIdUnknown': 'Face ID для этого аккаунта больше не действует. Войди с паролем.',
+  'faceId.title': 'Face ID',
+  'faceId.signIn': 'Войти с Face ID',
+  'faceId.offerTitle': 'В следующий раз с Face ID?',
+  'faceId.offerText':
+    'Тогда на этом iPhone не понадобится пароль. Данные лица никогда не покидают телефон.',
+  'faceId.turnOn': 'Включить Face ID',
+  'faceId.turnOff': 'Выключить Face ID',
+  'faceId.notNow': 'Не сейчас',
+  'faceId.isOn': 'Можно входить с Face ID.',
+  'faceId.isOff': 'Ты входишь с паролем.',
+  'faceId.cancelled': 'Face ID не включён. Можно попробовать ещё раз.',
+  'faceId.failed': 'Не получилось. Проверь интернет и попробуй ещё раз.',
+
   'settings.title': 'Настройки',
   'settings.back': 'Назад к шагам',
   'settings.language': 'Язык',
