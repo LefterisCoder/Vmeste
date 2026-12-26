@@ -164,6 +164,15 @@ export const ru: Translations = {
   'faceId.cancelled': 'Face ID не включён. Можно попробовать ещё раз.',
   'faceId.failed': 'Не получилось. Проверь интернет и попробуй ещё раз.',
 
+  'update.ready': 'Готова новая версия Vmeste.',
+  'update.apply': 'Обновить',
+  'update.later': 'Позже',
+  'install.title': 'Добавь Vmeste на экран «Домой»',
+  'install.why': 'Тогда он откроется как обычное приложение. Сделай это до входа.',
+  'install.share': 'Нажми «Поделиться». Если кнопки нет, сначала нажми •••.',
+  'install.add': 'Выбери «На экран „Домой“».',
+  'install.open': 'Открой Vmeste оттуда и войди.',
+
   'settings.title': 'Настройки',
   'settings.back': 'Назад к шагам',
   'settings.language': 'Язык',

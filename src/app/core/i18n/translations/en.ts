@@ -163,6 +163,15 @@ export const en = {
   'faceId.cancelled': 'Face ID wasn’t turned on. You can try again.',
   'faceId.failed': 'That didn’t work. Check your connection and try again.',
 
+  'update.ready': 'A new version of Vmeste is ready.',
+  'update.apply': 'Update now',
+  'update.later': 'Later',
+  'install.title': 'Add Vmeste to your Home Screen',
+  'install.why': 'Then it opens like any other app. Do this before you sign in.',
+  'install.share': 'Tap Share. If you don’t see it, tap ••• first.',
+  'install.add': 'Choose “Add to Home Screen”.',
+  'install.open': 'Open Vmeste from there and sign in.',
+
   'settings.title': 'Settings',
   'settings.back': 'Back to steps',
   'settings.language': 'Language',

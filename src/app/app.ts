@@ -5,12 +5,14 @@ import { FaceId } from './core/account/face-id';
 import { FaceIdOffer } from './core/account/face-id-offer';
 import { SignInPage } from './core/account/sign-in-page';
 import { I18n } from './core/i18n/i18n';
+import { AppUpdates } from './core/pwa/app-updates';
+import { UpdateNotice } from './core/pwa/update-notice';
 import { LoadError } from './shared/load-error/load-error';
 
 /** Opens the screens only for a signed-in person. The address stays, so links survive signing in. */
 @Component({
   selector: 'app-root',
-  imports: [FaceIdOffer, LoadError, RouterOutlet, SignInPage],
+  imports: [FaceIdOffer, LoadError, RouterOutlet, SignInPage, UpdateNotice],
   template: `
     @switch (account.status()) {
       @case ('signedIn') {
@@ -35,6 +37,11 @@ import { LoadError } from './shared/load-error/load-error';
         <p class="visually-hidden" role="status">{{ i18n.translate('account.starting') }}</p>
       }
     }
+    @if (updates.ready()) {
+      @defer (on immediate) {
+        <app-update-notice />
+      }
+    }
   `,
   styles: `
     :host {
@@ -53,5 +60,6 @@ import { LoadError } from './shared/load-error/load-error';
 export class App {
   protected readonly account = inject(Account);
   protected readonly faceId = inject(FaceId);
+  protected readonly updates = inject(AppUpdates);
   protected readonly i18n = inject(I18n);
 }

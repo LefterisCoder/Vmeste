@@ -89,7 +89,7 @@ h1,
 
 .steps {
   display: block;
-  font-size: 1.8125rem;
+  font-size: 1.75rem;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1.3;
@@ -99,6 +99,7 @@ h1,
 .goal {
   color: var(--color-muted);
   font-size: 0.8125rem;
+  font-variant-numeric: normal;
   font-weight: 500;
 }
 
@@ -161,7 +162,7 @@ h1,
   }
 
   .steps {
-    font-size: 1.375rem;
+    font-size: 1.3125rem;
   }
 
   .goal {

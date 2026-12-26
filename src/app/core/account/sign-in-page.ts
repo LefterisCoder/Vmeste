@@ -1,5 +1,6 @@
 import { Component, computed, inject, resource, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import { InstallGuide } from '../pwa/install-guide';
 import { I18n } from '../i18n/i18n';
 import type { TranslationKey } from '../i18n/translations/en';
 import { Account, SignInResult } from './account';
@@ -7,7 +8,7 @@ import { FaceId } from './face-id';
 
 @Component({
   selector: 'app-sign-in-page',
-  imports: [FormField, FormRoot],
+  imports: [FormField, FormRoot, InstallGuide],
   templateUrl: './sign-in-page.html',
   styleUrl: './sign-in-page.scss',
 })

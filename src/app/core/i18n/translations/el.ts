@@ -166,6 +166,15 @@ export const el: Translations = {
   'faceId.cancelled': 'Το Face ID δεν ενεργοποιήθηκε. Μπορείς να δοκιμάσεις ξανά.',
   'faceId.failed': 'Δεν έγινε. Έλεγξε το δίκτυο και δοκίμασε ξανά.',
 
+  'update.ready': 'Υπάρχει νέα έκδοση του Vmeste.',
+  'update.apply': 'Ενημέρωση',
+  'update.later': 'Αργότερα',
+  'install.title': 'Βάλε το Vmeste στην Οθόνη Αφετηρίας',
+  'install.why': 'Έτσι ανοίγει σαν κανονική εφαρμογή. Κάν’ το πριν συνδεθείς.',
+  'install.share': 'Πάτησε Κοινή χρήση. Αν δεν φαίνεται, πάτησε πρώτα •••.',
+  'install.add': 'Επίλεξε την προσθήκη στην Οθόνη Αφετηρίας.',
+  'install.open': 'Άνοιξε το Vmeste από εκεί και συνδέσου.',
+
   'settings.title': 'Ρυθμίσεις',
   'settings.back': 'Πίσω στα βήματα',
   'settings.language': 'Γλώσσα',
