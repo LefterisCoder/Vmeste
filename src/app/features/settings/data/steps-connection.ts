@@ -1,6 +1,8 @@
 import { inject, InjectionToken } from '@angular/core';
+import { Backend } from '../../../core/backend/backend';
 import { People, PersonId } from '../../../core/people/people';
 import { mockLatency } from '../../../core/mock/mock-support';
+import { SupabaseStepsConnectionRepository } from './supabase-steps-connection-repository';
 
 export interface StepsConnection {
   readonly person: PersonId;
@@ -14,11 +16,14 @@ export interface StepsConnectionRepository {
   onChange(listener: () => void): () => void;
 }
 
-/** Sample status from the design. Swapped for the real implementation in Phase 4. */
+/** The sample status from the design without a backend. */
 export const STEPS_CONNECTION_REPOSITORY = new InjectionToken<StepsConnectionRepository>(
   'StepsConnectionRepository',
   {
     factory: () => {
+      if (inject(Backend).enabled) {
+        return inject(SupabaseStepsConnectionRepository);
+      }
       const people = inject(People);
       const openedAt = new Date().toISOString();
       return {

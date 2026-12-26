@@ -1,7 +1,7 @@
-import { SAMPLE_RECIPES } from './sample-recipes';
+import { RECIPES } from './recipes';
 
-describe('SAMPLE_RECIPES', () => {
-  it.each(SAMPLE_RECIPES)('$id is complete', (recipe) => {
+describe('RECIPES', () => {
+  it.each(RECIPES)('$id is complete', (recipe) => {
     const texts = [
       recipe.name,
       recipe.note,

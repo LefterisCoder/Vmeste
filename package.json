@@ -4,7 +4,9 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:live": "ng serve --configuration live",
     "build": "ng build",
+    "build:demo": "ng build --configuration production,demo",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
@@ -22,6 +24,7 @@
     "@angular/router": "^22.3.0",
     "@fontsource-variable/commissioner": "^6.0.0",
     "@jsverse/transloco": "^8.4.1",
+    "@supabase/supabase-js": "^2.121.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

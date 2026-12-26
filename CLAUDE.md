@@ -6,20 +6,24 @@ The scope and design are in `design/BRIEF.md` and `design/screens/*.html`. That 
 ## Commands
 
 ```bash
-npm start              # dev server on http://localhost:4200
+npm start              # dev server on http://localhost:4200, with sample data
+npm run start:live     # the same with the real database, needs signing in
 npm run lint           # ESLint
 npm test               # unit tests, watch mode
 npm test -- --watch=false
-npm run build          # production build
+npm run build          # production build with the real database
+npm run build:demo     # production build with sample data, for showing publicly
 npm run format         # Prettier
 ```
+
+Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supabase test db`.
 
 ## Rules
 
 - Never stage, commit or push. The owner makes every git commit.
-- Never put secrets or personal data in the code. The repository is public.
+- Never put secrets or personal data in the code. The repository is public. Only the project address and publishable key belong in `environment.live.ts`.
 - Ask before adding a dependency that is not in the brief.
-- Work on one phase at a time, then stop and summarise. Phases 1 to 3 are built. Phase 4 needs approval.
+- Work on one phase at a time, then stop and summarise. Phases 1 to 4 are built. Phase 5 needs approval.
 - A phase is done when lint, unit tests and the production build pass and its screens are checked in a browser at 390x844 in Greek, English and Russian. The app is mostly used on iPhones, so also check 320 px wide, landscape, touch, and the notch and home bar areas. Say clearly what could not be checked.
 - Match the design screens closely, but don't copy the prototype code.
 
@@ -34,7 +38,7 @@ npm run format         # Prettier
 ## Conventions
 
 - `core` holds app-wide code, `shared` reusable UI, `features/<name>` one screen area.
-- Components never talk to a backend. Each feature has a repository interface behind an `InjectionToken`, with a mock and later a real implementation.
+- Components never talk to a backend. Each feature has a repository interface behind an `InjectionToken`, with a mock and a Supabase implementation. `Backend.enabled` picks one.
 - All visible text goes through `I18n.translate()` with a typed key. `translations/en.ts` defines the keys.
 - Numbers, dates and times go through `I18n`, which uses `Intl`.
 - Days are `LocalDate` strings (YYYY-MM-DD) in the phone's time zone, never `Date` objects.
@@ -44,7 +48,15 @@ npm run format         # Prettier
 - `RecipeSessions` keeps ticks, the cooking step and timers on the phone. Timers store their end time, never a countdown.
 - Screens with the tab bar are children of `TabLayout` in `app.routes.ts`. Full-screen ones are next to it.
 - Money is whole cents. New ids come from `newId()`, which also works without HTTPS.
-- The other person's surprises must never reach the phone. Filter them in the repository, never in a component.
+- The other person's surprises must never reach the phone. The database rules on `wishes` enforce it, never the app.
 - The step goal is set only in `core/config/goal.ts`.
 - To add a walking route, add an entry to `features/steps/data/walk-routes.ts`.
 - Person A is always blue and person B always amber. Use `.person-mark`, which gives amber its contrast outline.
+
+## Database
+
+- `supabase/migrations` is the only source of the schema. Never change the database by hand. Add a migration, test it locally, then apply it.
+- Every new table needs grants, row level security and tests in `supabase/tests`. Try each rule as A, as B, as a stranger and signed out.
+- Live updates only name the list that changed, on a private channel per person. Don't use Postgres Changes: it announces deleted surprises.
+- After a schema change, generate `core/backend/database.types.ts` again.
+- `Account` decides whether the screens open. An account without a row in `profiles` has no access.

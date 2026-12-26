@@ -1,0 +1,83 @@
+import { TestBed } from '@angular/core/testing';
+import { fakeBackend } from '../../../testing/fake-backend';
+import { LiveUpdates } from '../backend/live-updates';
+import { People } from '../people/people';
+import { Account } from './account';
+
+const PROFILES = [
+  { user_id: 'user-a', person: 'a', display_name: 'Ada' },
+  { user_id: 'user-b', person: 'b', display_name: 'Ben' },
+];
+
+const session = (id: string) => ({
+  access_token: `header.${btoa(JSON.stringify({ sub: id, exp: 4_000_000_000 }))}.signature`,
+  refresh_token: 'refresh',
+  token_type: 'bearer',
+  expires_in: 3600,
+  user: { id, aud: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: '' },
+});
+
+describe('Account', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const setup = async (options: { signInAs?: string; profiles?: 'fail' } = {}) => {
+    localStorage.clear();
+    const { provider, requests } = fakeBackend(({ path }) => {
+      if (path.startsWith('token')) {
+        return options.signInAs
+          ? { body: session(options.signInAs) }
+          : { status: 400, body: { code: 'invalid_credentials', message: 'no' } };
+      }
+      if (path.startsWith('profiles')) {
+        return options.profiles === 'fail'
+          ? { status: 400, body: { message: 'down' } }
+          : { body: options.signInAs === 'stranger' ? [] : PROFILES };
+      }
+      return { status: 204 };
+    });
+    const start = vi.fn();
+    TestBed.configureTestingModule({
+      providers: [provider, { provide: LiveUpdates, useValue: { start } }],
+    });
+    const account = TestBed.inject(Account);
+    await vi.waitFor(() => expect(account.status()).not.toBe('starting'));
+    return { account, people: TestBed.inject(People), start, requests };
+  };
+
+  it('needs no account for the sample version', async () => {
+    const account = TestBed.inject(Account);
+    expect(account.required).toBe(false);
+    expect(account.status()).toBe('signedIn');
+  });
+
+  it('signs in and knows who is who', async () => {
+    const { account, people, start } = await setup({ signInAs: 'user-b' });
+    expect(account.status()).toBe('signedOut');
+
+    expect(await account.signIn('ben@vmeste.test', 'secret')).toBe('signedIn');
+    expect(account.status()).toBe('signedIn');
+    expect(people.currentPerson()).toBe('b');
+    expect(people.nameOf('a')).toBe('Ada');
+    expect(start).toHaveBeenCalledExactlyOnceWith('b');
+  });
+
+  it('tells wrong details apart from other failures', async () => {
+    const { account } = await setup();
+    expect(await account.signIn('ben@vmeste.test', 'wrong')).toBe('wrongDetails');
+    expect(account.status()).toBe('signedOut');
+  });
+
+  it('stays closed for an account without a profile', async () => {
+    const { account, start, requests } = await setup({ signInAs: 'stranger' });
+    expect(await account.signIn('eve@vmeste.test', 'secret')).toBe('notAMember');
+    expect(account.status()).toBe('signedOut');
+    expect(start).not.toHaveBeenCalled();
+    expect(requests.some(({ path }) => path.startsWith('logout'))).toBe(true);
+  });
+
+  it('stays closed when the names cannot be loaded', async () => {
+    const { account } = await setup({ signInAs: 'user-a', profiles: 'fail' });
+    expect(await account.signIn('ada@vmeste.test', 'secret')).toBe('failed');
+    expect(account.status()).toBe('signedOut');
+  });
+});

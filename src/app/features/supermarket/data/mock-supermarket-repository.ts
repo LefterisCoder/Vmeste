@@ -1,6 +1,7 @@
 import { inject, Service } from '@angular/core';
 import { newId } from '../../../core/ids/new-id';
-import { Listeners, mockLatency } from '../../../core/mock/mock-support';
+import { Listeners } from '../../../core/listeners/listeners';
+import { mockLatency } from '../../../core/mock/mock-support';
 import { People } from '../../../core/people/people';
 import { SAMPLE_SHOPPING_ITEMS } from './sample-shopping-items';
 import { RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';

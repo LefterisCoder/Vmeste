@@ -1,0 +1,7 @@
+{
+  // Settings for a local copy, used by `supabase start` and `supabase test db`.
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "vmeste",
+  "db": { "major_version": 17 },
+  "auth": { "enable_signup": false },
+}

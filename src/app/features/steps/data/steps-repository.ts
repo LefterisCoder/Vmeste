@@ -1,7 +1,9 @@
 import { inject, InjectionToken } from '@angular/core';
+import { Backend } from '../../../core/backend/backend';
 import { LocalDate } from '../../../core/dates/local-date';
 import { DailySteps } from './daily-steps';
 import { MockStepsRepository } from './mock-steps-repository';
+import { SupabaseStepsRepository } from './supabase-steps-repository';
 
 export interface StepsRepository {
   /** Both people's steps from `from` to `to`, both days included. */
@@ -14,7 +16,8 @@ export interface StepsRepository {
   onChange(listener: () => void): () => void;
 }
 
-/** Swapped for the real implementation in Phase 4. */
+/** Sample data without a backend. */
 export const STEPS_REPOSITORY = new InjectionToken<StepsRepository>('StepsRepository', {
-  factory: () => inject(MockStepsRepository),
+  factory: () =>
+    inject(Backend).enabled ? inject(SupabaseStepsRepository) : inject(MockStepsRepository),
 });

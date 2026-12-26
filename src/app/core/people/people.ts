@@ -7,17 +7,26 @@ export interface Profile {
   readonly displayName: string;
 }
 
-/** Sample profiles. They come from the signed-in account once the backend exists (Phase 4). */
-const MOCK_PROFILES: readonly Profile[] = [
-  { id: 'a', displayName: 'Terry' },
-  { id: 'b', displayName: 'Oleksandra' },
+/** Made-up names for the sample version. The real ones are only in the database. */
+const SAMPLE_PROFILES: readonly Profile[] = [
+  { id: 'a', displayName: 'Nikos' },
+  { id: 'b', displayName: 'Olena' },
 ];
 
 @Service()
 export class People {
-  readonly profiles = signal(MOCK_PROFILES).asReadonly();
-  readonly currentPerson = signal<PersonId>('a').asReadonly();
+  readonly #profiles = signal(SAMPLE_PROFILES);
+  readonly #currentPerson = signal<PersonId>('a');
+
+  readonly profiles = this.#profiles.asReadonly();
+  readonly currentPerson = this.#currentPerson.asReadonly();
   readonly otherPerson = computed<PersonId>(() => (this.currentPerson() === 'a' ? 'b' : 'a'));
+
+  /** Called by `Account` after signing in, before any screen opens. */
+  use(profiles: readonly Profile[], currentPerson: PersonId): void {
+    this.#profiles.set(profiles);
+    this.#currentPerson.set(currentPerson);
+  }
 
   nameOf(id: PersonId): string {
     return this.profiles().find((profile) => profile.id === id)?.displayName ?? '';

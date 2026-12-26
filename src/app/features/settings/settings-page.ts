@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Account } from '../../core/account/account';
 import { Today } from '../../core/dates/today';
 import { I18n } from '../../core/i18n/i18n';
 import { Language, LANGUAGE_NAMES, LANGUAGES } from '../../core/i18n/language';
@@ -28,6 +29,10 @@ export class SettingsPage {
   protected readonly languages = LANGUAGES.map((id) => ({ id, name: LANGUAGE_NAMES[id] }));
   protected readonly failed = signal(false);
   protected readonly settingUp = signal(false);
+  protected readonly account = inject(Account);
+  protected readonly signingOut = signal(false);
+  protected readonly signOutFailed = signal(false);
+  protected readonly myName = computed(() => this.#people.nameOf(this.#people.currentPerson()));
 
   protected readonly connections = liveResource<readonly StepsConnection[], 'status'>({
     key: () => 'status',
@@ -55,6 +60,17 @@ export class SettingsPage {
       if (active instanceof HTMLInputElement) {
         active.checked = true;
       }
+    }
+  }
+
+  protected async signOut(): Promise<void> {
+    this.signOutFailed.set(false);
+    this.signingOut.set(true);
+    try {
+      await this.account.signOut();
+    } catch {
+      this.signOutFailed.set(true);
+      this.signingOut.set(false);
     }
   }
 

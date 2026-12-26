@@ -38,7 +38,7 @@ describe('SupermarketPage', () => {
     expect(headings).toEqual(['Vegetables', 'Meat and dairy', 'Cupboard']);
     expect(page.text).toContain('6 left');
     expect(page.text).toContain('Village sausage For Spetzofai 300 g');
-    expect(page.element.querySelector('[aria-label="Added by Oleksandra"]')).not.toBeNull();
+    expect(page.element.querySelector('[aria-label="Added by Olena"]')).not.toBeNull();
   });
 
   it('shows items, units and recipes in the chosen language', async () => {

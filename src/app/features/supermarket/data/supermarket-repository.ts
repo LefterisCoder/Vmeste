@@ -1,5 +1,7 @@
 import { inject, InjectionToken } from '@angular/core';
+import { Backend } from '../../../core/backend/backend';
 import { MockSupermarketRepository } from './mock-supermarket-repository';
+import { SupabaseSupermarketRepository } from './supabase-supermarket-repository';
 import { RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
 
 /**
@@ -28,8 +30,13 @@ export interface SupermarketRepository {
   onChange(listener: () => void): () => void;
 }
 
-/** Swapped for the real implementation in Phase 4. */
+/** Sample data without a backend. */
 export const SUPERMARKET_REPOSITORY = new InjectionToken<SupermarketRepository>(
   'SupermarketRepository',
-  { factory: () => inject(MockSupermarketRepository) },
+  {
+    factory: () =>
+      inject(Backend).enabled
+        ? inject(SupabaseSupermarketRepository)
+        : inject(MockSupermarketRepository),
+  },
 );

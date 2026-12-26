@@ -1,5 +1,7 @@
 import { inject, InjectionToken } from '@angular/core';
+import { Backend } from '../../../core/backend/backend';
 import { MockWishlistRepository } from './mock-wishlist-repository';
+import { SupabaseWishlistRepository } from './supabase-wishlist-repository';
 import { NewWish, Wish, WishChanges } from './wish';
 
 export interface WishlistRepository {
@@ -24,7 +26,8 @@ export interface WishlistRepository {
   onChange(listener: () => void): () => void;
 }
 
-/** Swapped for the real implementation in Phase 4. */
+/** Sample data without a backend. */
 export const WISHLIST_REPOSITORY = new InjectionToken<WishlistRepository>('WishlistRepository', {
-  factory: () => inject(MockWishlistRepository),
+  factory: () =>
+    inject(Backend).enabled ? inject(SupabaseWishlistRepository) : inject(MockWishlistRepository),
 });

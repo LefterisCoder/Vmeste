@@ -36,7 +36,7 @@ describe('WishlistPage', () => {
   it('shows each wish and what is still to buy', async () => {
     const page = await PageDriver.open(WishlistPage);
     expect(page.text).toContain('Air fryer For the kitchen €120');
-    expect(page.text).toContain('Silver earrings Hidden from Oleksandra €45');
+    expect(page.text).toContain('Silver earrings Hidden from Olena €45');
     // 120 + 95 + 60 + 80 + 45. The lamp for 35 is already bought.
     expect(page.text).toContain('Still to buy €400');
   });
@@ -67,7 +67,7 @@ describe('WishlistPage', () => {
     await page.type('What is it?', ' Tent ');
     await page.type('Price in euros', '89,90');
     await page.type('Note', 'Green');
-    await page.click(page.input('Oleksandra'));
+    await page.click(page.input('Olena'));
     await page.click(page.input('It’s a surprise'));
     await page.click(page.button('Add to wishlist'));
 

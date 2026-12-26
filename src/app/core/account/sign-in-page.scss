@@ -1,0 +1,38 @@
+:host,
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+header {
+  display: grid;
+  gap: 0.5rem;
+  padding: calc(3rem + env(safe-area-inset-top)) var(--space-page) 1.75rem;
+  background: var(--color-water);
+  line-height: 1.4;
+
+  p {
+    margin: 0;
+  }
+}
+
+.app-name {
+  font-weight: 700;
+}
+
+form {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.75rem var(--space-page) calc(var(--space-page) + env(safe-area-inset-bottom));
+}
+
+.field-error {
+  margin: 0;
+}
+
+@media (max-height: 480px) {
+  header {
+    padding-top: calc(1.25rem + env(safe-area-inset-top));
+  }
+}

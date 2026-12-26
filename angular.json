@@ -49,7 +49,24 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.live.ts"
+                }
+              ]
+            },
+            "demo": {
+              "fileReplacements": []
+            },
+            "live": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.live.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,
@@ -67,6 +84,9 @@
             },
             "development": {
               "buildTarget": "vmeste:build:development"
+            },
+            "live": {
+              "buildTarget": "vmeste:build:development,live"
             }
           },
           "defaultConfiguration": "development"

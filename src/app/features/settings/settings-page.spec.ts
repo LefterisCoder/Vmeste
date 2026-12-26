@@ -65,8 +65,8 @@ describe('SettingsPage', () => {
     expect(page.text).toContain('We couldn’t check the iPhones.');
 
     await page.click(page.button('Try again'));
-    expect(page.text).toMatch(/Terry Last sent today at \d\d:\d\d/);
-    expect(page.text).toContain('Oleksandra Not connected yet');
+    expect(page.text).toMatch(/Nikos Last sent today at \d\d:\d\d/);
+    expect(page.text).toContain('Olena Not connected yet');
 
     await page.click(page.button('Set up on this iPhone'));
     expect(page.text).toContain('Setup isn’t ready yet.');

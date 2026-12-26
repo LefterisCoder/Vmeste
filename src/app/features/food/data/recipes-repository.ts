@@ -1,5 +1,7 @@
 import { inject, InjectionToken } from '@angular/core';
+import { Backend } from '../../../core/backend/backend';
 import { MockRecipesRepository } from './mock-recipes-repository';
+import { SupabaseRecipesRepository } from './supabase-recipes-repository';
 import { Recipe } from './recipe';
 
 export interface RecipesRepository {
@@ -10,7 +12,8 @@ export interface RecipesRepository {
   onChange(listener: () => void): () => void;
 }
 
-/** Swapped for the real implementation in Phase 4. */
+/** Sample data without a backend. */
 export const RECIPES_REPOSITORY = new InjectionToken<RecipesRepository>('RecipesRepository', {
-  factory: () => inject(MockRecipesRepository),
+  factory: () =>
+    inject(Backend).enabled ? inject(SupabaseRecipesRepository) : inject(MockRecipesRepository),
 });

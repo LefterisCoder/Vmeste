@@ -1,7 +1,8 @@
 import { inject, Service } from '@angular/core';
 import { addDays, LocalDate } from '../../../core/dates/local-date';
 import { Today } from '../../../core/dates/today';
-import { Listeners, mockLatency } from '../../../core/mock/mock-support';
+import { Listeners } from '../../../core/listeners/listeners';
+import { mockLatency } from '../../../core/mock/mock-support';
 import { People, PersonId } from '../../../core/people/people';
 import { DailySteps } from './daily-steps';
 import type { StepsRepository } from './steps-repository';

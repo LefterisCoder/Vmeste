@@ -1,0 +1,40 @@
+<main>
+  <header>
+    <p class="app-name" lang="ru-Latn">Vmeste</p>
+    <h1 class="page-title">{{ i18n.translate('account.title') }}</h1>
+    <p>{{ i18n.translate('account.intro') }}</p>
+  </header>
+
+  <form [formRoot]="form">
+    <label class="field">
+      {{ i18n.translate('account.email') }}
+      <input
+        type="email"
+        autocomplete="username"
+        autocapitalize="none"
+        spellcheck="false"
+        aria-describedby="sign-in-error"
+        [attr.aria-invalid]="error() === 'account.missing' && form.email().invalid()"
+        [formField]="form.email"
+      />
+    </label>
+    <label class="field">
+      {{ i18n.translate('account.password') }}
+      <input
+        type="password"
+        autocomplete="current-password"
+        aria-describedby="sign-in-error"
+        [attr.aria-invalid]="error() === 'account.missing' && form.password().invalid()"
+        [formField]="form.password"
+      />
+    </label>
+    <p id="sign-in-error" class="field-error" role="alert">
+      @if (error(); as key) {
+        {{ i18n.translate(key) }}
+      }
+    </p>
+    <button type="submit" class="button button--primary" [disabled]="busy()">
+      {{ i18n.translate('account.signIn') }}
+    </button>
+  </form>
+</main>

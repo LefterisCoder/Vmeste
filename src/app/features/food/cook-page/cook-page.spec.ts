@@ -23,7 +23,7 @@ describe('CookPage', () => {
   it('walks through the steps with a task for the other person', async () => {
     const page = await open();
     expect(page.text).toContain('Step 1 of 6');
-    expect(page.text).toContain('Meanwhile, Oleksandra Cut the peppers into wide strips.');
+    expect(page.text).toContain('Meanwhile, Olena Cut the peppers into wide strips.');
     expect(page.button('Back').disabled).toBe(true);
     expect(page.text).not.toContain('Start timer');
 

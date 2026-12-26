@@ -1,5 +1,6 @@
 import { inject, Service } from '@angular/core';
-import { Listeners, mockLatency } from '../../../core/mock/mock-support';
+import { Listeners } from '../../../core/listeners/listeners';
+import { mockLatency } from '../../../core/mock/mock-support';
 import { People } from '../../../core/people/people';
 import { Recipe } from './recipe';
 import type { RecipesRepository } from './recipes-repository';

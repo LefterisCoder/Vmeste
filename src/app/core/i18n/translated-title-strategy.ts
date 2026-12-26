@@ -1,6 +1,7 @@
 import { effect, inject, Service, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
+import { Account } from '../account/account';
 import { I18n } from './i18n';
 import type { TranslationKey } from './translations/en';
 
@@ -12,12 +13,14 @@ export const titleKey = (key: TranslationKey): TranslationKey => key;
 export class TranslatedTitleStrategy extends TitleStrategy {
   readonly #title = inject(Title);
   readonly #i18n = inject(I18n);
+  readonly #account = inject(Account);
   readonly #key = signal<TranslationKey | undefined>(undefined);
 
   constructor() {
     super();
     effect(() => {
-      const key = this.#key();
+      const signedOut = this.#account.status() === 'signedOut';
+      const key = signedOut ? 'account.title' : this.#key();
       this.#title.setTitle(key ? `${this.#i18n.translate(key)} · Vmeste` : 'Vmeste');
     });
   }
