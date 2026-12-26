@@ -30,6 +30,7 @@ export class CookPage {
   protected readonly recipes = liveResource<readonly Recipe[], 'list'>({
     key: () => 'list',
     load: () => this.#repository.load(),
+    saved: () => this.#repository.saved(),
     onChange: (listener) => this.#repository.onChange(listener),
   });
   protected readonly steps = computed(

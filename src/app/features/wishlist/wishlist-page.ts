@@ -1,6 +1,7 @@
 import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { I18n } from '../../core/i18n/i18n';
 import { People, PersonId } from '../../core/people/people';
+import { saveFailedMessage } from '../../shared/connectivity/save-failed-message';
 import { Icon } from '../../shared/icon/icon';
 import { liveResource } from '../../shared/live-resource/live-resource';
 import { LoadError } from '../../shared/load-error/load-error';
@@ -28,10 +29,12 @@ export class WishlistPage {
   readonly #people = inject(People);
   private readonly addButton = viewChild.required<ElementRef<HTMLButtonElement>>('addButton');
   protected readonly i18n = inject(I18n);
+  protected readonly saveFailedMessage = saveFailedMessage();
 
   protected readonly wishes = liveResource<readonly Wish[], 'list'>({
     key: () => 'list',
     load: () => this.#repository.load(),
+    saved: () => this.#repository.saved(),
     onChange: (listener) => this.#repository.onChange(listener),
   });
   protected readonly filter = signal<WishFilter>('all');

@@ -1,4 +1,4 @@
-import { inject, InjectionToken } from '@angular/core';
+import { inject, InjectionToken, Signal } from '@angular/core';
 import { Backend } from '../../../core/backend/backend';
 import { MockSupermarketRepository } from './mock-supermarket-repository';
 import { SupabaseSupermarketRepository } from './supabase-supermarket-repository';
@@ -10,6 +10,10 @@ import { RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
  */
 export interface SupermarketRepository {
   load(): Promise<readonly ShoppingItem[]>;
+  /** The list on this phone, with the waiting changes, to show straight away and without a signal. */
+  saved(): readonly ShoppingItem[] | undefined;
+  /** How many changes still have to be sent. */
+  readonly waiting: Signal<number>;
   /** Adds something typed by the signed-in person. */
   add(name: string): Promise<void>;
   /**

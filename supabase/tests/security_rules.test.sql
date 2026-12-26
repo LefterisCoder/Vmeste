@@ -155,6 +155,17 @@ select results_eq(
   $$ values ('Milk', null::int, 'a', false), ('onion', 1, 'a', true),
             ('rice', 200, 'a', false), ('onion', 2, 'b', false) $$,
   'what is still to buy is updated, a bought one is added again');
+delete from shopping_items where recipe_id = 'soup' and not ticked;
+select lives_ok($$ select add_recipe_items('stew', '{"el":"Σ","en":"S","ru":"С"}', item) from (values
+  ('[{"id":"00000000-0000-4000-8000-0000000000e1","ingredient_id":"leek","name":{"el":"Π","en":"Leek","ru":"Л"},"amount_value":1,"aisle":"vegetables"}]'::jsonb)
+  ) as sent (item) $$, 'the phone can choose the id of an ingredient');
+select isnt_empty($$ update shopping_items set ticked = true
+  where id = '00000000-0000-4000-8000-0000000000e1' returning id $$, 'so a later tick finds it');
+select lives_ok($$ select add_recipe_items('stew', '{"el":"Σ","en":"S","ru":"С"}',
+  '[{"id":"00000000-0000-4000-8000-0000000000e1","ingredient_id":"leek","name":{"el":"Π","en":"Leek","ru":"Л"},"amount_value":1,"aisle":"vegetables"}]') $$,
+  'sending the same change again is fine');
+select is((select count(*) from shopping_items where recipe_id = 'stew'), 1::bigint, 'and adds nothing twice');
+delete from shopping_items where recipe_id = 'stew';
 select throws_ok($$ insert into shopping_items (name, added_by) values ('"X"', 'a') $$, '42501', null,
   'B cannot add an item as A');
 select isnt_empty($$ delete from shopping_items where ticked returning id $$, 'B removes ticked items');

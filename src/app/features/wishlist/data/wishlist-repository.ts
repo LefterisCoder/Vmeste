@@ -10,6 +10,8 @@ export interface WishlistRepository {
    * left out before the data reaches the phone, so nothing in the app can count or show them.
    */
   load(): Promise<readonly Wish[]>;
+  /** What this phone kept from the last load, to show straight away and without a signal. */
+  saved(): readonly Wish[] | undefined;
   add(wish: NewWish): Promise<void>;
   /**
    * Both people may edit any wish they can see, but only its creator may change `surprise`.

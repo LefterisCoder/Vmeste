@@ -31,4 +31,6 @@ export interface ShoppingItem {
   /** The recipe it was added for. */
   readonly recipe: RecipeSource | null;
   readonly ticked: boolean;
+  /** Set while a change to it still has to be sent. */
+  readonly waiting?: boolean;
 }

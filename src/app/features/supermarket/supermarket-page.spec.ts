@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PageDriver } from '../../../testing/page-driver';
 import { I18n } from '../../core/i18n/i18n';
@@ -11,6 +12,8 @@ class FakeRepository implements SupermarketRepository {
   items: readonly ShoppingItem[] = SAMPLE_SHOPPING_ITEMS;
   notify: () => void = () => undefined;
   readonly load = vi.fn(async (): Promise<readonly ShoppingItem[]> => this.items);
+  readonly waiting = signal(0);
+  readonly saved = (): readonly ShoppingItem[] | undefined => undefined;
   readonly add = vi.fn(async () => undefined);
   readonly addForRecipe = vi.fn(async () => undefined);
   readonly setTicked = vi.fn(async () => undefined);

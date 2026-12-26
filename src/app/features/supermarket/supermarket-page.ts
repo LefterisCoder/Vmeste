@@ -3,6 +3,7 @@ import { form, FormField, FormRoot, maxLength } from '@angular/forms/signals';
 import { I18n } from '../../core/i18n/i18n';
 import type { TranslationKey } from '../../core/i18n/translations/en';
 import { People } from '../../core/people/people';
+import { Icon } from '../../shared/icon/icon';
 import { liveResource } from '../../shared/live-resource/live-resource';
 import { LoadError } from '../../shared/load-error/load-error';
 import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
@@ -20,7 +21,7 @@ const MAX_NAME_LENGTH = 80;
 
 @Component({
   selector: 'app-supermarket-page',
-  imports: [FormField, FormRoot, LoadError, OfflineNotice, PersonMark],
+  imports: [FormField, FormRoot, Icon, LoadError, OfflineNotice, PersonMark],
   templateUrl: './supermarket-page.html',
   styleUrl: './supermarket-page.scss',
 })
@@ -32,7 +33,14 @@ export class SupermarketPage {
   protected readonly items = liveResource<readonly ShoppingItem[], 'list'>({
     key: () => 'list',
     load: () => this.#repository.load(),
+    saved: () => this.#repository.saved(),
     onChange: (listener) => this.#repository.onChange(listener),
+  });
+  protected readonly waiting = computed(() => {
+    const count = this.#repository.waiting();
+    return count > 0
+      ? this.i18n.plural('supermarket.waiting', count, { count: this.i18n.number(count) })
+      : null;
   });
   protected readonly saveFailed = signal(false);
 
@@ -57,6 +65,7 @@ export class SupermarketPage {
       items: items.map((item) => ({
         id: item.id,
         ticked: item.ticked,
+        waiting: item.waiting,
         name: this.i18n.pick(item.name),
         recipe: item.recipe
           ? this.i18n.translate('supermarket.forRecipe', {

@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { inject, Service } from '@angular/core';
 import { Listeners } from '../listeners/listeners';
 import type { PersonId } from '../people/people';
-import { Backend } from './backend';
+import type { BackendClient } from './backend';
 
 const LISTS = ['daily_steps', 'shopping_items', 'wishes', 'recipe_likes'] as const;
 
@@ -14,7 +14,6 @@ export type LiveList = (typeof LISTS)[number];
  */
 @Service()
 export class LiveUpdates {
-  readonly #backend = inject(Backend);
   readonly #document = inject(DOCUMENT);
   readonly #listeners = new Map(LISTS.map((list) => [list as string, new Listeners()]));
 
@@ -28,8 +27,8 @@ export class LiveUpdates {
     this.#listeners.get(list)?.notify();
   }
 
-  start(person: PersonId): void {
-    this.#backend.client
+  start(client: BackendClient, person: PersonId): void {
+    client
       .channel(`person:${person}`, { config: { private: true } })
       .on('broadcast', { event: '*' }, ({ event }) => this.#listeners.get(event)?.notify())
       .subscribe((status) => {
@@ -38,6 +37,7 @@ export class LiveUpdates {
           this.#everythingMayHaveChanged();
         }
       });
+    this.#document.defaultView?.addEventListener('online', () => this.#everythingMayHaveChanged());
     // iOS cuts the connection of an app in the background without telling it.
     this.#document.addEventListener('visibilitychange', () => {
       if (this.#document.visibilityState === 'visible') {

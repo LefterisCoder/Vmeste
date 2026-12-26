@@ -1,6 +1,7 @@
 import { inject, Service } from '@angular/core';
 import { Backend } from '../../../core/backend/backend';
 import { LiveUpdates } from '../../../core/backend/live-updates';
+import { SavedData } from '../../../core/offline/saved-data';
 import { newId } from '../../../core/ids/new-id';
 import type { PersonId } from '../../../core/people/people';
 import { NewWish, Wish, WishChanges, WishOwner } from './wish';
@@ -9,11 +10,12 @@ import type { WishlistRepository } from './wishlist-repository';
 /** Nothing here filters surprises: the database never sends the other person's. */
 @Service()
 export class SupabaseWishlistRepository implements WishlistRepository {
-  readonly #client = inject(Backend).client;
+  readonly #backend = inject(Backend);
+  readonly #saved = inject(SavedData);
   readonly #live = inject(LiveUpdates);
 
   async load(): Promise<readonly Wish[]> {
-    const { data } = await this.#client
+    const { data } = await this.#backend.client
       .from('wishes')
       .select(
         'id, name, priceCents:price_cents, note, owner, surprise, createdBy:created_by, bought',
@@ -22,11 +24,16 @@ export class SupabaseWishlistRepository implements WishlistRepository {
       .order('id')
       .overrideTypes<{ owner: WishOwner; createdBy: PersonId }[]>()
       .throwOnError();
+    this.#saved.write('wishes', data);
     return data;
   }
 
+  saved(): readonly Wish[] | undefined {
+    return this.#saved.read('wishes');
+  }
+
   async add({ priceCents, ...wish }: NewWish): Promise<void> {
-    await this.#client
+    await this.#backend.client
       .from('wishes')
       .upsert({ ...wish, id: newId(), price_cents: priceCents }, { ignoreDuplicates: true })
       .throwOnError();
@@ -34,7 +41,7 @@ export class SupabaseWishlistRepository implements WishlistRepository {
   }
 
   async update(id: string, { priceCents, ...changes }: WishChanges): Promise<void> {
-    const { data } = await this.#client
+    const { data } = await this.#backend.client
       .from('wishes')
       .update({ ...changes, ...(priceCents !== undefined && { price_cents: priceCents }) })
       .eq('id', id)
@@ -47,12 +54,12 @@ export class SupabaseWishlistRepository implements WishlistRepository {
   }
 
   async delete(id: string): Promise<void> {
-    await this.#client.from('wishes').delete().eq('id', id).throwOnError();
+    await this.#backend.client.from('wishes').delete().eq('id', id).throwOnError();
     this.#live.changed('wishes');
   }
 
   async setBought(id: string, bought: boolean): Promise<void> {
-    await this.#client.from('wishes').update({ bought }).eq('id', id).throwOnError();
+    await this.#backend.client.from('wishes').update({ bought }).eq('id', id).throwOnError();
     this.#live.changed('wishes');
   }
 

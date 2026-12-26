@@ -17,7 +17,10 @@ describe('FoodPage', () => {
       providers: [
         provideRouter([]),
         provideI18n(),
-        { provide: RECIPES_REPOSITORY, useValue: { load, onChange: () => () => undefined } },
+        {
+          provide: RECIPES_REPOSITORY,
+          useValue: { load, saved: () => undefined, onChange: () => () => undefined },
+        },
       ],
     });
     await TestBed.inject(I18n).use('en');

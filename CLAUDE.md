@@ -23,7 +23,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - Never stage, commit or push. The owner makes every git commit.
 - Never put secrets or personal data in the code. The repository is public. Only the project address and publishable key belong in `environment.live.ts`.
 - Ask before adding a dependency that is not in the brief.
-- Work on one phase at a time, then stop and summarise. Phases 1 to 5 and part 1 of Phase 6 (online and installed) are built. Part 2 (offline data and sync) is next.
+- Work on one phase at a time, then stop and summarise. All six phases are built.
 - A phase is done when lint, unit tests and the production build pass and its screens are checked in a browser at 390x844 in Greek, English and Russian. The app is mostly used on iPhones, so also check 320 px wide, landscape, touch, and the notch and home bar areas. Say clearly what could not be checked.
 - Match the design screens closely, but don't copy the prototype code.
 
@@ -42,7 +42,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - All visible text goes through `I18n.translate()` with a typed key. `translations/en.ts` defines the keys.
 - Numbers, dates and times go through `I18n`, which uses `Intl`.
 - Days are `LocalDate` strings (YYYY-MM-DD) in the phone's time zone, never `Date` objects.
-- Load data that both phones can change with `liveResource()`. It reloads on changes and keeps the last value when a load fails.
+- Load data that both phones can change with `liveResource()`. It shows what the phone saved, reloads on changes and keeps the last value when a load fails.
 - Recipe amounts are for one person. Format them with `I18n.amount()` after `scaleAmount()`.
 - Texts with a count use `I18n.plural()` with keys ending in `.one`, `.few`, `.many` and `.other`.
 - `RecipeSessions` keeps ticks, the cooking step and timers on the phone. Timers store their end time, never a countdown.
@@ -62,6 +62,14 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - `Account` decides whether the screens open. An account without a row in `profiles` has no access.
 - Face ID is a passkey (`FaceId`). It shows only when the phone supports it and passkeys are on in the Supabase dashboard. Passkeys belong to one web address, so set the relying party to the final one and keep it.
 - Steps arrive through the Edge Function `supabase/functions/steps`, which only passes them to `record_steps()`. Keep the rules in that database function, where they are tested. `docs/steps-shortcut.md` explains the Shortcut.
+
+## Without a signal
+
+- `SavedData` keeps the last lists, the membership and the waiting changes on the phone. Signing out deletes them. Raise the number in its prefix when the shape of saved data changes.
+- `Account` opens the screens from the saved membership and checks the session afterwards.
+- Only the supermarket list can be changed offline. `SupabaseSupermarketRepository` queues every change, sends them in order and shows them on top of the last list. `applyChange()` must follow the same rules as the database.
+- Sending a change twice must do no harm, because an answer can get lost. So ids are made on the phone.
+- `Backend.client` throws while offline, so read it when it is needed and never keep it in a field.
 
 ## Going online
 

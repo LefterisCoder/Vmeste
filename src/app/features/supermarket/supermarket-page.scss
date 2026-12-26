@@ -43,6 +43,33 @@ form {
   }
 }
 
+/* With a signal a change is sent within moments, so don't flash these. */
+.waiting,
+.not-sent {
+  animation: appear 0s 1.5s backwards;
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+.waiting {
+  padding: 0.75rem var(--space-page) 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.not-sent {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.25rem;
+  color: var(--color-muted);
+  vertical-align: -0.125rem;
+}
+
 .content {
   padding: 0.25rem var(--space-page) 1rem;
 }
@@ -112,7 +139,7 @@ app-person-mark {
 }
 
 /* Muted text rather than transparency, which would drop below the AA contrast. */
-.ticked .name {
+.ticked .text {
   color: var(--color-muted);
   text-decoration: line-through;
 }

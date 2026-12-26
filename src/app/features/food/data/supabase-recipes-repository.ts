@@ -1,6 +1,7 @@
 import { inject, Service } from '@angular/core';
 import { Backend } from '../../../core/backend/backend';
 import { LiveUpdates } from '../../../core/backend/live-updates';
+import { SavedData } from '../../../core/offline/saved-data';
 import { People, PersonId } from '../../../core/people/people';
 import { Recipe } from './recipe';
 import { RECIPES } from './recipes';
@@ -14,29 +15,34 @@ interface Like {
 /** The recipes are part of the app. Only the likes come from the database. */
 @Service()
 export class SupabaseRecipesRepository implements RecipesRepository {
-  readonly #client = inject(Backend).client;
+  readonly #backend = inject(Backend);
+  readonly #saved = inject(SavedData);
   readonly #live = inject(LiveUpdates);
   readonly #person = inject(People).currentPerson;
-  #likes: readonly Like[] = [];
 
   async load(): Promise<readonly Recipe[]> {
-    const { data } = await this.#client
-      .from('recipe_likes')
-      .select('person, recipe_id')
-      .order('person')
-      .overrideTypes<Like[]>();
-    // Without a signal the recipes still work, with the last known likes.
-    this.#likes = data ?? this.#likes;
-    return RECIPES.map((recipe) => ({
-      ...recipe,
-      likedBy: this.#likes
-        .filter(({ recipe_id }) => recipe_id === recipe.id)
-        .map(({ person }) => person),
-    }));
+    try {
+      const { data } = await this.#backend.client
+        .from('recipe_likes')
+        .select('person, recipe_id')
+        .order('person')
+        .overrideTypes<Like[]>()
+        .throwOnError();
+      this.#saved.write('recipe-likes', data);
+      return withLikes(data);
+    } catch {
+      // Without a signal the recipes still work, with the last known likes.
+      return this.saved() ?? withLikes([]);
+    }
+  }
+
+  saved(): readonly Recipe[] | undefined {
+    const likes = this.#saved.read<readonly Like[]>('recipe-likes');
+    return likes && withLikes(likes);
   }
 
   async setLiked(id: string, liked: boolean): Promise<void> {
-    const likes = this.#client.from('recipe_likes');
+    const likes = this.#backend.client.from('recipe_likes');
     await (
       liked
         ? likes.upsert(
@@ -51,4 +57,11 @@ export class SupabaseRecipesRepository implements RecipesRepository {
   onChange(listener: () => void): () => void {
     return this.#live.listen('recipe_likes', listener);
   }
+}
+
+function withLikes(likes: readonly Like[]): readonly Recipe[] {
+  return RECIPES.map((recipe) => ({
+    ...recipe,
+    likedBy: likes.filter(({ recipe_id }) => recipe_id === recipe.id).map(({ person }) => person),
+  }));
 }

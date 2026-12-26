@@ -9,6 +9,7 @@ export const en = {
   'common.cancel': 'Cancel',
   'common.retry': 'Try again',
   'common.offline': 'You’re offline. This may not be the latest.',
+  'common.needsConnection': 'This needs a connection. Try again when you’re online.',
   'common.saveFailed': 'That didn’t save. Please try again.',
   'common.close': 'Close',
 
@@ -97,6 +98,11 @@ export const en = {
   'supermarket.forRecipe': 'For {{ recipe }}',
   'supermarket.addedBy': 'Added by {{ name }}',
   'supermarket.removeTicked': 'Remove ticked items',
+  'supermarket.waiting.one': '{{ count }} change will be sent when there’s a signal.',
+  'supermarket.waiting.few': '{{ count }} changes will be sent when there’s a signal.',
+  'supermarket.waiting.many': '{{ count }} changes will be sent when there’s a signal.',
+  'supermarket.waiting.other': '{{ count }} changes will be sent when there’s a signal.',
+  'supermarket.notSent': 'Not sent yet',
   'supermarket.loading': 'Loading the list',
   'supermarket.empty': 'Nothing to buy. Add the first thing above.',
   'supermarket.error': 'We couldn’t load the list.',
@@ -146,6 +152,16 @@ export const en = {
   'account.unavailable': 'We couldn’t reach Vmeste. Check your connection and try again.',
   'account.signedInAs': 'Signed in as {{ name }}',
   'account.signOut': 'Sign out',
+  'account.unsent.one':
+    '{{ count }} change to the supermarket list hasn’t been sent yet. Signing out deletes it.',
+  'account.unsent.few':
+    '{{ count }} changes to the supermarket list haven’t been sent yet. Signing out deletes them.',
+  'account.unsent.many':
+    '{{ count }} changes to the supermarket list haven’t been sent yet. Signing out deletes them.',
+  'account.unsent.other':
+    '{{ count }} changes to the supermarket list haven’t been sent yet. Signing out deletes them.',
+  'account.stay': 'Stay signed in',
+  'account.signOutAnyway': 'Sign out anyway',
   'account.signOutFailed': 'That didn’t work. Check your connection and try again.',
 
   'account.faceIdCancelled': 'Face ID wasn’t used. Try again, or use your password.',

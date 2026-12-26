@@ -2,6 +2,7 @@ import { Component, computed, inject, input, linkedSignal, signal } from '@angul
 import { RouterLink } from '@angular/router';
 import { I18n } from '../../../core/i18n/i18n';
 import { People } from '../../../core/people/people';
+import { saveFailedMessage } from '../../../shared/connectivity/save-failed-message';
 import { Icon } from '../../../shared/icon/icon';
 import { liveResource } from '../../../shared/live-resource/live-resource';
 import { LoadError } from '../../../shared/load-error/load-error';
@@ -24,6 +25,7 @@ export class RecipePage {
   readonly #sessions = inject(RecipeSessions);
   readonly #people = inject(People);
   protected readonly i18n = inject(I18n);
+  protected readonly saveFailedMessage = saveFailedMessage();
 
   /** From the address. */
   readonly recipeId = input.required<string>();
@@ -33,6 +35,7 @@ export class RecipePage {
   protected readonly recipes = liveResource<readonly Recipe[], 'list'>({
     key: () => 'list',
     load: () => this.#repository.load(),
+    saved: () => this.#repository.saved(),
     onChange: (listener) => this.#repository.onChange(listener),
   });
   protected readonly recipe = computed(() =>

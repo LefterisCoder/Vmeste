@@ -12,6 +12,7 @@ const ICON_PATHS = {
   back: 'M15 5l-7 7 7 7',
   close: 'M6 6l12 12M18 6L6 18',
   share: 'M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2',
+  waiting: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l3 2',
   heart: 'M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z',
 } as const;
 

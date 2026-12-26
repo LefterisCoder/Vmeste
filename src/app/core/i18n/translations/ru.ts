@@ -10,6 +10,7 @@ export const ru: Translations = {
   'common.cancel': 'Отмена',
   'common.retry': 'Попробовать ещё раз',
   'common.offline': 'Нет сети. Возможно, это не последние данные.',
+  'common.needsConnection': 'Для этого нужен интернет. Попробуй ещё раз, когда будет связь.',
   'common.saveFailed': 'Не удалось сохранить. Попробуй ещё раз.',
   'common.close': 'Закрыть',
 
@@ -98,6 +99,11 @@ export const ru: Translations = {
   'supermarket.forRecipe': 'Рецепт: {{ recipe }}',
   'supermarket.addedBy': 'Кто добавил: {{ name }}',
   'supermarket.removeTicked': 'Убрать отмеченное',
+  'supermarket.waiting.one': '{{ count }} изменение отправится, когда появится связь.',
+  'supermarket.waiting.few': '{{ count }} изменения отправятся, когда появится связь.',
+  'supermarket.waiting.many': '{{ count }} изменений отправятся, когда появится связь.',
+  'supermarket.waiting.other': '{{ count }} изменения отправятся, когда появится связь.',
+  'supermarket.notSent': 'Ещё не отправлено',
   'supermarket.loading': 'Загружаем список',
   'supermarket.empty': 'Покупать нечего. Добавь первый продукт выше.',
   'supermarket.error': 'Не удалось загрузить список.',
@@ -147,6 +153,16 @@ export const ru: Translations = {
   'account.unavailable': 'Нет связи с Vmeste. Проверь интернет и попробуй ещё раз.',
   'account.signedInAs': 'Аккаунт: {{ name }}',
   'account.signOut': 'Выйти',
+  'account.unsent.one':
+    '{{ count }} изменение в списке покупок ещё не отправлено. Если выйти, оно пропадёт.',
+  'account.unsent.few':
+    '{{ count }} изменения в списке покупок ещё не отправлены. Если выйти, они пропадут.',
+  'account.unsent.many':
+    '{{ count }} изменений в списке покупок ещё не отправлены. Если выйти, они пропадут.',
+  'account.unsent.other':
+    '{{ count }} изменения в списке покупок ещё не отправлены. Если выйти, они пропадут.',
+  'account.stay': 'Остаться',
+  'account.signOutAnyway': 'Всё равно выйти',
   'account.signOutFailed': 'Не получилось. Проверь интернет и попробуй ещё раз.',
 
   'account.faceIdCancelled': 'Face ID не сработал. Попробуй ещё раз или введи пароль.',

@@ -6,6 +6,8 @@ import { Recipe } from './recipe';
 
 export interface RecipesRepository {
   load(): Promise<readonly Recipe[]>;
+  /** What this phone kept from the last load, to show straight away and without a signal. */
+  saved(): readonly Recipe[] | undefined;
   /** Sets whether the signed-in person likes a recipe. */
   setLiked(id: string, liked: boolean): Promise<void>;
   /** Calls `listener` after any change, from either phone. Returns a function that stops it. */

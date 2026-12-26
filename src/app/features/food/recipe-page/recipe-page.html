@@ -73,7 +73,7 @@
     <div class="bottom">
       <p class="field-error" role="alert">
         @if (saveFailed()) {
-          {{ i18n.translate('common.saveFailed') }}
+          {{ saveFailedMessage() }}
         }
       </p>
       <div class="actions">

@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { fakeBackend } from '../../../testing/fake-backend';
 import { Backend, BackendClient } from '../backend/backend';
 import { LiveUpdates } from '../backend/live-updates';
+import { SavedData } from '../offline/saved-data';
 import { People } from '../people/people';
 import { Account } from './account';
 
@@ -19,10 +20,17 @@ const session = (id: string) => ({
 });
 
 describe('Account', () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
 
-  const setup = async (options: { signInAs?: string; profiles?: 'fail' } = {}) => {
-    localStorage.clear();
+  const setup = async (
+    options: { signInAs?: string; profiles?: 'fail'; keepStorage?: boolean } = {},
+  ) => {
+    if (!options.keepStorage) {
+      localStorage.clear();
+    }
     const { provider, requests } = fakeBackend(({ path }) => {
       if (path.startsWith('token')) {
         return options.signInAs
@@ -59,7 +67,7 @@ describe('Account', () => {
     expect(account.status()).toBe('signedIn');
     expect(people.currentPerson()).toBe('b');
     expect(people.nameOf('a')).toBe('Ada');
-    expect(start).toHaveBeenCalledExactlyOnceWith('b');
+    expect(start).toHaveBeenCalledExactlyOnceWith(expect.anything(), 'b');
   });
 
   it('tells wrong details apart from other failures', async () => {
@@ -91,6 +99,35 @@ describe('Account', () => {
     expect(account.status()).toBe('signedOut');
     expect(start).not.toHaveBeenCalled();
     expect(requests.some(({ path }) => path.startsWith('logout'))).toBe(true);
+  });
+
+  it('opens again from the phone when nothing can be reached', async () => {
+    const first = await setup({ signInAs: 'user-b' });
+    await first.account.signIn('ben@vmeste.test', 'secret');
+    TestBed.resetTestingModule();
+
+    const { account, people, start } = await setup({ profiles: 'fail', keepStorage: true });
+    expect(account.status()).toBe('signedIn');
+    expect(people.currentPerson()).toBe('b');
+    expect(people.nameOf('a')).toBe('Ada');
+    expect(start).toHaveBeenCalledOnce();
+  });
+
+  it('deletes what the phone saved when signing out, but not when that fails', async () => {
+    const { account } = await setup({ signInAs: 'user-b' });
+    await account.signIn('ben@vmeste.test', 'secret');
+    const saved = TestBed.inject(SavedData);
+    saved.write('wishes', ['ring']);
+
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    window.dispatchEvent(new Event('offline'));
+    await expect(account.signOut()).rejects.toThrow();
+    expect(saved.read('wishes')).toEqual(['ring']);
+
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
+    window.dispatchEvent(new Event('online'));
+    await account.signOut();
+    expect(saved.read('wishes')).toBeUndefined();
   });
 
   it('stays closed when the names cannot be loaded', async () => {

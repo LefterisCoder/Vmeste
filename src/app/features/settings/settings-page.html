@@ -69,9 +69,21 @@
     <app-face-id-setting />
     <div class="account">
       <p>{{ i18n.translate('account.signedInAs', { name: myName() }) }}</p>
-      <button type="button" class="button" [disabled]="signingOut()" (click)="signOut()">
-        {{ i18n.translate('account.signOut') }}
-      </button>
+      @if (unsent(); as warning) {
+        <p role="alert">{{ warning }}</p>
+        <div class="choices">
+          <button type="button" class="button button--strong" (click)="unsent.set(null)">
+            {{ i18n.translate('account.stay') }}
+          </button>
+          <button type="button" class="button" (click)="signOut()">
+            {{ i18n.translate('account.signOutAnyway') }}
+          </button>
+        </div>
+      } @else {
+        <button type="button" class="button" [disabled]="signingOut()" (click)="askToSignOut()">
+          {{ i18n.translate('account.signOut') }}
+        </button>
+      }
       <p class="field-error" role="alert">
         @if (signOutFailed()) {
           {{ i18n.translate('account.signOutFailed') }}

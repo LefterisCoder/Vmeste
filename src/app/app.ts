@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject, Injector } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Account } from './core/account/account';
 import { FaceId } from './core/account/face-id';
@@ -62,4 +62,16 @@ export class App {
   protected readonly faceId = inject(FaceId);
   protected readonly updates = inject(AppUpdates);
   protected readonly i18n = inject(I18n);
+
+  constructor() {
+    const injector = inject(Injector);
+    // Shopping changes that still wait are sent whichever screen opens first.
+    effect(async () => {
+      if (this.account.required && this.account.status() === 'signedIn') {
+        const { SUPERMARKET_REPOSITORY } =
+          await import('./features/supermarket/data/supermarket-repository');
+        injector.get(SUPERMARKET_REPOSITORY);
+      }
+    });
+  }
 }

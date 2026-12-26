@@ -39,6 +39,7 @@ export class StepsPage {
   protected readonly entries = liveResource<readonly DailySteps[], LocalDate>({
     key: () => this.#week()[0],
     load: (monday) => this.#repository.loadRange(monday, addDays(monday, 6)),
+    saved: (monday) => this.#repository.savedRange(monday),
     onChange: (listener) => this.#repository.onChange(listener),
   });
   protected readonly isEmpty = computed(() => this.entries.value()?.length === 0);

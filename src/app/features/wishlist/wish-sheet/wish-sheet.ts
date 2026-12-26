@@ -14,6 +14,7 @@ import {
 import { form, FormField, FormRoot, maxLength, validate } from '@angular/forms/signals';
 import { I18n } from '../../../core/i18n/i18n';
 import { People } from '../../../core/people/people';
+import { saveFailedMessage } from '../../../shared/connectivity/save-failed-message';
 import { BottomSheet } from '../../../shared/bottom-sheet/bottom-sheet';
 import { NewWish, Wish, WishChanges, WishOwner } from '../data/wish';
 import { WISHLIST_REPOSITORY } from '../data/wishlist-repository';
@@ -43,6 +44,7 @@ export class WishSheet {
   readonly #injector = inject(Injector);
   private readonly sheet = viewChild.required(BottomSheet);
   protected readonly i18n = inject(I18n);
+  protected readonly saveFailedMessage = saveFailedMessage();
 
   private readonly keepButton = viewChild<ElementRef<HTMLButtonElement>>('keepButton');
   private readonly deleteButton = viewChild<ElementRef<HTMLButtonElement>>('deleteButton');

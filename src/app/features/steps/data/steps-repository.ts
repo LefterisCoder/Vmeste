@@ -8,6 +8,8 @@ import { SupabaseStepsRepository } from './supabase-steps-repository';
 export interface StepsRepository {
   /** Both people's steps from `from` to `to`, both days included. */
   loadRange(from: LocalDate, to: LocalDate): Promise<readonly DailySteps[]>;
+  /** What this phone kept from the last load, to show straight away and without a signal. */
+  savedRange(from: LocalDate): readonly DailySteps[] | undefined;
   /** Sets a correction for the signed-in person. Automatic updates must not overwrite it. */
   correct(date: LocalDate, steps: number): Promise<void>;
   /** Removes the correction, so the automatic number shows again. */

@@ -24,6 +24,11 @@ export class MockWishlistRepository implements WishlistRepository {
     return this.#wishes.filter((wish) => !wish.surprise || wish.createdBy === this.#person());
   }
 
+  /** Nothing is kept in the sample version. */
+  saved(): undefined {
+    return undefined;
+  }
+
   async add(wish: NewWish): Promise<void> {
     this.#change([
       { ...wish, id: newId(), createdBy: this.#person(), bought: false },

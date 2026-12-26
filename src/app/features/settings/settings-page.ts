@@ -10,6 +10,7 @@ import { liveResource } from '../../shared/live-resource/live-resource';
 import { LoadError } from '../../shared/load-error/load-error';
 import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
 import { PersonMark } from '../../shared/person-mark/person-mark';
+import { SUPERMARKET_REPOSITORY } from '../supermarket/data/supermarket-repository';
 import { FaceIdSetting } from './face-id-setting/face-id-setting';
 import { STEPS_CONNECTION_REPOSITORY, StepsConnection } from './data/steps-connection';
 import { lastSent } from './last-sent';
@@ -23,6 +24,7 @@ import { SetUpSheet } from './set-up-sheet/set-up-sheet';
 })
 export class SettingsPage {
   readonly #repository = inject(STEPS_CONNECTION_REPOSITORY);
+  readonly #supermarket = inject(SUPERMARKET_REPOSITORY);
   readonly #people = inject(People);
   readonly #today = inject(Today).date;
   protected readonly i18n = inject(I18n);
@@ -32,11 +34,14 @@ export class SettingsPage {
   protected readonly account = inject(Account);
   protected readonly signingOut = signal(false);
   protected readonly signOutFailed = signal(false);
+  /** Shopping changes that signing out would lose. Shown as a question before it happens. */
+  protected readonly unsent = signal<string | null>(null);
   protected readonly myName = computed(() => this.#people.nameOf(this.#people.currentPerson()));
 
   protected readonly connections = liveResource<readonly StepsConnection[], 'status'>({
     key: () => 'status',
     load: () => this.#repository.load(),
+    saved: () => this.#repository.saved(),
     onChange: (listener) => this.#repository.onChange(listener),
   });
   protected readonly statuses = computed(() =>
@@ -68,7 +73,17 @@ export class SettingsPage {
     }
   }
 
+  protected async askToSignOut(): Promise<void> {
+    const count = this.#supermarket.waiting();
+    if (count === 0) {
+      await this.signOut();
+      return;
+    }
+    this.unsent.set(this.i18n.plural('account.unsent', count, { count: this.i18n.number(count) }));
+  }
+
   protected async signOut(): Promise<void> {
+    this.unsent.set(null);
     this.signOutFailed.set(false);
     this.signingOut.set(true);
     try {

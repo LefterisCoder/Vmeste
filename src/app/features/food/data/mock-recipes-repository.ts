@@ -19,6 +19,11 @@ export class MockRecipesRepository implements RecipesRepository {
     return this.#recipes;
   }
 
+  /** Nothing is kept in the sample version. */
+  saved(): undefined {
+    return undefined;
+  }
+
   async setLiked(id: string, liked: boolean): Promise<void> {
     const person = this.#person();
     this.#recipes = this.#recipes.map((recipe) => {

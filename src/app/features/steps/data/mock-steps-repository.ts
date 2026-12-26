@@ -36,6 +36,11 @@ export class MockStepsRepository implements StepsRepository {
     return [...this.#entries.values()].filter(({ date }) => date >= from && date <= to);
   }
 
+  /** Nothing is kept in the sample version. */
+  savedRange(): undefined {
+    return undefined;
+  }
+
   async correct(date: LocalDate, steps: number): Promise<void> {
     await this.#update(date, steps);
   }

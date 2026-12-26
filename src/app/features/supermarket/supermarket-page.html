@@ -24,6 +24,11 @@
 </header>
 
 <app-offline-notice />
+<div role="status">
+  @if (waiting(); as text) {
+    <p class="waiting">{{ text }}</p>
+  }
+</div>
 <p class="save-error" role="alert">
   @if (saveFailed()) {
     {{ i18n.translate('common.saveFailed') }}
@@ -49,7 +54,13 @@
                   [checked]="item.ticked"
                   (change)="tick(item.id, checkbox)"
                 />
-                <span class="name">{{ item.name }}</span>
+                <span class="name">
+                  <span class="text">{{ item.name }}</span>
+                  @if (item.waiting) {
+                    <app-icon class="not-sent" name="waiting" />
+                    <span class="visually-hidden">{{ i18n.translate('supermarket.notSent') }}</span>
+                  }
+                </span>
                 @if (item.recipe) {
                   <span class="recipe">{{ item.recipe }}</span>
                 }

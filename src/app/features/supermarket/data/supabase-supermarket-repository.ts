@@ -1,10 +1,12 @@
-import { inject, Service } from '@angular/core';
+import { ErrorHandler, inject, Service, signal } from '@angular/core';
 import { Amount } from '../../../core/amounts/amount';
 import { Backend } from '../../../core/backend/backend';
 import { LiveUpdates } from '../../../core/backend/live-updates';
 import { LocalizedText } from '../../../core/i18n/language';
 import { newId } from '../../../core/ids/new-id';
-import type { PersonId } from '../../../core/people/people';
+import { SavedData } from '../../../core/offline/saved-data';
+import { People, PersonId } from '../../../core/people/people';
+import { applyChange, ShoppingChange } from './shopping-change';
 import { Aisle, RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
 import type { SupermarketRepository } from './supermarket-repository';
 
@@ -17,13 +19,174 @@ interface CheckedColumns {
   readonly recipe_name: LocalizedText | null;
 }
 
+interface WaitingChange {
+  readonly key: string;
+  readonly change: ShoppingChange;
+}
+
+const LIST = 'shopping-items';
+const WAITING = 'shopping-changes';
+
+/**
+ * Every change is first stored on the phone and then sent, in order. What the screen shows is
+ * the last list from the database with the waiting changes on top.
+ */
 @Service()
 export class SupabaseSupermarketRepository implements SupermarketRepository {
-  readonly #client = inject(Backend).client;
+  readonly #backend = inject(Backend);
   readonly #live = inject(LiveUpdates);
+  readonly #saved = inject(SavedData);
+  readonly #person = inject(People).currentPerson;
+  readonly #errors = inject(ErrorHandler);
+  readonly #waiting = signal(this.#queue().length);
+  readonly waiting = this.#waiting.asReadonly();
 
-  async load(): Promise<readonly ShoppingItem[]> {
-    const { data } = await this.#client
+  #sending: Promise<void> | undefined;
+  #nextLoad: Promise<readonly ShoppingItem[]> | undefined;
+  /** How many changes were sent, to notice a list that was loaded before the latest one. */
+  #sent = 0;
+
+  constructor() {
+    // Also sends what is waiting while another screen is open.
+    const send = () => void this.#send().catch(() => undefined);
+    this.#live.listen('shopping_items', send);
+    send();
+  }
+
+  saved(): readonly ShoppingItem[] | undefined {
+    const items = this.#saved.read<readonly ShoppingItem[]>(LIST);
+    if (!items) {
+      return undefined;
+    }
+    const known = new Set(items);
+    return this.#queue()
+      .reduce((list, { change }) => applyChange(list, change), items)
+      .map((item) => (known.has(item) ? item : { ...item, waiting: true }));
+  }
+
+  /** Several loads that are asked for while changes are being sent share one request. */
+  load(): Promise<readonly ShoppingItem[]> {
+    return (this.#nextLoad ??= this.#sendAndLoad());
+  }
+
+  async add(name: string): Promise<void> {
+    this.#change({ kind: 'add', id: newId(), name, by: this.#person() });
+  }
+
+  async addForRecipe(
+    recipe: Pick<RecipeSource, 'recipeId' | 'name'>,
+    ingredients: readonly RecipeIngredient[],
+  ): Promise<void> {
+    this.#change({
+      kind: 'addForRecipe',
+      recipe,
+      ingredients: ingredients.map((ingredient) => ({ ...ingredient, itemId: newId() })),
+      by: this.#person(),
+    });
+  }
+
+  async setTicked(id: string, ticked: boolean): Promise<void> {
+    this.#change({ kind: 'tick', id, ticked });
+  }
+
+  async remove(ids: readonly string[]): Promise<void> {
+    this.#change({ kind: 'remove', ids });
+  }
+
+  onChange(listener: () => void): () => void {
+    return this.#live.listen('shopping_items', listener);
+  }
+
+  /** Always read from storage, so a second open window cannot overwrite the changes of this one. */
+  #queue(): readonly WaitingChange[] {
+    return this.#saved.read<readonly WaitingChange[]>(WAITING) ?? [];
+  }
+
+  #setQueue(queue: readonly WaitingChange[]): void {
+    this.#saved.write(WAITING, queue);
+    this.#waiting.set(queue.length);
+  }
+
+  #change(change: ShoppingChange): void {
+    this.#setQueue([...this.#queue(), { key: newId(), change }]);
+    this.#live.changed('shopping_items');
+  }
+
+  async #sendAndLoad(): Promise<readonly ShoppingItem[]> {
+    // What could not be sent keeps waiting and stays on top of the loaded list.
+    await this.#send().catch(() => undefined);
+    this.#nextLoad = undefined;
+    const sent = this.#sent;
+    const items = await this.#fetch();
+    if (sent === this.#sent) {
+      this.#saved.write(LIST, items);
+    }
+    return this.saved() ?? items;
+  }
+
+  #send(): Promise<void> {
+    return (this.#sending ??= this.#sendAll().finally(() => (this.#sending = undefined)));
+  }
+
+  async #sendAll(): Promise<void> {
+    for (let next = this.#queue().at(0); next; next = this.#queue().at(0)) {
+      const { key, change } = next;
+      let accepted = true;
+      try {
+        await this.#sendOne(change);
+      } catch (error) {
+        if (!isRefused(error)) {
+          throw error;
+        }
+        // Trying again would not help, and everything after it would wait forever.
+        this.#errors.handleError(error);
+        accepted = false;
+      }
+      this.#sent++;
+      const items = this.#saved.read<readonly ShoppingItem[]>(LIST);
+      if (items && accepted) {
+        this.#saved.write(LIST, applyChange(items, change));
+      }
+      this.#setQueue(this.#queue().filter((waiting) => waiting.key !== key));
+    }
+  }
+
+  /** Sending any of these twice, after an answer got lost, does no harm. */
+  async #sendOne(change: ShoppingChange): Promise<void> {
+    const { client } = this.#backend;
+    const table = client.from('shopping_items');
+    switch (change.kind) {
+      case 'add':
+        await table
+          .upsert({ id: change.id, name: change.name }, { ignoreDuplicates: true })
+          .throwOnError();
+        return;
+      case 'addForRecipe':
+        await client
+          .rpc('add_recipe_items', {
+            recipe: change.recipe.recipeId,
+            title: { ...change.recipe.name },
+            ingredients: change.ingredients.map((ingredient) => ({
+              id: ingredient.itemId,
+              ingredient_id: ingredient.id,
+              name: { ...ingredient.name },
+              amount_value: ingredient.amount.value,
+              amount_unit: ingredient.amount.unit,
+              aisle: ingredient.aisle,
+            })),
+          })
+          .throwOnError();
+        return;
+      case 'tick':
+        await table.update({ ticked: change.ticked }).eq('id', change.id).throwOnError();
+        return;
+      case 'remove':
+        await table.delete().in('id', change.ids).throwOnError();
+    }
+  }
+
+  async #fetch(): Promise<readonly ShoppingItem[]> {
+    const { data } = await this.#backend.client
       .from('shopping_items')
       .select(
         'id, name, amount_value, amount_unit, aisle, added_by, recipe_id, ingredient_id, recipe_name, ticked',
@@ -44,46 +207,14 @@ export class SupabaseSupermarketRepository implements SupermarketRepository {
       ticked: row.ticked,
     }));
   }
+}
 
-  async add(name: string): Promise<void> {
-    await this.#client
-      .from('shopping_items')
-      .upsert({ id: newId(), name }, { ignoreDuplicates: true })
-      .throwOnError();
-    this.#live.changed('shopping_items');
-  }
-
-  async addForRecipe(
-    { recipeId, name }: Pick<RecipeSource, 'recipeId' | 'name'>,
-    ingredients: readonly RecipeIngredient[],
-  ): Promise<void> {
-    await this.#client
-      .rpc('add_recipe_items', {
-        recipe: recipeId,
-        title: { ...name },
-        ingredients: ingredients.map((ingredient) => ({
-          ingredient_id: ingredient.id,
-          name: { ...ingredient.name },
-          amount_value: ingredient.amount.value,
-          amount_unit: ingredient.amount.unit,
-          aisle: ingredient.aisle,
-        })),
-      })
-      .throwOnError();
-    this.#live.changed('shopping_items');
-  }
-
-  async setTicked(id: string, ticked: boolean): Promise<void> {
-    await this.#client.from('shopping_items').update({ ticked }).eq('id', id).throwOnError();
-    this.#live.changed('shopping_items');
-  }
-
-  async remove(ids: readonly string[]): Promise<void> {
-    await this.#client.from('shopping_items').delete().in('id', ids).throwOnError();
-    this.#live.changed('shopping_items');
-  }
-
-  onChange(listener: () => void): () => void {
-    return this.#live.listen('shopping_items', listener);
-  }
+/** Whether the database refused the data itself (SQL classes 22 and 23), not the connection or sign-in. */
+function isRefused(error: unknown): boolean {
+  return (
+    error instanceof Error &&
+    'code' in error &&
+    typeof error.code === 'string' &&
+    /^2[23]/.test(error.code)
+  );
 }

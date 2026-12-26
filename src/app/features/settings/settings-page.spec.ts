@@ -1,8 +1,11 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { Account } from '../../core/account/account';
 import { I18n } from '../../core/i18n/i18n';
 import { provideI18n } from '../../core/i18n/provide-i18n';
 import { PageDriver, stubDialog } from '../../../testing/page-driver';
+import { SUPERMARKET_REPOSITORY } from '../supermarket/data/supermarket-repository';
 import { STEPS_CONNECTION_REPOSITORY } from './data/steps-connection';
 import { SettingsPage } from './settings-page';
 
@@ -41,6 +44,29 @@ describe('SettingsPage', () => {
     expect(page.textContent).toContain('That language didn’t load.');
   });
 
+  it('asks before signing out would lose shopping changes', async () => {
+    const signOut = vi.fn(async () => undefined);
+    const waiting = signal(2);
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        provideI18n(),
+        { provide: Account, useValue: { required: true, signOut } },
+        { provide: SUPERMARKET_REPOSITORY, useValue: { waiting } },
+      ],
+    });
+    await TestBed.inject(I18n).use('en');
+    const page = await PageDriver.open(SettingsPage);
+    await page.click(page.button('Sign out'));
+    expect(page.text).toContain('2 changes to the supermarket list haven’t been sent yet.');
+    expect(signOut).not.toHaveBeenCalled();
+
+    await page.click(page.button('Stay signed in'));
+    await page.click(page.button('Sign out'));
+    await page.click(page.button('Sign out anyway'));
+    expect(signOut).toHaveBeenCalledOnce();
+  });
+
   it('shows which iPhones send steps, also when that takes two tries', async () => {
     stubDialog();
     const load = vi
@@ -56,7 +82,7 @@ describe('SettingsPage', () => {
         provideI18n(),
         {
           provide: STEPS_CONNECTION_REPOSITORY,
-          useValue: { load, onChange: () => () => undefined },
+          useValue: { load, saved: () => undefined, onChange: () => () => undefined },
         },
       ],
     });

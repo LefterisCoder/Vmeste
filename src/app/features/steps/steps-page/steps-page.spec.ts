@@ -29,6 +29,7 @@ class FakeStepsRepository implements StepsRepository {
   ];
   notify: () => void = () => undefined;
   readonly loadRange = vi.fn(async (): Promise<readonly DailySteps[]> => this.entries);
+  readonly savedRange = vi.fn((): readonly DailySteps[] | undefined => undefined);
   readonly correct = vi.fn(async () => undefined);
   readonly clearCorrection = vi.fn(async () => undefined);
 

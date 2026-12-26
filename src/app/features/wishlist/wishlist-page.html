@@ -28,7 +28,7 @@
 <app-offline-notice />
 <p class="save-error" role="alert">
   @if (saveFailed()) {
-    {{ i18n.translate('common.saveFailed') }}
+    {{ saveFailedMessage() }}
   }
 </p>
 

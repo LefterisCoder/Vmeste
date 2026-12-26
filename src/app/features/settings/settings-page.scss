@@ -99,6 +99,12 @@ ul {
 .account {
   display: grid;
   gap: 0.75rem;
+  line-height: 1.45;
+
+  .choices {
+    display: grid;
+    gap: 0.5rem;
+  }
 
   p {
     margin: 0;

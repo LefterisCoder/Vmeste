@@ -10,6 +10,7 @@ export const el: Translations = {
   'common.cancel': 'Άκυρο',
   'common.retry': 'Δοκίμασε ξανά',
   'common.offline': 'Δεν έχεις σύνδεση. Ίσως δεν είναι τα πιο πρόσφατα.',
+  'common.needsConnection': 'Αυτό χρειάζεται σύνδεση. Δοκίμασε ξανά όταν έχεις ίντερνετ.',
   'common.saveFailed': 'Δεν αποθηκεύτηκε. Δοκίμασε ξανά.',
   'common.close': 'Κλείσιμο',
 
@@ -98,6 +99,11 @@ export const el: Translations = {
   'supermarket.forRecipe': 'Για {{ recipe }}',
   'supermarket.addedBy': 'Το έβαλε: {{ name }}',
   'supermarket.removeTicked': 'Αφαίρεση τσεκαρισμένων',
+  'supermarket.waiting.one': '{{ count }} αλλαγή θα σταλεί μόλις υπάρξει σήμα.',
+  'supermarket.waiting.few': '{{ count }} αλλαγές θα σταλούν μόλις υπάρξει σήμα.',
+  'supermarket.waiting.many': '{{ count }} αλλαγές θα σταλούν μόλις υπάρξει σήμα.',
+  'supermarket.waiting.other': '{{ count }} αλλαγές θα σταλούν μόλις υπάρξει σήμα.',
+  'supermarket.notSent': 'Δεν έχει σταλεί ακόμα',
   'supermarket.loading': 'Φορτώνει η λίστα',
   'supermarket.empty': 'Δεν χρειάζεται τίποτα. Πρόσθεσε κάτι από πάνω.',
   'supermarket.error': 'Δεν φορτώθηκε η λίστα.',
@@ -147,6 +153,16 @@ export const el: Translations = {
   'account.unavailable': 'Δεν βρήκαμε το Vmeste. Έλεγξε το δίκτυο και δοκίμασε ξανά.',
   'account.signedInAs': 'Συνδεδεμένος λογαριασμός: {{ name }}',
   'account.signOut': 'Αποσύνδεση',
+  'account.unsent.one':
+    '{{ count }} αλλαγή στη λίστα σούπερ μάρκετ δεν έχει σταλεί ακόμα. Αν αποσυνδεθείς, θα χαθεί.',
+  'account.unsent.few':
+    '{{ count }} αλλαγές στη λίστα σούπερ μάρκετ δεν έχουν σταλεί ακόμα. Αν αποσυνδεθείς, θα χαθούν.',
+  'account.unsent.many':
+    '{{ count }} αλλαγές στη λίστα σούπερ μάρκετ δεν έχουν σταλεί ακόμα. Αν αποσυνδεθείς, θα χαθούν.',
+  'account.unsent.other':
+    '{{ count }} αλλαγές στη λίστα σούπερ μάρκετ δεν έχουν σταλεί ακόμα. Αν αποσυνδεθείς, θα χαθούν.',
+  'account.stay': 'Όχι, μείνε εδώ',
+  'account.signOutAnyway': 'Αποσύνδεση έτσι κι αλλιώς',
   'account.signOutFailed': 'Δεν έγινε. Έλεγξε το δίκτυο και δοκίμασε ξανά.',
 
   'account.faceIdCancelled':

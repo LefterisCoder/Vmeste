@@ -1,6 +1,7 @@
 import { inject, InjectionToken, Service } from '@angular/core';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { environment } from '../../../environments/environment';
+import { Connectivity } from '../../shared/connectivity/connectivity';
 import type { Database } from './database.types';
 
 export type BackendClient = SupabaseClient<Database>;
@@ -15,6 +16,7 @@ const TIMEOUT_MS = 15_000;
 @Service()
 export class Backend {
   readonly #settings = inject(BACKEND_SETTINGS);
+  readonly #online = inject(Connectivity).online;
   #client: BackendClient | undefined;
 
   /** False when the app runs on sample data. */
@@ -48,8 +50,14 @@ export class Backend {
     return settings.passkeys_enabled === true;
   }
 
-  /** Available on every screen, because those open only after signing in. */
+  /**
+   * Available on every screen, because those open only after signing in. Throws while offline:
+   * the library would keep trying for up to half a minute before it gives up.
+   */
   get client(): BackendClient {
+    if (!this.#online()) {
+      throw new Error('No connection');
+    }
     if (!this.#client) {
       throw new Error('Not connected yet');
     }

@@ -12,6 +12,7 @@ import {
 import { form, FormField, FormRoot, validate } from '@angular/forms/signals';
 import { LocalDate } from '../../../core/dates/local-date';
 import { I18n } from '../../../core/i18n/i18n';
+import { saveFailedMessage } from '../../../shared/connectivity/save-failed-message';
 import { BottomSheet } from '../../../shared/bottom-sheet/bottom-sheet';
 import { DailySteps, effectiveSteps } from '../data/daily-steps';
 import { STEPS_REPOSITORY } from '../data/steps-repository';
@@ -27,6 +28,7 @@ export class CorrectStepsSheet {
   readonly #repository = inject(STEPS_REPOSITORY);
   private readonly sheet = viewChild.required(BottomSheet);
   protected readonly i18n = inject(I18n);
+  protected readonly saveFailedMessage = saveFailedMessage();
 
   readonly date = input.required<LocalDate>();
   readonly current = input<DailySteps | undefined>(undefined);
@@ -69,7 +71,7 @@ export class CorrectStepsSheet {
     if (field.touched() && field.invalid()) {
       return this.i18n.translate('correct.invalid', { max: this.i18n.number(MAX_STEPS) });
     }
-    return this.failed() ? this.i18n.translate('common.saveFailed') : null;
+    return this.failed() ? this.saveFailedMessage() : null;
   });
 
   protected cancel(): void {

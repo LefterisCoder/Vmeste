@@ -11,6 +11,7 @@ class FakeRepository implements WishlistRepository {
   wishes: readonly Wish[] = SAMPLE_WISHES.filter(({ id }) => id !== 'hidden-from-a');
   notify: () => void = () => undefined;
   readonly load = vi.fn(async (): Promise<readonly Wish[]> => this.wishes);
+  readonly saved = (): readonly Wish[] | undefined => undefined;
   readonly add = vi.fn(async () => undefined);
   readonly update = vi.fn(async () => undefined);
   readonly delete = vi.fn(async () => undefined);
