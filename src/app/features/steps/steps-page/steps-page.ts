@@ -1,11 +1,9 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { STEP_GOAL_PER_PERSON, STEP_GOAL_TOGETHER } from '../../../core/config/goal';
 import { addDays, LocalDate, weekOf } from '../../../core/dates/local-date';
 import { Today } from '../../../core/dates/today';
 import { I18n } from '../../../core/i18n/i18n';
 import { People, PersonId } from '../../../core/people/people';
-import { Icon } from '../../../shared/icon/icon';
 import { liveResource } from '../../../shared/live-resource/live-resource';
 import { LoadError } from '../../../shared/load-error/load-error';
 import { OfflineNotice } from '../../../shared/offline-notice/offline-notice';
@@ -21,7 +19,7 @@ import { ChartDay, WeekChart } from '../week-chart/week-chart';
 
 @Component({
   selector: 'app-steps-page',
-  imports: [CorrectStepsSheet, Icon, LoadError, OfflineNotice, RouteMap, RouterLink, WeekChart],
+  imports: [CorrectStepsSheet, LoadError, OfflineNotice, RouteMap, WeekChart],
   templateUrl: './steps-page.html',
   styleUrl: './steps-page.scss',
 })

@@ -17,7 +17,7 @@ import { caloriesPer100 } from '../food/calories';
 import { Aisle, BoughtProduct, ShoppingItem } from './data/shopping-item';
 import { SUPERMARKET_REPOSITORY } from './data/supermarket-repository';
 import { buyAgain, productKey } from './buy-again';
-import { estimatePrices, PriceEstimate } from './estimate-prices';
+import { estimatePrices, PriceEstimate, totalPrice } from './estimate-prices';
 import { groupByAisle } from './group-by-aisle';
 import { lessOf, moreOf } from './change-amount';
 import { ListTotal } from './list-total';
@@ -132,13 +132,12 @@ export class SupermarketPage {
   /** All that is paid in the end, so also what is in the basket already. */
   protected readonly total = computed(() => {
     const prices = this.#prices();
-    if (prices.size === 0) {
+    const cents = totalPrice(prices);
+    if (cents === null) {
       return null;
     }
-    const cents = [...prices.values()].reduce((sum, price) => sum + price.cents, 0);
     return {
-      // Cents would make an estimate look exact.
-      price: this.i18n.euros(Math.max(100, Math.round(cents / 100) * 100)),
+      price: this.i18n.euros(cents),
       without: this.#shown()
         .filter(({ id }) => !prices.has(id))
         .map(({ name }) => this.i18n.pick(name)),

@@ -1,6 +1,8 @@
 import { Component, computed, input } from '@angular/core';
 
 const ICON_PATHS = {
+  today:
+    'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
   steps:
     'M5 13V8a3 3 0 0 1 6 0c0 2-1 3-1 5zM5 16h5v1a2.5 2.5 0 0 1-5 0zM14 16v-5a3 3 0 0 1 6 0c0 2-1 3-1 5zM14 19h5a2.5 2.5 0 0 1-5 0z',
   food: 'M3 11h18a9 9 0 0 1-5 8H8a9 9 0 0 1-5-8zM9 7c-1-1.5 1-2 0-4M14 7c-1-1.5 1-2 0-4',

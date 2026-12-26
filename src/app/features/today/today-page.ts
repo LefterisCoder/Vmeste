@@ -1,0 +1,172 @@
+import { Component, computed, inject, resource } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { STEP_GOAL_TOGETHER } from '../../core/config/goal';
+import { addDays, LocalDate, weekOf } from '../../core/dates/local-date';
+import { Today } from '../../core/dates/today';
+import { I18n } from '../../core/i18n/i18n';
+import { People } from '../../core/people/people';
+import { Icon } from '../../shared/icon/icon';
+import { liveResource } from '../../shared/live-resource/live-resource';
+import { LoadError } from '../../shared/load-error/load-error';
+import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
+import { QuietPhoto } from '../../shared/quiet-photo/quiet-photo';
+import { PlannedMeal } from '../food/data/planned-meal';
+import { Recipe } from '../food/data/recipe';
+import { RECIPES_REPOSITORY } from '../food/data/recipes-repository';
+import { WEEK_PLAN_REPOSITORY } from '../food/data/week-plan-repository';
+import { recipeCard } from '../food/recipe-card';
+import { MATCHES_REPOSITORY } from '../matches/data/matches-repository';
+import { matchDay, matchHours } from '../matches/match-hours';
+import { DailySteps, effectiveSteps } from '../steps/data/daily-steps';
+import { STEPS_REPOSITORY } from '../steps/data/steps-repository';
+import { ShoppingItem } from '../supermarket/data/shopping-item';
+import { SUPERMARKET_REPOSITORY } from '../supermarket/data/supermarket-repository';
+import { estimatePrices, totalPrice } from '../supermarket/estimate-prices';
+import { groupByAisle } from '../supermarket/group-by-aisle';
+
+/** How many things to buy are named. */
+const NAMED_ITEMS = 3;
+
+/** What matters today, from all the other screens. Each part opens its own screen. */
+@Component({
+  selector: 'app-today-page',
+  imports: [Icon, LoadError, OfflineNotice, QuietPhoto, RouterLink],
+  templateUrl: './today-page.html',
+  styleUrl: './today-page.scss',
+})
+export class TodayPage {
+  readonly #plan = inject(WEEK_PLAN_REPOSITORY);
+  readonly #recipesRepository = inject(RECIPES_REPOSITORY);
+  readonly #supermarket = inject(SUPERMARKET_REPOSITORY);
+  readonly #stepsRepository = inject(STEPS_REPOSITORY);
+  readonly #matchesRepository = inject(MATCHES_REPOSITORY);
+  readonly #people = inject(People);
+  readonly #today = inject(Today).date;
+  protected readonly i18n = inject(I18n);
+
+  readonly #meals = liveResource<readonly PlannedMeal[], LocalDate>({
+    key: () => this.#today(),
+    load: () => this.#plan.load(),
+    saved: () => this.#plan.saved(),
+    onChange: (listener) => this.#plan.onChange(listener),
+  });
+  readonly #recipes = liveResource<readonly Recipe[], 'list'>({
+    key: () => 'list',
+    load: () => this.#recipesRepository.load(),
+    saved: () => this.#recipesRepository.saved(),
+    onChange: (listener) => this.#recipesRepository.onChange(listener),
+  });
+  readonly #items = liveResource<readonly ShoppingItem[], 'list'>({
+    key: () => 'list',
+    load: () => this.#supermarket.load(),
+    saved: () => this.#supermarket.saved(),
+    onChange: (listener) => this.#supermarket.onChange(listener),
+  });
+  /** The whole week, because that is what the phone keeps for when there is no signal. */
+  readonly #entries = liveResource<readonly DailySteps[], LocalDate>({
+    key: () => weekOf(this.#today())[0],
+    load: (monday) => this.#stepsRepository.loadRange(monday, addDays(monday, 6)),
+    saved: (monday) => this.#stepsRepository.savedRange(monday),
+    onChange: (listener) => this.#stepsRepository.onChange(listener),
+  });
+  readonly #matches = resource({
+    params: () => this.#today(),
+    loader: () => this.#matchesRepository.load(),
+  });
+
+  protected readonly date = computed(() => {
+    const date = this.#today();
+    // Noon on this phone, so that the format shows the same day.
+    return `${this.i18n.weekdayLong(date)}, ${this.i18n.dayAndMonth(`${date}T12:00`)}`;
+  });
+
+  /** A match today or tomorrow. Without an answer it is left out: Settings shows the error. */
+  protected readonly match = computed(() => {
+    const matches =
+      (this.#matches.hasValue() ? this.#matches.value() : this.#matchesRepository.saved()) ?? [];
+    const match = matches.find(
+      (other) => matchDay(other) >= this.#today() && matchDay(other) <= addDays(this.#today(), 1),
+    );
+    return (
+      match && {
+        day: this.i18n.translate(matchDay(match) === this.#today() ? 'day.today' : 'day.tomorrow'),
+        hours: matchHours(this.i18n, match),
+        teams: match.home ? `Arsenal – ${match.opponent}` : `${match.opponent} – Arsenal`,
+      }
+    );
+  });
+
+  /** Undefined while loading. `recipe` is missing when nothing is planned. */
+  protected readonly dinner = computed(() => {
+    const meals = this.#meals.value();
+    const recipes = this.#recipes.value();
+    if (!meals || !recipes) {
+      return undefined;
+    }
+    const planned = meals.find(({ date }) => date === this.#today());
+    const recipe = recipes.find(({ id }) => id === planned?.recipeId);
+    return { recipe: recipe && recipeCard(this.i18n, recipe) };
+  });
+
+  protected readonly shopping = computed(() => {
+    const items = this.#items.value();
+    if (!items) {
+      return undefined;
+    }
+    const inOrder = groupByAisle(items).flatMap((group) => group.items);
+    const toBuy = inOrder.filter(({ ticked }) => !ticked);
+    const cents = totalPrice(estimatePrices(inOrder));
+    const count = this.i18n.number(toBuy.length);
+    const more = toBuy.length - NAMED_ITEMS;
+    return {
+      isEmpty: toBuy.length === 0,
+      summary:
+        cents === null
+          ? this.i18n.translate('supermarket.left', { count })
+          : this.i18n.translate('supermarket.leftWithPrice', {
+              count,
+              price: this.i18n.euros(cents),
+            }),
+      names: toBuy
+        .slice(0, NAMED_ITEMS)
+        .map(({ name }) => this.i18n.pick(name))
+        .join(', '),
+      more: more > 0 ? this.i18n.translate('today.more', { count: this.i18n.number(more) }) : null,
+    };
+  });
+
+  protected readonly steps = computed(() => {
+    const entries = this.#entries.value();
+    if (!entries) {
+      return undefined;
+    }
+    const people = this.#people.profiles().map(({ id, displayName }) => {
+      const entry = entries.find(({ person, date }) => person === id && date === this.#today());
+      const steps = effectiveSteps(entry);
+      return { id, displayName, steps, share: (steps ?? 0) / STEP_GOAL_TOGETHER };
+    });
+    const total = people.reduce((sum, { steps }) => sum + (steps ?? 0), 0);
+    // Beyond the goal the bar stays full, still split between us.
+    const scale = 100 / Math.max(1, total / STEP_GOAL_TOGETHER);
+    return {
+      total: this.i18n.number(total),
+      goal: this.i18n.number(STEP_GOAL_TOGETHER),
+      people: people.map((person) => ({
+        id: person.id,
+        displayName: person.displayName,
+        steps: person.steps === null ? null : this.i18n.number(person.steps),
+        width: person.share * scale,
+      })),
+    };
+  });
+
+  readonly #loaded = [this.#meals, this.#recipes, this.#items, this.#entries];
+  /** Whether a part is missing, so not when only its last update failed. */
+  protected readonly failed = computed(() =>
+    this.#loaded.some((part) => part.failed() && part.value() === undefined),
+  );
+
+  protected retry(): void {
+    this.#loaded.filter((part) => part.failed()).forEach((part) => part.retry());
+  }
+}

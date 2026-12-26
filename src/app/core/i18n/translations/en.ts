@@ -1,6 +1,7 @@
 /** English is the source of the translation keys. The other languages must have the same ones. */
 export const en = {
   'nav.label': 'Main',
+  'nav.shopping': 'Shopping',
   'nav.steps': 'Steps',
   'nav.food': 'Food',
   'nav.supermarket': 'Supermarket',
@@ -17,6 +18,17 @@ export const en = {
 
   'day.today': 'Today',
   'day.tomorrow': 'Tomorrow',
+
+  'today.dinner': 'Dinner',
+  'today.noDinner': 'Nothing planned yet',
+  'today.choose': 'Choose together',
+  'today.toBuy': 'To buy',
+  'today.nothingToBuy': 'Nothing to buy',
+  'today.more': 'and {{ count }} more',
+  'today.steps': 'Our steps',
+  'today.busy': 'We’re busy',
+  'today.loading': 'Loading your day',
+  'today.error': 'We couldn’t load everything.',
 
   'steps.title': 'Steps',
   'steps.ofGoal': 'of {{ goal }} steps together',
@@ -296,7 +308,7 @@ export const en = {
   'reminders.unsupported': 'This browser can’t show reminders.',
 
   'settings.title': 'Settings',
-  'settings.back': 'Back to steps',
+  'settings.back': 'Back to today',
   'settings.language': 'Language',
   'settings.languageNote': 'Changes this phone only.',
   'settings.languageError': 'That language didn’t load. Check your connection and try again.',

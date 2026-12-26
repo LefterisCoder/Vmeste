@@ -131,3 +131,12 @@ function packOf(
 ): Offer {
   return { cents: euros * 100, size: { value: size, unit }, loose: false, measure };
 }
+
+/** Cents for the whole list, in whole euros because more would make an estimate look exact. */
+export function totalPrice(prices: ReadonlyMap<string, PriceEstimate>): number | null {
+  if (prices.size === 0) {
+    return null;
+  }
+  const cents = [...prices.values()].reduce((sum, price) => sum + price.cents, 0);
+  return Math.max(100, Math.round(cents / 100) * 100);
+}

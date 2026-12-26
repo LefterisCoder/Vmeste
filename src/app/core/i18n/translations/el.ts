@@ -2,6 +2,7 @@ import { Translations } from './en';
 
 export const el: Translations = {
   'nav.label': 'Κύριο μενού',
+  'nav.shopping': 'Ψώνια',
   'nav.steps': 'Βήματα',
   'nav.food': 'Φαγητό',
   'nav.supermarket': 'Σούπερ μάρκετ',
@@ -18,6 +19,17 @@ export const el: Translations = {
 
   'day.today': 'Σήμερα',
   'day.tomorrow': 'Αύριο',
+
+  'today.dinner': 'Βραδινό',
+  'today.noDinner': 'Δεν έχουμε διαλέξει ακόμα',
+  'today.choose': 'Διαλέξτε μαζί',
+  'today.toBuy': 'Για ψώνια',
+  'today.nothingToBuy': 'Δεν χρειάζεται τίποτα',
+  'today.more': 'και άλλα {{ count }}',
+  'today.steps': 'Τα βήματά μας',
+  'today.busy': 'Είμαστε απασχολημένοι',
+  'today.loading': 'Φορτώνει η μέρα σας',
+  'today.error': 'Δεν μπορέσαμε να τα φορτώσουμε όλα.',
 
   'steps.title': 'Βήματα',
   'steps.ofGoal': 'από {{ goal }} βήματα μαζί',
@@ -305,7 +317,7 @@ export const el: Translations = {
   'reminders.unsupported': 'Αυτός ο browser δεν μπορεί να δείξει υπενθυμίσεις.',
 
   'settings.title': 'Ρυθμίσεις',
-  'settings.back': 'Πίσω στα βήματα',
+  'settings.back': 'Πίσω στο σήμερα',
   'settings.language': 'Γλώσσα',
   'settings.languageNote': 'Αλλάζει μόνο σε αυτό το κινητό.',
   'settings.languageError': 'Η γλώσσα δεν φορτώθηκε. Έλεγξε τη σύνδεση και δοκίμασε ξανά.',

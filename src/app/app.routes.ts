@@ -3,12 +3,17 @@ import { TabLayout } from './core/shell/tab-layout';
 import { titleKey } from './core/i18n/translated-title-strategy';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'steps' },
+  { path: '', pathMatch: 'full', redirectTo: 'today' },
   // Before the recipes, so that food/week and food/tonight are not taken for one.
   {
     path: '',
     component: TabLayout,
     children: [
+      {
+        path: 'today',
+        title: titleKey('day.today'),
+        loadComponent: () => import('./features/today/today-page').then((m) => m.TodayPage),
+      },
       {
         path: 'steps',
         title: titleKey('steps.title'),
@@ -74,5 +79,5 @@ export const routes: Routes = [
     title: titleKey('cook.title'),
     loadComponent: () => import('./features/food/cook-page/cook-page').then((m) => m.CookPage),
   },
-  { path: '**', redirectTo: 'steps' },
+  { path: '**', redirectTo: 'today' },
 ];

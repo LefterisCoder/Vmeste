@@ -1,8 +1,5 @@
 <header>
   <app-route-map [route]="route()" [progress]="progress()" />
-  <a class="settings" routerLink="/settings" [attr.aria-label]="i18n.translate('settings.title')">
-    <app-icon name="settings" />
-  </a>
   <div class="summary">
     @if (entries.value()) {
       <h1>

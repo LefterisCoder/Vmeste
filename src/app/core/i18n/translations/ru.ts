@@ -2,6 +2,7 @@ import { Translations } from './en';
 
 export const ru: Translations = {
   'nav.label': 'Главное меню',
+  'nav.shopping': 'Покупки',
   'nav.steps': 'Шаги',
   'nav.food': 'Еда',
   'nav.supermarket': 'Супермаркет',
@@ -18,6 +19,17 @@ export const ru: Translations = {
 
   'day.today': 'Сегодня',
   'day.tomorrow': 'Завтра',
+
+  'today.dinner': 'Ужин',
+  'today.noDinner': 'Пока ничего не выбрано',
+  'today.choose': 'Выбрать вместе',
+  'today.toBuy': 'Купить',
+  'today.nothingToBuy': 'Покупать нечего',
+  'today.more': 'и ещё {{ count }}',
+  'today.steps': 'Наши шаги',
+  'today.busy': 'Мы заняты',
+  'today.loading': 'Загружаем ваш день',
+  'today.error': 'Не удалось загрузить всё.',
 
   'steps.title': 'Шаги',
   'steps.ofGoal': 'из {{ goal }} шагов вместе',
@@ -298,7 +310,7 @@ export const ru: Translations = {
   'reminders.unsupported': 'Этот браузер не умеет показывать напоминания.',
 
   'settings.title': 'Настройки',
-  'settings.back': 'Назад к шагам',
+  'settings.back': 'Назад на главную',
   'settings.language': 'Язык',
   'settings.languageNote': 'Меняется только на этом телефоне.',
   'settings.languageError': 'Язык не загрузился. Проверь соединение и попробуй ещё раз.',

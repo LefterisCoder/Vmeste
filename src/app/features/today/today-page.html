@@ -1,0 +1,92 @@
+<header class="page-header">
+  <div>
+    <h1 class="page-title">{{ i18n.translate('day.today') }}</h1>
+    <p>{{ date() }}</p>
+  </div>
+  <a class="settings" routerLink="/settings" [attr.aria-label]="i18n.translate('settings.title')">
+    <app-icon name="settings" />
+  </a>
+</header>
+
+<app-offline-notice />
+
+<div class="content">
+  @if (failed()) {
+    <app-load-error message="today.error" (retry)="retry()" />
+  } @else if (!dinner() || !shopping() || !steps()) {
+    <p class="visually-hidden" role="status">{{ i18n.translate('today.loading') }}</p>
+  }
+
+  @if (match(); as match) {
+    <a class="card match" routerLink="/matches">
+      <h2>{{ i18n.translate('today.busy') }}</h2>
+      <p class="main">{{ match.day }} {{ match.hours }}</p>
+      <p class="details">{{ match.teams }}</p>
+    </a>
+  }
+
+  @if (dinner(); as dinner) {
+    @if (dinner.recipe; as recipe) {
+      <a class="card dinner" [routerLink]="['/food', recipe.id]">
+        <h2>{{ i18n.translate('today.dinner') }}</h2>
+        <p class="main">{{ recipe.name }}</p>
+        <p class="details">
+          <span>{{ recipe.time }}</span> · <span>{{ recipe.calories }}</span>
+        </p>
+        <img appQuietPhoto [src]="recipe.image" alt="" width="480" height="360" />
+      </a>
+    } @else {
+      <a class="card dinner" routerLink="/food/tonight">
+        <h2>{{ i18n.translate('today.dinner') }}</h2>
+        <p class="main">{{ i18n.translate('today.noDinner') }}</p>
+        <p class="action">{{ i18n.translate('today.choose') }}</p>
+      </a>
+    }
+  } @else if (!failed()) {
+    <div class="skeleton"></div>
+  }
+
+  @if (shopping(); as shopping) {
+    <a class="card shopping" routerLink="/supermarket">
+      <h2>{{ i18n.translate('today.toBuy') }}</h2>
+      @if (shopping.isEmpty) {
+        <p class="main">{{ i18n.translate('today.nothingToBuy') }}</p>
+      } @else {
+        <p class="main">{{ shopping.summary }}</p>
+        <p class="details">{{ shopping.names }} {{ shopping.more }}</p>
+      }
+    </a>
+  } @else if (!failed()) {
+    <div class="skeleton"></div>
+  }
+
+  @if (steps(); as steps) {
+    <a class="card steps" routerLink="/steps">
+      <h2>{{ i18n.translate('today.steps') }}</h2>
+      <p class="main">
+        <span class="total">{{ steps.total }}</span>
+        {{ i18n.translate('steps.ofGoal', { goal: steps.goal }) }}
+      </p>
+      <div class="bar" aria-hidden="true">
+        @for (person of steps.people; track person.id) {
+          <span
+            class="person-mark"
+            [attr.data-person]="person.id"
+            [style.width.%]="person.width"
+          ></span>
+        }
+      </div>
+      <ul class="details">
+        @for (person of steps.people; track person.id) {
+          <li>
+            <span class="dot person-mark" [attr.data-person]="person.id"></span>
+            <span class="name">{{ person.displayName }}</span>
+            <span>{{ person.steps ?? i18n.translate('steps.noData') }}</span>
+          </li>
+        }
+      </ul>
+    </a>
+  } @else if (!failed()) {
+    <div class="skeleton"></div>
+  }
+</div>

@@ -28,9 +28,10 @@ interface Tab {
 export class TabBar {
   protected readonly i18n = inject(I18n);
   protected readonly tabs: readonly Tab[] = [
+    { path: '/today', icon: 'today', label: 'day.today' },
     { path: '/steps', icon: 'steps', label: 'nav.steps' },
     { path: '/food', icon: 'food', label: 'nav.food' },
-    { path: '/supermarket', icon: 'supermarket', label: 'nav.supermarket' },
+    { path: '/supermarket', icon: 'supermarket', label: 'nav.shopping' },
     { path: '/wishlist', icon: 'wishlist', label: 'nav.wishlist' },
   ];
 }
