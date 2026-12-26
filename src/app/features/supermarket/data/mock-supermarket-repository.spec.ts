@@ -20,4 +20,30 @@ describe('MockSupermarketRepository', () => {
     expect(await repository.load()).toEqual(before);
     expect(changed).toHaveBeenCalledTimes(3);
   });
+
+  it('updates what is still to buy for a recipe instead of adding it twice', async () => {
+    const repository = TestBed.inject(MockSupermarketRepository);
+    const recipe = { recipeId: 'spetzofai', name: { el: 'Σ', en: 'Spetzofai', ru: 'С' } };
+    const ingredient = (id: string, value: number) => ({
+      id,
+      name: { el: id, en: id, ru: id },
+      amount: { value, unit: null },
+      aisle: 'vegetables' as const,
+    });
+    await repository.setTicked('onion', true);
+    const before = (await repository.load()).length;
+    await repository.addForRecipe(recipe, [
+      ingredient('peppers', 6),
+      ingredient('onion', 2),
+      ingredient('red-wine', 1),
+    ]);
+
+    const items = await repository.load();
+    // The peppers are updated. The onion in the basket stays, so another one is added.
+    expect(items).toHaveLength(before + 2);
+    expect(items.find(({ id }) => id === 'peppers')?.amount?.value).toBe(6);
+    expect(items.filter((item) => item.recipe?.ingredientId === 'onion')).toHaveLength(2);
+    // Lemons were added by hand, so a recipe never changes them.
+    expect(items.find(({ id }) => id === 'lemons')?.amount?.value).toBe(3);
+  });
 });

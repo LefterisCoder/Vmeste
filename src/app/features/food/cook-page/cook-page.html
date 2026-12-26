@@ -1,0 +1,85 @@
+<main>
+  <header>
+    <a
+      class="stop"
+      [routerLink]="['/food', recipeId()]"
+      [attr.aria-label]="i18n.translate('cook.stop')"
+    >
+      <app-icon name="close" [strokeWidth]="2.5" />
+    </a>
+    @if (steps(); as steps) {
+      <p class="count">
+        {{
+          i18n.translate('cook.step', {
+            step: i18n.number(index() + 1),
+            total: i18n.number(steps.length),
+          })
+        }}
+      </p>
+    }
+  </header>
+
+  @if (steps(); as steps) {
+    <div class="progress" aria-hidden="true">
+      @for (step of steps; track $index) {
+        <span [class.done]="$index <= index()"></span>
+      }
+    </div>
+
+    <div class="step" aria-live="polite">
+      <h1>{{ step()?.text }}</h1>
+      @if (step()?.meanwhile; as meanwhile) {
+        <div class="meanwhile">
+          <h2>
+            <span class="dot person-mark" [attr.data-person]="meanwhile.person"></span>
+            {{ meanwhile.title }}
+          </h2>
+          <p>{{ meanwhile.task }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="bottom">
+      @if (timer(); as timer) {
+        <div class="timer">
+          <div>
+            <p class="time-up" role="alert">
+              @if (timer.finished) {
+                {{ i18n.translate('cook.timeUp') }}
+              }
+            </p>
+            <span class="clock" role="timer">{{ timer.clock }}</span>
+          </div>
+          <button type="button" class="button button--primary" (click)="toggleTimer()">
+            {{ timer.action }}
+          </button>
+        </div>
+      }
+      <div class="actions">
+        <button
+          type="button"
+          class="button previous"
+          [disabled]="index() === 0"
+          (click)="goTo(index() - 1)"
+        >
+          {{ i18n.translate('cook.previous') }}
+        </button>
+        @if (isLast()) {
+          <button type="button" class="button button--strong" (click)="finish()">
+            {{ i18n.translate('cook.finish') }}
+          </button>
+        } @else {
+          <button type="button" class="button button--strong" (click)="goTo(index() + 1)">
+            {{ i18n.translate('cook.next') }}
+          </button>
+        }
+      </div>
+    </div>
+  } @else if (recipes.value()) {
+    <p class="message">{{ i18n.translate('recipe.missing') }}</p>
+  } @else if (recipes.failed()) {
+    <app-load-error message="food.error" (retry)="recipes.retry()" />
+  } @else {
+    <p class="message" role="status">{{ i18n.translate('food.loading') }}</p>
+  }
+</main>

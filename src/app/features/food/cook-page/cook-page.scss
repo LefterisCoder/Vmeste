@@ -1,0 +1,177 @@
+:host,
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+main {
+  padding-top: env(safe-area-inset-top);
+  background: var(--color-food);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--space-page) 0;
+}
+
+.stop {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-left: -0.75rem;
+  color: var(--color-ink);
+}
+
+.count {
+  font-weight: 600;
+}
+
+.progress {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.375rem;
+  padding: 0.5rem var(--space-page) 0;
+
+  span {
+    height: 0.5rem;
+    border-radius: 0.25rem;
+    background: var(--color-surface);
+  }
+
+  .done {
+    background: var(--color-ink);
+  }
+}
+
+.step {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 2.25rem var(--space-page) 1.5rem;
+}
+
+h1 {
+  overflow-wrap: break-word;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.meanwhile {
+  padding: 1rem 1.125rem;
+  border-radius: 1rem;
+  background: var(--color-surface);
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+/* Stays in reach of the thumb while a long step scrolls behind it. */
+.bottom {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 0.75rem var(--space-page) calc(1.5rem + env(safe-area-inset-bottom));
+  background: var(--color-food);
+}
+
+.timer {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  .button {
+    flex: 1 1 6.5rem;
+    max-width: 8.75rem;
+    padding-inline: 0.75rem;
+    min-height: 3.5rem;
+  }
+}
+
+.time-up {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.clock {
+  font-size: 3.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: minmax(min-content, 1fr) minmax(0, 2fr);
+  gap: 0.75rem;
+
+  .button {
+    padding-inline: 0.75rem;
+    min-height: 4rem;
+  }
+
+  .button--strong {
+    font-size: 1.1875rem;
+  }
+}
+
+.previous {
+  background: transparent;
+}
+
+.message {
+  padding: var(--space-page);
+  line-height: 1.5;
+}
+
+app-load-error {
+  margin: var(--space-page);
+}
+
+@media (max-width: 360px), (max-height: 600px) {
+  .step {
+    gap: 1.25rem;
+    padding-top: 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .clock {
+    font-size: 3rem;
+  }
+}
+
+@media (max-height: 480px) {
+  .bottom {
+    position: static;
+  }
+}

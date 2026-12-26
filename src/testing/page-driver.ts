@@ -16,8 +16,14 @@ export function stubDialog(): void {
 export class PageDriver {
   private constructor(readonly fixture: ComponentFixture<unknown>) {}
 
-  static async open(component: Type<unknown>): Promise<PageDriver> {
+  static async open(
+    component: Type<unknown>,
+    inputs: Readonly<Record<string, unknown>> = {},
+  ): Promise<PageDriver> {
     const driver = new PageDriver(TestBed.createComponent(component));
+    for (const [name, value] of Object.entries(inputs)) {
+      driver.fixture.componentRef.setInput(name, value);
+    }
     await driver.settle();
     return driver;
   }

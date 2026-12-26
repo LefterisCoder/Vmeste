@@ -11,7 +11,6 @@ export const en = {
   'common.offline': 'You’re offline. This may not be the latest.',
   'common.saveFailed': 'That didn’t save. Please try again.',
   'common.close': 'Close',
-  'common.comingSoon': 'We’re still building this one.',
 
   'day.today': 'Today',
   'day.tomorrow': 'Tomorrow',
@@ -37,6 +36,56 @@ export const en = {
   'correct.invalid': 'Enter a whole number from 0 to {{ max }}.',
   'correct.active': 'You corrected today, so automatic updates won’t change it.',
   'correct.useAutomatic': 'Use automatic steps again',
+
+  'amount.clove.one': '{{ count }} clove',
+  'amount.clove.few': '{{ count }} cloves',
+  'amount.clove.many': '{{ count }} cloves',
+  'amount.clove.other': '{{ count }} cloves',
+  'amount.tablespoon': '{{ count }} tbsp',
+  'amount.teaspoon': '{{ count }} tsp',
+
+  'food.title': 'What shall we eat?',
+  'food.search': 'Search food',
+  'food.filter': 'Show',
+  'food.all': 'All',
+  'food.quick': 'Quick',
+  'food.bothLike': 'We both like',
+  'food.meat': 'Meat',
+  'food.hours': '{{ count }} h',
+  'food.minutes': '{{ count }} min',
+  'food.none': 'Nothing here by that name yet.',
+  'food.loading': 'Loading the recipes',
+  'food.error': 'We couldn’t load the recipes.',
+  'food.stale': 'We couldn’t get the latest recipes. These are the last ones we have.',
+
+  'recipe.title': 'Recipe',
+  'recipe.back': 'Back to food',
+  'recipe.like': 'I like this',
+  'recipe.fewer': 'Fewer people',
+  'recipe.more': 'More people',
+  'recipe.eat.one': 'eats',
+  'recipe.eat.few': 'eat',
+  'recipe.eat.many': 'eat',
+  'recipe.eat.other': 'eat',
+  'recipe.tick': 'Tick what you already have',
+  'recipe.add': 'Add {{ count }} to supermarket',
+  'recipe.added': '{{ count }} added to supermarket',
+  'recipe.haveAll': 'You have it all',
+  'recipe.cook': 'Start cooking',
+  'recipe.continue': 'Continue cooking',
+  'recipe.missing': 'This recipe isn’t here.',
+
+  'cook.title': 'Cooking',
+  'cook.stop': 'Back to the recipe',
+  'cook.step': 'Step {{ step }} of {{ total }}',
+  'cook.meanwhile': 'Meanwhile, {{ name }}',
+  'cook.start': 'Start timer',
+  'cook.pause': 'Pause',
+  'cook.again': 'Start again',
+  'cook.timeUp': 'Time’s up',
+  'cook.previous': 'Back',
+  'cook.next': 'Next step',
+  'cook.finish': 'Finish',
 
   'supermarket.left': '{{ count }} left',
   'supermarket.add': 'Add an item',
@@ -103,4 +152,10 @@ export const en = {
 } as const;
 
 export type TranslationKey = keyof typeof en;
+/** Keys with a text for each plural form. */
+export type PluralKey = TranslationKey extends infer K
+  ? K extends `${infer Base}.other`
+    ? Base
+    : never
+  : never;
 export type Translations = Readonly<Record<TranslationKey, string>>;

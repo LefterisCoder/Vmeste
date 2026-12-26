@@ -1,7 +1,10 @@
-import { LocalizedText } from '../../../core/i18n/language';
-import { ShoppingItem } from './shopping-item';
+import { RecipeSource, ShoppingItem } from './shopping-item';
 
-const SPETZOFAI: LocalizedText = { el: 'σπετσοφάι', en: 'Spetzofai', ru: 'спецофаи' };
+const spetzofai = (ingredientId: string): RecipeSource => ({
+  recipeId: 'spetzofai',
+  ingredientId,
+  name: { el: 'Σπετσοφάι', en: 'Spetzofai', ru: 'Спецофаи' },
+});
 
 /** The list from the design. */
 export const SAMPLE_SHOPPING_ITEMS: readonly ShoppingItem[] = [
@@ -11,7 +14,7 @@ export const SAMPLE_SHOPPING_ITEMS: readonly ShoppingItem[] = [
     amount: { value: 4, unit: null },
     aisle: 'vegetables',
     addedBy: 'a',
-    recipe: SPETZOFAI,
+    recipe: spetzofai('peppers'),
     ticked: false,
   },
   {
@@ -20,7 +23,7 @@ export const SAMPLE_SHOPPING_ITEMS: readonly ShoppingItem[] = [
     amount: { value: 1, unit: null },
     aisle: 'vegetables',
     addedBy: 'a',
-    recipe: SPETZOFAI,
+    recipe: spetzofai('onion'),
     ticked: false,
   },
   {
@@ -38,7 +41,7 @@ export const SAMPLE_SHOPPING_ITEMS: readonly ShoppingItem[] = [
     amount: { value: 300, unit: 'gram' },
     aisle: 'meatAndDairy',
     addedBy: 'a',
-    recipe: SPETZOFAI,
+    recipe: spetzofai('sausage'),
     ticked: false,
   },
   {
@@ -65,7 +68,7 @@ export const SAMPLE_SHOPPING_ITEMS: readonly ShoppingItem[] = [
     amount: { value: 400, unit: 'gram' },
     aisle: 'cupboard',
     addedBy: 'a',
-    recipe: SPETZOFAI,
+    recipe: spetzofai('tomatoes'),
     ticked: false,
   },
   {

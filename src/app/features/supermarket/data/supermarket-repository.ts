@@ -1,6 +1,6 @@
 import { inject, InjectionToken } from '@angular/core';
 import { MockSupermarketRepository } from './mock-supermarket-repository';
-import { ShoppingItem } from './shopping-item';
+import { RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
 
 /**
  * Changes resolve as soon as they are stored on the phone. Sending them to the other phone is
@@ -10,6 +10,14 @@ export interface SupermarketRepository {
   load(): Promise<readonly ShoppingItem[]>;
   /** Adds something typed by the signed-in person. */
   add(name: string): Promise<void>;
+  /**
+   * Adds what is missing for a recipe. Doing it again, for example for more people, updates the
+   * amounts that are still to buy instead of adding them twice.
+   */
+  addForRecipe(
+    recipe: Pick<RecipeSource, 'recipeId' | 'name'>,
+    ingredients: readonly RecipeIngredient[],
+  ): Promise<void>;
   setTicked(id: string, ticked: boolean): Promise<void>;
   /**
    * Removes exactly these items. Naming them keeps one that the other person ticked meanwhile,

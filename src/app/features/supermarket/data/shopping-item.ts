@@ -1,3 +1,4 @@
+import { Amount } from '../../../core/amounts/amount';
 import { LocalizedText } from '../../../core/i18n/language';
 import { PersonId } from '../../../core/people/people';
 
@@ -6,10 +7,18 @@ export const AISLES = ['vegetables', 'meatAndDairy', 'cupboard'] as const;
 
 export type Aisle = (typeof AISLES)[number];
 
-export interface Amount {
-  readonly value: number;
-  /** Null for things that are counted, such as four peppers. */
-  readonly unit: 'gram' | 'kilogram' | 'milliliter' | 'liter' | null;
+export interface RecipeSource {
+  readonly recipeId: string;
+  readonly ingredientId: string;
+  readonly name: LocalizedText;
+}
+
+/** An ingredient to buy for a recipe. */
+export interface RecipeIngredient {
+  readonly id: string;
+  readonly name: LocalizedText;
+  readonly amount: Amount;
+  readonly aisle: Aisle;
 }
 
 export interface ShoppingItem {
@@ -19,6 +28,7 @@ export interface ShoppingItem {
   readonly amount: Amount | null;
   readonly aisle: Aisle | null;
   readonly addedBy: PersonId;
-  readonly recipe: LocalizedText | null;
+  /** The recipe it was added for. */
+  readonly recipe: RecipeSource | null;
   readonly ticked: boolean;
 }

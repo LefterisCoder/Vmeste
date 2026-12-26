@@ -59,9 +59,11 @@ export class SupermarketPage {
         ticked: item.ticked,
         name: this.i18n.pick(item.name),
         recipe: item.recipe
-          ? this.i18n.translate('supermarket.forRecipe', { recipe: this.i18n.pick(item.recipe) })
+          ? this.i18n.translate('supermarket.forRecipe', {
+              recipe: this.i18n.pick(item.recipe.name),
+            })
           : null,
-        amount: this.#amount(item),
+        amount: item.amount && this.i18n.amount(item.amount),
         addedBy: [item.addedBy],
         addedByLabel: this.i18n.translate('supermarket.addedBy', {
           name: this.#people.nameOf(item.addedBy),
@@ -85,15 +87,6 @@ export class SupermarketPage {
 
   protected async removeTicked(): Promise<void> {
     await this.#save(() => this.#repository.remove(this.tickedIds()));
-  }
-
-  #amount({ amount }: ShoppingItem): string | null {
-    if (!amount) {
-      return null;
-    }
-    return amount.unit
-      ? this.i18n.measure(amount.value, amount.unit)
-      : this.i18n.number(amount.value);
   }
 
   async #save(change: () => Promise<void>): Promise<boolean> {

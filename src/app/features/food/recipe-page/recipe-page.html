@@ -1,0 +1,105 @@
+<main>
+  <header>
+    <a class="round back" routerLink="/food" [attr.aria-label]="i18n.translate('recipe.back')">
+      <app-icon name="back" [strokeWidth]="2.5" />
+    </a>
+    @if (recipe(); as recipe) {
+      <img [src]="recipe.image" alt="" width="204" height="204" />
+      <button
+        type="button"
+        class="round like"
+        [attr.aria-label]="i18n.translate('recipe.like')"
+        [attr.aria-pressed]="liked()"
+        (click)="toggleLiked()"
+      >
+        <app-icon name="heart" [strokeWidth]="2.2" />
+      </button>
+    }
+  </header>
+
+  <app-offline-notice />
+
+  @if (recipe(); as recipe) {
+    <div class="intro">
+      <div class="summary">
+        <h1>{{ i18n.pick(recipe.name) }}</h1>
+        <p>{{ i18n.duration(recipe.minutes) }}, {{ i18n.pick(recipe.note) }}</p>
+      </div>
+      <div class="servings">
+        <button
+          type="button"
+          [attr.aria-label]="i18n.translate('recipe.fewer')"
+          [disabled]="session().servings === minServings"
+          (click)="changeServings(-1)"
+        >
+          −
+        </button>
+        <p role="status">
+          <strong>{{ i18n.number(session().servings) }}</strong>
+          {{ i18n.plural('recipe.eat', session().servings) }}
+        </p>
+        <button
+          type="button"
+          [attr.aria-label]="i18n.translate('recipe.more')"
+          [disabled]="session().servings === maxServings"
+          (click)="changeServings(1)"
+        >
+          +
+        </button>
+      </div>
+    </div>
+
+    <section aria-labelledby="ingredients-title">
+      <h2 id="ingredients-title">{{ i18n.translate('recipe.tick') }}</h2>
+      <ul>
+        @for (ingredient of ingredients(); track ingredient.id) {
+          <li>
+            <label class="row">
+              <input
+                #checkbox
+                type="checkbox"
+                class="checkbox"
+                [checked]="ingredient.have"
+                (change)="setHave(ingredient.id, checkbox.checked)"
+              />
+              <span class="name">{{ ingredient.label }}</span>
+              <span class="amount">{{ ingredient.amountLabel }}</span>
+            </label>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <div class="bottom">
+      <p class="field-error" role="alert">
+        @if (saveFailed()) {
+          {{ i18n.translate('common.saveFailed') }}
+        }
+      </p>
+      <div class="actions">
+        <button
+          type="button"
+          class="button add"
+          [disabled]="missing().length === 0"
+          (click)="addMissing(recipe)"
+        >
+          <span aria-live="polite">{{ addLabel() }}</span>
+        </button>
+        <a class="button button--strong" routerLink="cook">
+          {{ i18n.translate(session().step === null ? 'recipe.cook' : 'recipe.continue') }}
+        </a>
+      </div>
+    </div>
+  } @else if (recipes.value()) {
+    <p class="message">{{ i18n.translate('recipe.missing') }}</p>
+  } @else if (recipes.failed()) {
+    <app-load-error message="food.error" (retry)="recipes.retry()" />
+  } @else {
+    <div class="message" role="status">
+      <span class="visually-hidden">{{ i18n.translate('food.loading') }}</span>
+      @for (row of [1, 2, 3, 4]; track row) {
+        <div class="skeleton"></div>
+      }
+    </div>
+  }
+</main>

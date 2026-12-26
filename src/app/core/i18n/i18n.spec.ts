@@ -50,6 +50,48 @@ describe('I18n', () => {
     load.mockRestore();
   });
 
+  it('writes amounts the way recipes do', async () => {
+    const texts = () => [
+      i18n.amount({ value: 0.5, unit: null }),
+      i18n.amount({ value: 1.25, unit: null }),
+      i18n.amount({ value: 1, unit: 'clove' }),
+      i18n.amount({ value: 5, unit: 'clove' }),
+      i18n.amount({ value: 1.5, unit: 'tablespoon' }),
+      i18n.amount({ value: 100, unit: 'milliliter' }),
+      i18n.duration(90),
+    ];
+    await i18n.use('en');
+    expect(texts()).toEqual([
+      '½',
+      '1¼',
+      '1 clove',
+      '5 cloves',
+      '1½ tbsp',
+      '100 ml',
+      '1 hour 30 minutes',
+    ]);
+    await i18n.use('el');
+    expect(texts()).toEqual([
+      '½',
+      '1¼',
+      '1 σκελίδα',
+      '5 σκελίδες',
+      '1½ κ.σ.',
+      '100 ml',
+      '1 ώρα 30 λεπτά',
+    ]);
+    await i18n.use('ru');
+    expect(texts().map((text) => text.replaceAll('\u00a0', ' '))).toEqual([
+      '½',
+      '1¼',
+      '1 зубчик',
+      '5 зубчиков',
+      '1½ ст. л.',
+      '100 мл',
+      '1 час 30 минут',
+    ]);
+  });
+
   it.each([
     ['el', el],
     ['ru', ru],

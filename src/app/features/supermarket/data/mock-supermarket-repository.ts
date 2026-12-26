@@ -3,7 +3,7 @@ import { newId } from '../../../core/ids/new-id';
 import { Listeners, mockLatency } from '../../../core/mock/mock-support';
 import { People } from '../../../core/people/people';
 import { SAMPLE_SHOPPING_ITEMS } from './sample-shopping-items';
-import { ShoppingItem } from './shopping-item';
+import { RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
 import type { SupermarketRepository } from './supermarket-repository';
 
 /** Keeps the sample list in memory. Changes are lost when the page is reloaded. */
@@ -32,6 +32,32 @@ export class MockSupermarketRepository implements SupermarketRepository {
         ticked: false,
       },
     ]);
+  }
+
+  async addForRecipe(
+    { recipeId, name }: Pick<RecipeSource, 'recipeId' | 'name'>,
+    ingredients: readonly RecipeIngredient[],
+  ): Promise<void> {
+    const wanted = new Map(ingredients.map((ingredient) => [ingredient.id, ingredient]));
+    const updated = this.#items.map((item) => {
+      const ingredientId = item.recipe?.recipeId === recipeId ? item.recipe.ingredientId : '';
+      const ingredient = wanted.get(ingredientId);
+      if (!ingredient || item.ticked) {
+        return item;
+      }
+      wanted.delete(ingredientId);
+      return { ...item, amount: ingredient.amount };
+    });
+    const added = [...wanted.values()].map((ingredient) => ({
+      id: newId(),
+      name: ingredient.name,
+      amount: ingredient.amount,
+      aisle: ingredient.aisle,
+      addedBy: this.#person(),
+      recipe: { recipeId, ingredientId: ingredient.id, name },
+      ticked: false,
+    }));
+    this.#change([...updated, ...added]);
   }
 
   async setTicked(id: string, ticked: boolean): Promise<void> {

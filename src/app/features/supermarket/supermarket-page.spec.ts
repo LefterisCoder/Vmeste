@@ -12,6 +12,7 @@ class FakeRepository implements SupermarketRepository {
   notify: () => void = () => undefined;
   readonly load = vi.fn(async (): Promise<readonly ShoppingItem[]> => this.items);
   readonly add = vi.fn(async () => undefined);
+  readonly addForRecipe = vi.fn(async () => undefined);
   readonly setTicked = vi.fn(async () => undefined);
   readonly remove = vi.fn(async () => undefined);
   onChange(listener: () => void): () => void {
@@ -43,7 +44,7 @@ describe('SupermarketPage', () => {
   it('shows items, units and recipes in the chosen language', async () => {
     await TestBed.inject(I18n).use('el');
     const page = await PageDriver.open(SupermarketPage);
-    expect(page.text).toContain('Χωριάτικο λουκάνικο Για σπετσοφάι 300 γρ.');
+    expect(page.text).toContain('Χωριάτικο λουκάνικο Για Σπετσοφάι 300 γρ.');
     expect(page.text).toContain('Γιαούρτι 1 κιλό');
   });
 

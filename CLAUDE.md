@@ -19,7 +19,7 @@ npm run format         # Prettier
 - Never stage, commit or push. The owner makes every git commit.
 - Never put secrets or personal data in the code. The repository is public.
 - Ask before adding a dependency that is not in the brief.
-- Work on one phase at a time, then stop and summarise. Phases 1 and 2 are built. Phase 3 needs approval.
+- Work on one phase at a time, then stop and summarise. Phases 1 to 3 are built. Phase 4 needs approval.
 - A phase is done when lint, unit tests and the production build pass and its screens are checked in a browser at 390x844 in Greek, English and Russian. The app is mostly used on iPhones, so also check 320 px wide, landscape, touch, and the notch and home bar areas. Say clearly what could not be checked.
 - Match the design screens closely, but don't copy the prototype code.
 
@@ -39,6 +39,10 @@ npm run format         # Prettier
 - Numbers, dates and times go through `I18n`, which uses `Intl`.
 - Days are `LocalDate` strings (YYYY-MM-DD) in the phone's time zone, never `Date` objects.
 - Load data that both phones can change with `liveResource()`. It reloads on changes and keeps the last value when a load fails.
+- Recipe amounts are for one person. Format them with `I18n.amount()` after `scaleAmount()`.
+- Texts with a count use `I18n.plural()` with keys ending in `.one`, `.few`, `.many` and `.other`.
+- `RecipeSessions` keeps ticks, the cooking step and timers on the phone. Timers store their end time, never a countdown.
+- Screens with the tab bar are children of `TabLayout` in `app.routes.ts`. Full-screen ones are next to it.
 - Money is whole cents. New ids come from `newId()`, which also works without HTTPS.
 - The other person's surprises must never reach the phone. Filter them in the repository, never in a component.
 - The step goal is set only in `core/config/goal.ts`.

@@ -2,11 +2,13 @@ import { DOCUMENT } from '@angular/common';
 import { computed, inject, Service, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
+import { Amount, MeasureUnit } from '../amounts/amount';
 import { LocalDate } from '../dates/local-date';
 import { Language, LOCALES, LocalizedText, pickLanguage } from './language';
-import type { TranslationKey } from './translations/en';
+import type { PluralKey, TranslationKey } from './translations/en';
 
 const STORAGE_KEY = 'vmeste.language';
+const FRACTIONS: Readonly<Record<number, string>> = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
 
 /**
  * Translations and number, date and time formats for the active language.
@@ -25,6 +27,7 @@ export class I18n {
     const locale = LOCALES[this.language()];
     return {
       number: new Intl.NumberFormat(locale),
+      plural: new Intl.PluralRules(locale),
       wholeEuros: new Intl.NumberFormat(locale, {
         style: 'currency',
         currency: 'EUR',
@@ -81,12 +84,57 @@ export class I18n {
   }
 
   /** A number with a unit, such as "300 g", "300 γρ." or "300 г". */
-  measure(value: number, unit: 'gram' | 'kilogram' | 'milliliter' | 'liter'): string {
-    return new Intl.NumberFormat(LOCALES[this.language()], {
-      style: 'unit',
-      unit,
-      unitDisplay: 'short',
-    }).format(value);
+  measure(
+    value: number,
+    unit: MeasureUnit | 'hour' | 'minute',
+    unitDisplay: 'short' | 'long' = 'short',
+  ): string {
+    return (
+      new Intl.NumberFormat(LOCALES[this.language()], {
+        style: 'unit',
+        unit,
+        unitDisplay,
+      })
+        .format(value)
+        // Browsers write millilitres as "mL" in Greek, which nobody does.
+        .replace('mL', 'ml')
+    );
+  }
+
+  /** The text for a count, such as "1 clove" or "2 cloves". */
+  plural(key: PluralKey, count: number, params: Readonly<Record<string, string>> = {}): string {
+    const category = this.#formats().plural.select(count);
+    // None of our languages use "zero" or "two".
+    const form = category === 'zero' || category === 'two' ? 'other' : category;
+    return this.translate(`${key}.${form}`, params);
+  }
+
+  /** An amount of food, such as "300 g", "1½" or "2 cloves". */
+  amount({ value, unit }: Amount): string {
+    switch (unit) {
+      case null:
+        return this.#withFraction(value);
+      case 'clove':
+        return this.plural('amount.clove', value, { count: this.#withFraction(value) });
+      case 'tablespoon':
+        return this.translate('amount.tablespoon', { count: this.#withFraction(value) });
+      case 'teaspoon':
+        return this.translate('amount.teaspoon', { count: this.#withFraction(value) });
+      default:
+        return this.measure(value, unit);
+    }
+  }
+
+  /** Minutes in words, such as "55 minutes" or "1 hour 30 minutes". */
+  duration(minutes: number): string {
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    return [
+      hours > 0 ? this.measure(hours, 'hour', 'long') : '',
+      rest > 0 || hours === 0 ? this.measure(rest, 'minute', 'long') : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
   }
 
   /** A price as someone would type it: 120, or 19,99 in Greek and Russian. */
@@ -116,6 +164,13 @@ export class I18n {
 
   weekdayLong(date: LocalDate): string {
     return capitalize(this.#formats().weekdayLong.format(new Date(date)));
+  }
+
+  /** Halves and quarters the way recipes write them: ½, 1¼. */
+  #withFraction(value: number): string {
+    const whole = Math.floor(value);
+    const fraction = FRACTIONS[value - whole];
+    return fraction ? `${whole > 0 ? this.number(whole) : ''}${fraction}` : this.number(value);
   }
 
   /** Returns false when a newer request replaced this one while it was loading. */
