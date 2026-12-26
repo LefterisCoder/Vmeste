@@ -11,12 +11,20 @@ import { PersonMark } from '../../shared/person-mark/person-mark';
 import { Aisle, ShoppingItem } from './data/shopping-item';
 import { SUPERMARKET_REPOSITORY } from './data/supermarket-repository';
 import { groupByAisle } from './group-by-aisle';
-import { Product, suggestProducts } from './suggest-products';
+import { findProduct, Product, suggestProducts } from './products';
 
 const AISLE_NAMES: Readonly<Record<Aisle, TranslationKey>> = {
   vegetables: 'supermarket.vegetables',
+  bakery: 'supermarket.bakery',
+  meatAndFish: 'supermarket.meatAndFish',
+  dairy: 'supermarket.dairy',
   meatAndDairy: 'supermarket.meatAndDairy',
   cupboard: 'supermarket.cupboard',
+  snacks: 'supermarket.snacks',
+  drinks: 'supermarket.drinks',
+  frozen: 'supermarket.frozen',
+  household: 'supermarket.household',
+  personalCare: 'supermarket.personalCare',
 };
 const MAX_NAME_LENGTH = 80;
 
@@ -50,7 +58,9 @@ export class SupermarketPage {
     submission: {
       action: async (field) => {
         const name = field().value().name.trim();
-        if (name && (await this.#save(() => this.#repository.add(name)))) {
+        const product = findProduct(name);
+        const add = () => this.#repository.add(product?.name ?? name, product?.aisle);
+        if (name && (await this.#save(add))) {
           // Empty again and still focused, ready for the next item.
           field().reset({ name: '' });
         }

@@ -124,9 +124,9 @@ describe('SupabaseSupermarketRepository', () => {
   it('sends a product with its aisle and its name in every language', async () => {
     const repository = await open();
     const name = { el: 'Γάλα', en: 'Milk', ru: 'Молоко' };
-    await repository.add(name, 'meatAndDairy');
+    await repository.add(name, 'dairy');
     await vi.waitFor(() => expect(repository.waiting()).toBe(0));
-    expect(changesSent()).toMatchObject([{ body: { name, aisle: 'meatAndDairy' } }]);
+    expect(changesSent()).toMatchObject([{ body: { name, aisle: 'dairy' } }]);
   });
 
   it('sends the same change again with the same id when the answer got lost', async () => {

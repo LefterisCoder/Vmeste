@@ -1053,9 +1053,9 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Λιώσε τις μπανάνες με ένα πιρούνι.',
-          en: 'Mash the bananas with a fork.',
-          ru: 'Разомни бананы вилкой.',
+          el: 'Λιώσε ώριμες μπανάνες με ένα πιρούνι.',
+          en: 'Mash ripe bananas with a fork.',
+          ru: 'Разомни спелые бананы вилкой.',
         },
         {
           b: {

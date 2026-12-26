@@ -31,7 +31,7 @@
   </p>
   @if (suggestions().length > 0) {
     <ul class="suggestions" [attr.aria-label]="i18n.translate('supermarket.suggestions')">
-      @for (suggestion of suggestions(); track suggestion.product.id) {
+      @for (suggestion of suggestions(); track suggestion.product.name.en) {
         <li>
           <!-- Keeps the keyboard open while tapping. -->
           <button

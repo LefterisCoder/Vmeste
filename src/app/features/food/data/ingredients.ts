@@ -5,7 +5,7 @@ export const INGREDIENTS = {
   sausage: {
     id: 'sausage',
     name: { el: 'Χωριάτικο λουκάνικο', en: 'Village sausage', ru: 'Деревенская колбаса' },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   peppers: {
     id: 'peppers',
@@ -22,7 +22,7 @@ export const INGREDIENTS = {
   redWine: {
     id: 'red-wine',
     name: { el: 'Κόκκινο κρασί', en: 'Red wine', ru: 'Красное вино' },
-    aisle: 'cupboard',
+    aisle: 'drinks',
   },
   oliveOil: {
     id: 'olive-oil',
@@ -49,7 +49,7 @@ export const INGREDIENTS = {
     name: { el: 'Πράσινη πιπεριά', en: 'Green pepper', ru: 'Зелёный перец' },
     aisle: 'vegetables',
   },
-  feta: { id: 'feta', name: { el: 'Φέτα', en: 'Feta', ru: 'Фета' }, aisle: 'meatAndDairy' },
+  feta: { id: 'feta', name: { el: 'Φέτα', en: 'Feta', ru: 'Фета' }, aisle: 'dairy' },
   olives: {
     id: 'olives',
     name: { el: 'Ελιές Καλαμών', en: 'Kalamata olives', ru: 'Оливки каламата' },
@@ -64,12 +64,12 @@ export const INGREDIENTS = {
   butter: {
     id: 'butter',
     name: { el: 'Βούτυρο', en: 'Butter', ru: 'Сливочное масло' },
-    aisle: 'meatAndDairy',
+    aisle: 'dairy',
   },
   parmesan: {
     id: 'parmesan',
     name: { el: 'Παρμεζάνα', en: 'Parmesan', ru: 'Пармезан' },
-    aisle: 'meatAndDairy',
+    aisle: 'dairy',
   },
   parsley: {
     id: 'parsley',
@@ -79,12 +79,12 @@ export const INGREDIENTS = {
   shrimp: {
     id: 'shrimp',
     name: { el: 'Καθαρισμένες γαρίδες', en: 'Peeled shrimp', ru: 'Очищенные креветки' },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   whiteWine: {
     id: 'white-wine',
     name: { el: 'Λευκό κρασί', en: 'White wine', ru: 'Белое вино' },
-    aisle: 'cupboard',
+    aisle: 'drinks',
   },
   beans: {
     id: 'beans',
@@ -104,10 +104,10 @@ export const INGREDIENTS = {
   chicken: {
     id: 'chicken',
     name: { el: 'Μπούτια κοτόπουλου', en: 'Chicken thighs', ru: 'Куриные бёдра' },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   rice: { id: 'rice', name: { el: 'Ρύζι', en: 'Rice', ru: 'Рис' }, aisle: 'cupboard' },
-  eggs: { id: 'eggs', name: { el: 'Αυγά', en: 'Eggs', ru: 'Яйца' }, aisle: 'meatAndDairy' },
+  eggs: { id: 'eggs', name: { el: 'Αυγά', en: 'Eggs', ru: 'Яйца' }, aisle: 'dairy' },
   eggplant: {
     id: 'eggplant',
     name: { el: 'Μελιτζάνες', en: 'Eggplant', ru: 'Баклажаны' },
@@ -181,27 +181,27 @@ export const INGREDIENTS = {
   groundBeef: {
     id: 'ground-beef',
     name: { el: 'Μοσχαρίσιος κιμάς', en: 'Ground beef', ru: 'Говяжий фарш' },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   groundPork: {
     id: 'ground-pork',
     name: { el: 'Χοιρινός κιμάς', en: 'Ground pork', ru: 'Свиной фарш' },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   beef: {
     id: 'beef',
     name: { el: 'Μοσχάρι για κατσαρόλα', en: 'Stewing beef', ru: 'Говядина для тушения' },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   pork: {
     id: 'pork',
     name: { el: 'Χοιρινή σπάλα', en: 'Pork shoulder', ru: 'Свиная лопатка' },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   chickenBreast: {
     id: 'chicken-breast',
     name: { el: 'Στήθος κοτόπουλου', en: 'Chicken breast', ru: 'Куриное филе' },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   bonelessChicken: {
     id: 'boneless-chicken',
@@ -210,12 +210,12 @@ export const INGREDIENTS = {
       en: 'Boneless chicken thighs',
       ru: 'Филе куриного бедра',
     },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   smokedPork: {
     id: 'smoked-pork',
     name: { el: 'Καπνιστή πανσέτα', en: 'Smoked pork belly', ru: 'Копчёная грудинка' },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   guanciale: {
     id: 'guanciale',
@@ -224,43 +224,43 @@ export const INGREDIENTS = {
       en: 'Guanciale or pancetta',
       ru: 'Гуанчиале или панчетта',
     },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   salmon: {
     id: 'salmon',
     name: { el: 'Φιλέτο σολομού', en: 'Salmon fillet', ru: 'Филе лосося' },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
-  milk: { id: 'milk', name: { el: 'Γάλα', en: 'Milk', ru: 'Молоко' }, aisle: 'meatAndDairy' },
+  milk: { id: 'milk', name: { el: 'Γάλα', en: 'Milk', ru: 'Молоко' }, aisle: 'dairy' },
   yogurt: {
     id: 'yogurt',
     name: { el: 'Στραγγιστό γιαούρτι', en: 'Greek yogurt', ru: 'Греческий йогурт' },
-    aisle: 'meatAndDairy',
+    aisle: 'dairy',
   },
   sourCream: {
     id: 'sour-cream',
     name: { el: 'Ξινή κρέμα', en: 'Sour cream', ru: 'Сметана' },
-    aisle: 'meatAndDairy',
+    aisle: 'dairy',
   },
   farmerCheese: {
     id: 'farmer-cheese',
     name: { el: 'Ανθότυρο ή στραγγισμένο κότατζ', en: 'Farmer cheese', ru: 'Творог' },
-    aisle: 'meatAndDairy',
+    aisle: 'dairy',
   },
   hardCheese: {
     id: 'hard-cheese',
     name: { el: 'Κεφαλοτύρι', en: 'Kefalotyri cheese', ru: 'Сыр кефалотири' },
-    aisle: 'meatAndDairy',
+    aisle: 'dairy',
   },
   pecorino: {
     id: 'pecorino',
     name: { el: 'Πεκορίνο', en: 'Pecorino', ru: 'Пекорино' },
-    aisle: 'meatAndDairy',
+    aisle: 'dairy',
   },
   brynza: {
     id: 'brynza',
     name: { el: 'Μπρίντζα ή φέτα', en: 'Brynza or feta', ru: 'Брынза или фета' },
-    aisle: 'meatAndDairy',
+    aisle: 'dairy',
   },
   tubePasta: {
     id: 'tube-pasta',
@@ -275,17 +275,17 @@ export const INGREDIENTS = {
   pita: {
     id: 'pita',
     name: { el: 'Πίτες για σουβλάκι', en: 'Pita breads', ru: 'Лепёшки пита' },
-    aisle: 'cupboard',
+    aisle: 'bakery',
   },
   phyllo: {
     id: 'phyllo',
     name: { el: 'Φύλλο κρούστας', en: 'Phyllo pastry', ru: 'Тесто фило' },
-    aisle: 'cupboard',
+    aisle: 'frozen',
   },
   bread: {
     id: 'bread',
     name: { el: 'Μπαγιάτικο ψωμί', en: 'Day-old bread', ru: 'Вчерашний хлеб' },
-    aisle: 'cupboard',
+    aisle: 'bakery',
   },
   breadcrumbs: {
     id: 'breadcrumbs',
@@ -312,7 +312,7 @@ export const INGREDIENTS = {
   peas: {
     id: 'peas',
     name: { el: 'Κατεψυγμένος αρακάς', en: 'Frozen peas', ru: 'Замороженный горошек' },
-    aisle: 'cupboard',
+    aisle: 'frozen',
   },
   tomatoPaste: {
     id: 'tomato-paste',
@@ -422,7 +422,7 @@ export const INGREDIENTS = {
   whiteFish: {
     id: 'white-fish',
     name: { el: 'Φιλέτο λευκού ψαριού', en: 'White fish fillet', ru: 'Филе белой рыбы' },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   walnuts: {
     id: 'walnuts',
@@ -452,7 +452,7 @@ export const INGREDIENTS = {
   ham: {
     id: 'ham',
     name: { el: 'Βραστό ζαμπόν', en: 'Cooked ham', ru: 'Варёная ветчина' },
-    aisle: 'meatAndDairy',
+    aisle: 'meatAndFish',
   },
   mayonnaise: {
     id: 'mayonnaise',
@@ -467,7 +467,7 @@ export const INGREDIENTS = {
   mozzarella: {
     id: 'mozzarella',
     name: { el: 'Μοτσαρέλα', en: 'Mozzarella', ru: 'Моцарелла' },
-    aisle: 'meatAndDairy',
+    aisle: 'dairy',
   },
   chiliFlakes: {
     id: 'chili-flakes',
@@ -477,7 +477,7 @@ export const INGREDIENTS = {
   tortillas: {
     id: 'tortillas',
     name: { el: 'Μικρές τορτίγιες', en: 'Small tortillas', ru: 'Маленькие тортильи' },
-    aisle: 'cupboard',
+    aisle: 'bakery',
   },
   avocado: {
     id: 'avocado',
@@ -518,12 +518,12 @@ export const INGREDIENTS = {
   burgerBuns: {
     id: 'burger-buns',
     name: { el: 'Ψωμάκια για μπέργκερ', en: 'Burger buns', ru: 'Булочки для бургеров' },
-    aisle: 'cupboard',
+    aisle: 'bakery',
   },
   cheddar: {
     id: 'cheddar',
     name: { el: 'Τσένταρ', en: 'Cheddar', ru: 'Чеддер' },
-    aisle: 'meatAndDairy',
+    aisle: 'dairy',
   },
   lettuce: {
     id: 'lettuce',
@@ -537,7 +537,7 @@ export const INGREDIENTS = {
   },
   bananas: {
     id: 'bananas',
-    name: { el: 'Ώριμες μπανάνες', en: 'Ripe bananas', ru: 'Спелые бананы' },
+    name: { el: 'Μπανάνες', en: 'Bananas', ru: 'Бананы' },
     aisle: 'vegetables',
   },
   cannedTuna: {

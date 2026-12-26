@@ -38,7 +38,13 @@ describe('SupermarketPage', () => {
   it('shows the list by aisle with amounts, recipes and who added what', async () => {
     const page = await PageDriver.open(SupermarketPage);
     const headings = [...page.element.querySelectorAll('h2')].map((h) => h.textContent);
-    expect(headings).toEqual(['Vegetables', 'Meat and dairy', 'Cupboard']);
+    expect(headings).toEqual([
+      'Fruit and vegetables',
+      'Meat and fish',
+      'Dairy and eggs',
+      'Cupboard',
+      'Drinks',
+    ]);
     expect(page.text).toContain('6 left');
     expect(page.text).toContain('Village sausage For Spetzofai 300 g');
     expect(page.element.querySelector('[aria-label="Added by Olena"]')).not.toBeNull();
@@ -53,17 +59,27 @@ describe('SupermarketPage', () => {
 
   it('adds what was typed, without spaces around it, and clears the field', async () => {
     const page = await PageDriver.open(SupermarketPage);
-    await page.type('Add an item', '  Milk ');
+    await page.type('Add an item', '  Birthday card ');
     await page.click(page.button('Add'));
-    expect(repository.add).toHaveBeenCalledExactlyOnceWith('Milk');
+    expect(repository.add).toHaveBeenCalledExactlyOnceWith('Birthday card', undefined);
     expect(page.input('Add an item').value).toBe('');
+  });
+
+  it('knows the aisle of a product that was typed in full', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    await page.type('Add an item', 'молоко ');
+    await page.click(page.button('Add'));
+    expect(repository.add).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ en: 'Milk' }),
+      'dairy',
+    );
   });
 
   it('suggests products and adds one with its aisle, ready for the next', async () => {
     const page = await PageDriver.open(SupermarketPage);
     document.body.append(page.element);
     await page.type('Add an item', 'mush');
-    expect(page.text).toContain('Suggestions: 1');
+    expect(page.text).toContain('Suggestions: 2');
     await page.click(page.button('Mushrooms'));
     expect(repository.add).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ en: 'Mushrooms', el: 'Μανιτάρια' }),

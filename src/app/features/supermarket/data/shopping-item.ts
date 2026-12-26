@@ -3,7 +3,20 @@ import { LocalizedText } from '../../../core/i18n/language';
 import { PersonId } from '../../../core/people/people';
 
 /** In the order they appear on the list. Items without an aisle come first. */
-export const AISLES = ['vegetables', 'meatAndDairy', 'cupboard'] as const;
+export const AISLES = [
+  'vegetables',
+  'bakery',
+  'meatAndFish',
+  'dairy',
+  // Only for items from before meat and dairy were separate.
+  'meatAndDairy',
+  'cupboard',
+  'snacks',
+  'drinks',
+  'frozen',
+  'household',
+  'personalCare',
+] as const;
 
 export type Aisle = (typeof AISLES)[number];
 

@@ -1,4 +1,5 @@
 import { SAMPLE_SHOPPING_ITEMS } from './data/sample-shopping-items';
+import { Aisle } from './data/shopping-item';
 import { groupByAisle } from './group-by-aisle';
 
 describe('groupByAisle', () => {
@@ -8,8 +9,20 @@ describe('groupByAisle', () => {
     expect(groups.map(({ aisle }) => aisle)).toEqual([
       null,
       'vegetables',
-      'meatAndDairy',
+      'meatAndFish',
+      'dairy',
       'cupboard',
+      'drinks',
+    ]);
+  });
+
+  it('keeps items from an older or a newer version of the app', () => {
+    const [item] = SAMPLE_SHOPPING_ITEMS;
+    const old = { ...item, aisle: 'meatAndDairy' } as const;
+    const unknown = { ...item, aisle: 'garden' as Aisle };
+    expect(groupByAisle([old, unknown])).toEqual([
+      { aisle: null, items: [unknown] },
+      { aisle: 'meatAndDairy', items: [old] },
     ]);
   });
 
