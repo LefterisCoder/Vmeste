@@ -400,4 +400,150 @@ export const INGREDIENTS = {
     name: { el: 'Κάρι', en: 'Curry powder', ru: 'Карри' },
     aisle: 'cupboard',
   },
+  vineLeaves: {
+    id: 'vine-leaves',
+    name: {
+      el: 'Αμπελόφυλλα σε άλμη',
+      en: 'Vine leaves in brine',
+      ru: 'Виноградные листья в рассоле',
+    },
+    aisle: 'cupboard',
+  },
+  giantBeans: {
+    id: 'giant-beans',
+    name: { el: 'Ξεροί γίγαντες', en: 'Dried giant beans', ru: 'Сухая гигантская фасоль' },
+    aisle: 'cupboard',
+  },
+  chickpeas: {
+    id: 'chickpeas',
+    name: { el: 'Ξερά ρεβίθια', en: 'Dried chickpeas', ru: 'Сухой нут' },
+    aisle: 'cupboard',
+  },
+  whiteFish: {
+    id: 'white-fish',
+    name: { el: 'Φιλέτο λευκού ψαριού', en: 'White fish fillet', ru: 'Филе белой рыбы' },
+    aisle: 'meatAndDairy',
+  },
+  walnuts: {
+    id: 'walnuts',
+    name: { el: 'Καρύδια', en: 'Walnuts', ru: 'Грецкие орехи' },
+    aisle: 'cupboard',
+  },
+  yeast: {
+    id: 'yeast',
+    name: { el: 'Ξηρή μαγιά', en: 'Dried yeast', ru: 'Сухие дрожжи' },
+    aisle: 'cupboard',
+  },
+  bakingPowder: {
+    id: 'baking-powder',
+    name: { el: 'Μπέικιν πάουντερ', en: 'Baking powder', ru: 'Разрыхлитель' },
+    aisle: 'cupboard',
+  },
+  sorrel: {
+    id: 'sorrel',
+    name: { el: 'Ξινολάπαθο', en: 'Sorrel', ru: 'Щавель' },
+    aisle: 'vegetables',
+  },
+  buckwheat: {
+    id: 'buckwheat',
+    name: { el: 'Φαγόπυρο', en: 'Buckwheat', ru: 'Гречка' },
+    aisle: 'cupboard',
+  },
+  ham: {
+    id: 'ham',
+    name: { el: 'Βραστό ζαμπόν', en: 'Cooked ham', ru: 'Варёная ветчина' },
+    aisle: 'meatAndDairy',
+  },
+  mayonnaise: {
+    id: 'mayonnaise',
+    name: { el: 'Μαγιονέζα', en: 'Mayonnaise', ru: 'Майонез' },
+    aisle: 'cupboard',
+  },
+  lasagneSheets: {
+    id: 'lasagne-sheets',
+    name: { el: 'Φύλλα για λαζάνια', en: 'Lasagne sheets', ru: 'Листы для лазаньи' },
+    aisle: 'cupboard',
+  },
+  mozzarella: {
+    id: 'mozzarella',
+    name: { el: 'Μοτσαρέλα', en: 'Mozzarella', ru: 'Моцарелла' },
+    aisle: 'meatAndDairy',
+  },
+  chiliFlakes: {
+    id: 'chili-flakes',
+    name: { el: 'Νιφάδες τσίλι', en: 'Chilli flakes', ru: 'Хлопья чили' },
+    aisle: 'cupboard',
+  },
+  tortillas: {
+    id: 'tortillas',
+    name: { el: 'Μικρές τορτίγιες', en: 'Small tortillas', ru: 'Маленькие тортильи' },
+    aisle: 'cupboard',
+  },
+  avocado: {
+    id: 'avocado',
+    name: { el: 'Αβοκάντο', en: 'Avocado', ru: 'Авокадо' },
+    aisle: 'vegetables',
+  },
+  lime: { id: 'lime', name: { el: 'Λάιμ', en: 'Lime', ru: 'Лайм' }, aisle: 'vegetables' },
+  coriander: {
+    id: 'coriander',
+    name: { el: 'Μάτσο κόλιανδρο', en: 'Bunch of coriander', ru: 'Пучок кинзы' },
+    aisle: 'vegetables',
+  },
+  riceNoodles: {
+    id: 'rice-noodles',
+    name: { el: 'Νουντλς ρυζιού', en: 'Rice noodles', ru: 'Рисовая лапша' },
+    aisle: 'cupboard',
+  },
+  beanSprouts: {
+    id: 'bean-sprouts',
+    name: { el: 'Φύτρες φασολιών', en: 'Bean sprouts', ru: 'Ростки фасоли' },
+    aisle: 'vegetables',
+  },
+  peanuts: {
+    id: 'peanuts',
+    name: { el: 'Φιστίκια αράπικα', en: 'Peanuts', ru: 'Арахис' },
+    aisle: 'cupboard',
+  },
+  tamarind: {
+    id: 'tamarind',
+    name: { el: 'Πάστα ταμάρινδου', en: 'Tamarind paste', ru: 'Паста тамаринда' },
+    aisle: 'cupboard',
+  },
+  fishSauce: {
+    id: 'fish-sauce',
+    name: { el: 'Σάλτσα ψαριού', en: 'Fish sauce', ru: 'Рыбный соус' },
+    aisle: 'cupboard',
+  },
+  burgerBuns: {
+    id: 'burger-buns',
+    name: { el: 'Ψωμάκια για μπέργκερ', en: 'Burger buns', ru: 'Булочки для бургеров' },
+    aisle: 'cupboard',
+  },
+  cheddar: {
+    id: 'cheddar',
+    name: { el: 'Τσένταρ', en: 'Cheddar', ru: 'Чеддер' },
+    aisle: 'meatAndDairy',
+  },
+  lettuce: {
+    id: 'lettuce',
+    name: { el: 'Μαρούλι', en: 'Lettuce', ru: 'Салат-латук' },
+    aisle: 'vegetables',
+  },
+  mustard: {
+    id: 'mustard',
+    name: { el: 'Μουστάρδα', en: 'Mustard', ru: 'Горчица' },
+    aisle: 'cupboard',
+  },
+  bananas: {
+    id: 'bananas',
+    name: { el: 'Ώριμες μπανάνες', en: 'Ripe bananas', ru: 'Спелые бананы' },
+    aisle: 'vegetables',
+  },
+  cannedTuna: {
+    id: 'canned-tuna',
+    name: { el: 'Τόνος σε κονσέρβα', en: 'Canned tuna', ru: 'Консервированный тунец' },
+    aisle: 'cupboard',
+  },
+  capers: { id: 'capers', name: { el: 'Κάπαρη', en: 'Capers', ru: 'Каперсы' }, aisle: 'cupboard' },
 } as const satisfies Readonly<Record<string, Pick<Ingredient, 'id' | 'name' | 'aisle'>>>;

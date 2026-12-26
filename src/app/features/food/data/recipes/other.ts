@@ -485,4 +485,617 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
       }),
     ],
   },
+  {
+    id: 'lasagne',
+    cuisine: 'other',
+    name: { el: 'Λαζάνια', en: 'Lasagne', ru: 'Лазанья' },
+    image: 'dishes/lasagne.svg',
+    minutes: 125,
+    note: {
+      el: 'αξίζει για τέσσερις',
+      en: 'worth making for four',
+      ru: 'лучше готовить на четверых',
+    },
+    meat: true,
+    ingredients: [
+      toBuy(INGREDIENTS.groundBeef, 110, 'gram'),
+      toBuy(INGREDIENTS.lasagneSheets, 70, 'gram'),
+      toBuy(INGREDIENTS.tomatoes, 150, 'gram'),
+      toBuy(INGREDIENTS.mozzarella, 50, 'gram'),
+      toBuy(INGREDIENTS.parmesan, 15, 'gram'),
+      toBuy(INGREDIENTS.milk, 180, 'milliliter'),
+      toBuy(INGREDIENTS.butter, 15, 'gram'),
+      toBuy(INGREDIENTS.onion, 0.25),
+      toBuy(INGREDIENTS.carrot, 0.25),
+      toBuy(INGREDIENTS.celery, 0.25),
+      atHome(INGREDIENTS.redWine, 2, 'tablespoon'),
+      atHome(INGREDIENTS.flour, 15, 'gram'),
+      atHome(INGREDIENTS.oliveOil, 1, 'tablespoon'),
+      atHome(INGREDIENTS.garlic, 0.5, 'clove'),
+      atHome(INGREDIENTS.tomatoPaste, 0.5, 'tablespoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Μαλάκωσε το ψιλοκομμένο κρεμμύδι, το καρότο και το σέλερι στο λάδι.',
+          en: 'Soften the chopped onion, carrot and celery in the oil.',
+          ru: 'Потуши измельчённые лук, морковь и сельдерей в масле.',
+        },
+        { minutes: 8 },
+      ),
+      step(
+        {
+          el: 'Δυνάμωσε τη φωτιά και ρόδισε τον κιμά. Βάλε το σκόρδο και το κρασί και άφησέ το να εξατμιστεί.',
+          en: 'Turn up the heat and brown the beef. Add the garlic and wine, and let the wine boil off.',
+          ru: 'Прибавь огонь и обжарь фарш. Добавь чеснок и вино и дай вину выпариться.',
+        },
+        { minutes: 8 },
+      ),
+      step(
+        {
+          el: 'Βάλε την ντομάτα, τον πελτέ, αλάτι και πιπέρι και σιγόβρασε.',
+          en: 'Add the tomatoes, tomato paste, salt and pepper, and simmer.',
+          ru: 'Добавь помидоры, томатную пасту, соль и перец и туши.',
+        },
+        {
+          minutes: 30,
+          b: {
+            el: 'Τρίψε την παρμεζάνα και κόψε τη μοτσαρέλα.',
+            en: 'Grate the parmesan and slice the mozzarella.',
+            ru: 'Натри пармезан и нарежь моцареллу.',
+          },
+        },
+      ),
+      step(
+        {
+          el: 'Λιώσε το βούτυρο, ανακάτεψε το αλεύρι και ρίξε το γάλα λίγο λίγο. Ανακάτευε μέχρι να πήξει η μπεσαμέλ.',
+          en: 'Melt the butter, stir in the flour and add the milk bit by bit. Stir until the white sauce thickens.',
+          ru: 'Растопи сливочное масло, вмешай муку и понемногу влей молоко. Мешай, пока соус бешамель не загустеет.',
+        },
+        {
+          minutes: 8,
+          a: {
+            el: 'Άναψε τον φούρνο στους 190°.',
+            en: 'Heat the oven to 190°.',
+            ru: 'Разогрей духовку до 190°.',
+          },
+        },
+      ),
+      step({
+        el: 'Στρώσε σε ταψί λίγο κιμά, φύλλα, κιμά, μπεσαμέλ και μοτσαρέλα. Συνέχισε με στρώσεις και τελείωσε με μπεσαμέλ και παρμεζάνα.',
+        en: 'Layer a little meat sauce, pasta sheets, meat sauce, white sauce and mozzarella in a dish. Repeat, ending with white sauce and parmesan.',
+        ru: 'Выкладывай в форму слоями немного мясного соуса, листы, мясной соус, бешамель и моцареллу. Повторяй и закончи бешамелем и пармезаном.',
+      }),
+      step(
+        {
+          el: 'Ψήσε στους 190° μέχρι να ροδίσουν και να μαλακώσουν τα φύλλα.',
+          en: 'Bake at 190° until golden and the pasta is tender.',
+          ru: 'Запекай при 190° до румяности и мягкости листов.',
+        },
+        { minutes: 35 },
+      ),
+      step(
+        {
+          el: 'Άφησέ τα να σταθούν για να κόβονται ωραία.',
+          en: 'Let it rest, so that it cuts cleanly.',
+          ru: 'Дай постоять, чтобы лазанья ровно резалась.',
+        },
+        { minutes: 10 },
+      ),
+    ],
+  },
+  {
+    id: 'chili',
+    cuisine: 'other',
+    name: { el: 'Τσίλι με κιμά', en: 'Chili con carne', ru: 'Чили кон карне' },
+    image: 'dishes/chili.svg',
+    minutes: 60,
+    note: { el: 'με ρύζι', en: 'with rice', ru: 'с рисом' },
+    meat: true,
+    ingredients: [
+      toBuy(INGREDIENTS.groundBeef, 125, 'gram'),
+      toBuy(INGREDIENTS.cannedBeans, 120, 'gram'),
+      toBuy(INGREDIENTS.tomatoes, 200, 'gram'),
+      toBuy(INGREDIENTS.rice, 75, 'gram'),
+      toBuy(INGREDIENTS.onion, 0.5),
+      toBuy(INGREDIENTS.redPepper, 0.5),
+      toBuy(INGREDIENTS.sourCream, 30, 'gram'),
+      atHome(INGREDIENTS.oliveOil, 1, 'tablespoon'),
+      atHome(INGREDIENTS.garlic, 1, 'clove'),
+      atHome(INGREDIENTS.tomatoPaste, 0.5, 'tablespoon'),
+      atHome(INGREDIENTS.cumin, 0.5, 'teaspoon'),
+      atHome(INGREDIENTS.paprika, 0.5, 'teaspoon'),
+      atHome(INGREDIENTS.chiliFlakes, 0.25, 'teaspoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Μαλάκωσε το ψιλοκομμένο κρεμμύδι και την πιπεριά στο λάδι.',
+          en: 'Soften the chopped onion and pepper in the oil.',
+          ru: 'Потуши измельчённые лук и перец в масле.',
+        },
+        {
+          minutes: 7,
+          a: {
+            el: 'Λιώσε το σκόρδο και ξέπλυνε τα φασόλια.',
+            en: 'Crush the garlic and rinse the beans.',
+            ru: 'Раздави чеснок и промой фасоль.',
+          },
+        },
+      ),
+      step(
+        {
+          el: 'Δυνάμωσε τη φωτιά και ρόδισε τον κιμά.',
+          en: 'Turn up the heat and brown the beef.',
+          ru: 'Прибавь огонь и обжарь фарш.',
+        },
+        { minutes: 7 },
+      ),
+      step(
+        {
+          el: 'Βάλε το σκόρδο, το κύμινο, την πάπρικα, το τσίλι και τον πελτέ και ανακάτευε μέχρι να μυρίσουν.',
+          en: 'Add the garlic, cumin, paprika, chilli and tomato paste, and stir until fragrant.',
+          ru: 'Добавь чеснок, кумин, паприку, чили и томатную пасту и мешай до появления аромата.',
+        },
+        { minutes: 1 },
+      ),
+      step(
+        {
+          el: 'Βάλε την ντομάτα και αλάτι, μισοσκέπασε και σιγόβρασε.',
+          en: 'Add the tomatoes and salt, half cover and simmer.',
+          ru: 'Добавь помидоры и соль, неплотно накрой и туши.',
+        },
+        { minutes: 25, b: { el: 'Βράσε το ρύζι.', en: 'Cook the rice.', ru: 'Отвари рис.' } },
+      ),
+      step(
+        {
+          el: 'Βάλε τα φασόλια και σιγόβρασε μέχρι να δέσει η σάλτσα.',
+          en: 'Add the beans and simmer until the sauce is thick.',
+          ru: 'Добавь фасоль и туши, пока соус не загустеет.',
+        },
+        { minutes: 10 },
+      ),
+      step({
+        el: 'Σέρβιρέ το με το ρύζι και ξινή κρέμα.',
+        en: 'Serve with the rice and sour cream.',
+        ru: 'Подавай с рисом и сметаной.',
+      }),
+    ],
+  },
+  {
+    id: 'chicken-tacos',
+    cuisine: 'other',
+    name: { el: 'Τάκος με κοτόπουλο', en: 'Chicken tacos', ru: 'Тако с курицей' },
+    image: 'dishes/chicken-tacos.svg',
+    minutes: 35,
+    note: { el: 'τρώγονται με τα χέρια', en: 'eaten with your hands', ru: 'едят руками' },
+    meat: true,
+    ingredients: [
+      toBuy(INGREDIENTS.bonelessChicken, 150, 'gram'),
+      toBuy(INGREDIENTS.tortillas, 3),
+      toBuy(INGREDIENTS.avocado, 0.5),
+      toBuy(INGREDIENTS.freshTomatoes, 1),
+      toBuy(INGREDIENTS.onion, 0.25),
+      toBuy(INGREDIENTS.lime, 0.5),
+      toBuy(INGREDIENTS.coriander, 0.25),
+      toBuy(INGREDIENTS.sourCream, 30, 'gram'),
+      atHome(INGREDIENTS.oliveOil, 1, 'tablespoon'),
+      atHome(INGREDIENTS.cumin, 0.5, 'teaspoon'),
+      atHome(INGREDIENTS.paprika, 0.5, 'teaspoon'),
+      atHome(INGREDIENTS.chiliFlakes, 0.25, 'teaspoon'),
+    ],
+    steps: [
+      step({
+        el: 'Ανακάτεψε το κοτόπουλο με το λάδι, το κύμινο, την πάπρικα, το τσίλι και αλάτι.',
+        en: 'Mix the chicken with the oil, cumin, paprika, chilli and salt.',
+        ru: 'Смешай курицу с маслом, кумином, паприкой, чили и солью.',
+      }),
+      step(
+        {
+          el: 'Ψήσε το σε καυτό τηγάνι μέχρι να ροδίσει και να μην είναι πουθενά ροζ. Γύρνα το στη μέση.',
+          en: 'Fry it in a hot pan until browned and no longer pink anywhere. Turn it halfway.',
+          ru: 'Жарь на горячей сковороде до румяности, пока внутри не останется розового. В середине переверни.',
+        },
+        {
+          minutes: 12,
+          b: {
+            el: 'Κόψε την ντομάτα και το κρεμμύδι σε μικρούς κύβους. Ανακάτεψέ τα με κόλιανδρο, το μισό λάιμ και αλάτι.',
+            en: 'Dice the tomato and onion. Mix with coriander, half of the lime juice and salt.',
+            ru: 'Нарежь помидор и лук мелкими кубиками. Смешай с кинзой, половиной сока лайма и солью.',
+          },
+        },
+      ),
+      step(
+        {
+          el: 'Άφησε το κοτόπουλο να ξεκουραστεί και κόψε το σε λωρίδες.',
+          en: 'Let the chicken rest, then slice it.',
+          ru: 'Дай курице отдохнуть и нарежь её полосками.',
+        },
+        {
+          minutes: 5,
+          a: {
+            el: 'Λιώσε το αβοκάντο με το υπόλοιπο λάιμ και αλάτι.',
+            en: 'Mash the avocado with the rest of the lime juice and salt.',
+            ru: 'Разомни авокадо с оставшимся соком лайма и солью.',
+          },
+        },
+      ),
+      step({
+        el: 'Ζέστανε τις τορτίγιες σε στεγνό τηγάνι, μισό λεπτό από κάθε πλευρά.',
+        en: 'Warm the tortillas in a dry pan, half a minute on each side.',
+        ru: 'Прогрей тортильи на сухой сковороде, по полминуты с каждой стороны.',
+      }),
+      step({
+        el: 'Γέμισέ τες με αβοκάντο, κοτόπουλο, ντομάτα και ξινή κρέμα.',
+        en: 'Fill them with avocado, chicken, tomato and sour cream.',
+        ru: 'Начини их авокадо, курицей, помидорами и сметаной.',
+      }),
+    ],
+  },
+  {
+    id: 'pad-thai',
+    cuisine: 'other',
+    name: { el: 'Παντ Τάι με γαρίδες', en: 'Pad thai with shrimp', ru: 'Пад тай с креветками' },
+    image: 'dishes/pad-thai.svg',
+    minutes: 35,
+    note: {
+      el: 'το πολύ για δύο κάθε φορά',
+      en: 'two portions at a time',
+      ru: 'не больше двух порций за раз',
+    },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.riceNoodles, 90, 'gram'),
+      toBuy(INGREDIENTS.shrimp, 100, 'gram'),
+      toBuy(INGREDIENTS.eggs, 1),
+      toBuy(INGREDIENTS.beanSprouts, 50, 'gram'),
+      toBuy(INGREDIENTS.springOnions, 1),
+      toBuy(INGREDIENTS.peanuts, 15, 'gram'),
+      toBuy(INGREDIENTS.lime, 0.5),
+      toBuy(INGREDIENTS.tamarind, 1, 'tablespoon'),
+      toBuy(INGREDIENTS.fishSauce, 1, 'tablespoon'),
+      atHome(INGREDIENTS.vegetableOil, 1.5, 'tablespoon'),
+      atHome(INGREDIENTS.sugar, 1, 'tablespoon'),
+      atHome(INGREDIENTS.garlic, 1, 'clove'),
+      atHome(INGREDIENTS.chiliFlakes, 0.25, 'teaspoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Μούλιασε τα νουντλς σε ζεστό νερό μέχρι να λυγίζουν, αλλά να είναι ακόμα σφιχτά. Στράγγισέ τα.',
+          en: 'Soak the noodles in hot water until they bend but are still firm. Drain them.',
+          ru: 'Замочи лапшу в горячей воде, пока она не станет гибкой, но ещё упругой. Откинь.',
+        },
+        {
+          minutes: 15,
+          a: {
+            el: 'Κόψε τα κρεμμυδάκια, το σκόρδο και τα φιστίκια.',
+            en: 'Chop the spring onions, garlic and peanuts.',
+            ru: 'Нарежь зелёный лук, чеснок и арахис.',
+          },
+        },
+      ),
+      step({
+        el: 'Ανακάτεψε τον ταμάρινδο, τη σάλτσα ψαριού και τη ζάχαρη μέχρι να λιώσει η ζάχαρη.',
+        en: 'Stir the tamarind, fish sauce and sugar until the sugar dissolves.',
+        ru: 'Размешай тамаринд, рыбный соус и сахар до растворения сахара.',
+      }),
+      step(
+        {
+          el: 'Τηγάνισε τις γαρίδες στο μισό λάδι σε δυνατή φωτιά μέχρι να γίνουν ροζ. Βγάλε τες.',
+          en: 'Fry the shrimp in half of the oil over high heat until pink. Take them out.',
+          ru: 'Обжарь креветки в половине масла на сильном огне, пока не порозовеют. Вынь их.',
+        },
+        { minutes: 3 },
+      ),
+      step(
+        {
+          el: 'Βάλε το υπόλοιπο λάδι, το σκόρδο, τα νουντλς και τη σάλτσα. Ανακάτευε μέχρι τα νουντλς να την πιουν. Αν μείνουν σκληρά, βάλε λίγο νερό.',
+          en: 'Add the rest of the oil, the garlic, noodles and sauce. Toss until the noodles absorb it. If they are still hard, add a splash of water.',
+          ru: 'Добавь оставшееся масло, чеснок, лапшу и соус. Мешай, пока лапша его не впитает. Если она ещё жёсткая, влей немного воды.',
+        },
+        { minutes: 3 },
+      ),
+      step(
+        {
+          el: 'Κάνε τα νουντλς στην άκρη, σπάσε το αυγό στο τηγάνι και ανακάτεψέ το μέχρι να πήξει.',
+          en: 'Push the noodles aside, crack the egg into the pan and scramble it until set.',
+          ru: 'Сдвинь лапшу в сторону, разбей яйцо на сковороду и мешай, пока не схватится.',
+        },
+        { minutes: 1 },
+      ),
+      step(
+        {
+          el: 'Βάλε τις γαρίδες, τις φύτρες και τα κρεμμυδάκια και ανακάτευε μέχρι να ζεσταθούν καλά.',
+          en: 'Add the shrimp, bean sprouts and spring onions, and toss until hot through.',
+          ru: 'Добавь креветки, ростки и зелёный лук и мешай, пока всё хорошо не прогреется.',
+        },
+        { minutes: 2 },
+      ),
+      step({
+        el: 'Σέρβιρέ το με τα φιστίκια, το τσίλι και λάιμ.',
+        en: 'Serve with the peanuts, chilli and lime.',
+        ru: 'Подавай с арахисом, чили и лаймом.',
+      }),
+    ],
+  },
+  {
+    id: 'burgers',
+    cuisine: 'other',
+    name: { el: 'Μπέργκερ με πατάτες', en: 'Burgers with fries', ru: 'Бургеры с картофелем' },
+    image: 'dishes/burgers.svg',
+    minutes: 55,
+    note: { el: 'πατάτες στον φούρνο', en: 'fries from the oven', ru: 'картофель из духовки' },
+    meat: true,
+    ingredients: [
+      toBuy(INGREDIENTS.groundBeef, 150, 'gram'),
+      toBuy(INGREDIENTS.burgerBuns, 1),
+      toBuy(INGREDIENTS.potatoes, 200, 'gram'),
+      toBuy(INGREDIENTS.cheddar, 25, 'gram'),
+      toBuy(INGREDIENTS.freshTomatoes, 0.5),
+      toBuy(INGREDIENTS.lettuce, 0.25),
+      toBuy(INGREDIENTS.onion, 0.25),
+      toBuy(INGREDIENTS.pickles, 1),
+      atHome(INGREDIENTS.vegetableOil, 1.5, 'tablespoon'),
+      atHome(INGREDIENTS.mayonnaise, 1, 'tablespoon'),
+      atHome(INGREDIENTS.mustard, 1, 'teaspoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Κόψε τις πατάτες σε μπαστουνάκια, ξέπλυνέ τες και στέγνωσέ τες καλά.',
+          en: 'Cut the potatoes into sticks, rinse and dry them well.',
+          ru: 'Нарежь картофель брусочками, промой и хорошо обсуши.',
+        },
+        {
+          b: {
+            el: 'Άναψε τον φούρνο στους 220°.',
+            en: 'Heat the oven to 220°.',
+            ru: 'Разогрей духовку до 220°.',
+          },
+        },
+      ),
+      step(
+        {
+          el: 'Ανακάτεψε τις πατάτες με τα δύο τρίτα του λαδιού και άπλωσέ τες σε ταψί. Ψήσε στους 220° και γύρνα τες στη μέση.',
+          en: 'Toss the potatoes with two thirds of the oil and spread them on a tray. Bake at 220° and turn them halfway.',
+          ru: 'Смешай картофель с двумя третями масла и разложи на противне. Запекай при 220°, в середине переверни.',
+        },
+        {
+          minutes: 35,
+          a: {
+            el: 'Κόψε την ντομάτα, το κρεμμύδι και τα αγγουράκια σε φέτες και πλύνε το μαρούλι.',
+            en: 'Slice the tomato, onion and pickles, and wash the lettuce.',
+            ru: 'Нарежь помидор, лук и огурцы и вымой салат.',
+          },
+        },
+      ),
+      step({
+        el: 'Πλάσε ένα μπιφτέκι για κάθε άτομο, λίγο πιο φαρδύ από το ψωμάκι, χωρίς να ζυμώσεις τον κιμά. Αλάτισέ το λίγο πριν το ψήσεις.',
+        en: 'Shape one patty for each person, a little wider than the bun, without kneading the meat. Salt it just before frying.',
+        ru: 'Слепи по одной котлете на человека, чуть шире булочки, не вымешивая фарш. Посоли прямо перед жаркой.',
+      }),
+      step(
+        {
+          el: 'Ψήσε τα μπιφτέκια στο υπόλοιπο λάδι σε δυνατή φωτιά, μέχρι να μην είναι ροζ στη μέση. Γύρνα τα μία φορά και βάλε το τυρί στο τέλος.',
+          en: 'Fry the patties in the rest of the oil over high heat until no longer pink in the middle. Turn once and add the cheese at the end.',
+          ru: 'Жарь котлеты в оставшемся масле на сильном огне, пока внутри не останется розового. Переверни один раз и в конце положи сыр.',
+        },
+        {
+          minutes: 9,
+          b: {
+            el: 'Ζέστανε τα ψωμάκια στον φούρνο και άλειψέ τα με μαγιονέζα και μουστάρδα.',
+            en: 'Warm the buns in the oven and spread them with mayonnaise and mustard.',
+            ru: 'Прогрей булочки в духовке и смажь майонезом и горчицей.',
+          },
+        },
+      ),
+      step({
+        el: 'Στήσε τα μπέργκερ και αλάτισε τις πατάτες.',
+        en: 'Build the burgers and salt the fries.',
+        ru: 'Собери бургеры и посоли картофель.',
+      }),
+    ],
+  },
+  {
+    id: 'pancakes',
+    cuisine: 'other',
+    name: { el: 'Αφράτα πάνκεϊκ', en: 'Fluffy pancakes', ru: 'Пышные панкейки' },
+    image: 'dishes/pancakes.svg',
+    minutes: 25,
+    note: { el: 'για πρωινό', en: 'for breakfast', ru: 'на завтрак' },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.milk, 80, 'milliliter'),
+      toBuy(INGREDIENTS.eggs, 0.5),
+      toBuy(INGREDIENTS.butter, 15, 'gram'),
+      toBuy(INGREDIENTS.bananas, 0.5),
+      atHome(INGREDIENTS.flour, 65, 'gram'),
+      atHome(INGREDIENTS.honey, 1, 'tablespoon'),
+      atHome(INGREDIENTS.sugar, 0.5, 'tablespoon'),
+      atHome(INGREDIENTS.bakingPowder, 1, 'teaspoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Ανακάτεψε το αλεύρι, το μπέικιν πάουντερ, τη ζάχαρη και λίγο αλάτι.',
+          en: 'Mix the flour, baking powder, sugar and a little salt.',
+          ru: 'Смешай муку, разрыхлитель, сахар и щепотку соли.',
+        },
+        {
+          a: {
+            el: 'Λιώσε το μισό βούτυρο.',
+            en: 'Melt half of the butter.',
+            ru: 'Растопи половину масла.',
+          },
+        },
+      ),
+      step({
+        el: 'Χτύπα το γάλα με το αυγό και το λιωμένο βούτυρο. Ρίξε τα στο αλεύρι και ανακάτεψε λίγο. Λίγοι σβόλοι δεν πειράζουν.',
+        en: 'Whisk the milk with the egg and the melted butter. Pour into the flour and stir briefly. A few lumps are fine.',
+        ru: 'Взбей молоко с яйцом и растопленным маслом. Влей в муку и немного перемешай. Небольшие комочки не страшны.',
+      }),
+      step(
+        {
+          el: 'Άφησε τον χυλό να ξεκουραστεί.',
+          en: 'Let the batter rest.',
+          ru: 'Дай тесту отдохнуть.',
+        },
+        {
+          minutes: 5,
+          b: {
+            el: 'Κόψε τις μπανάνες σε φέτες.',
+            en: 'Slice the bananas.',
+            ru: 'Нарежь бананы кружочками.',
+          },
+        },
+      ),
+      step({
+        el: 'Λιώσε λίγο βούτυρο σε μέτρια φωτιά και ρίξε μικρές κουταλιές χυλό. Όταν βγουν φουσκάλες, γύρνα τα και ψήσε ακόμα ένα λεπτό.',
+        en: 'Melt a little butter over medium heat and add small ladles of batter. When bubbles appear, flip them and cook one more minute.',
+        ru: 'Растопи немного масла на среднем огне и наливай тесто маленьким половником. Когда появятся пузырьки, переверни и жарь ещё минуту.',
+      }),
+      step({
+        el: 'Σέρβιρέ τα με μπανάνα και μέλι.',
+        en: 'Serve with banana and honey.',
+        ru: 'Подавай с бананом и мёдом.',
+      }),
+    ],
+  },
+  {
+    id: 'tuna-pasta',
+    cuisine: 'other',
+    name: { el: 'Μακαρόνια με τόνο', en: 'Tuna pasta', ru: 'Паста с тунцом' },
+    image: 'dishes/tuna-pasta.svg',
+    minutes: 25,
+    note: { el: 'από το ντουλάπι', en: 'from the cupboard', ru: 'из запасов' },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.spaghetti, 100, 'gram'),
+      toBuy(INGREDIENTS.cannedTuna, 80, 'gram'),
+      toBuy(INGREDIENTS.tomatoes, 150, 'gram'),
+      toBuy(INGREDIENTS.onion, 0.25),
+      toBuy(INGREDIENTS.parsley, 0.25),
+      toBuy(INGREDIENTS.olives, 6),
+      toBuy(INGREDIENTS.capers, 1, 'teaspoon'),
+      atHome(INGREDIENTS.oliveOil, 1.5, 'tablespoon'),
+      atHome(INGREDIENTS.garlic, 1, 'clove'),
+      atHome(INGREDIENTS.chiliFlakes, 0.25, 'teaspoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Μαλάκωσε το ψιλοκομμένο κρεμμύδι στο λάδι.',
+          en: 'Soften the chopped onion in the oil.',
+          ru: 'Потуши измельчённый лук в масле.',
+        },
+        {
+          minutes: 5,
+          b: {
+            el: 'Βάλε μια μεγάλη κατσαρόλα αλατισμένο νερό να βράσει.',
+            en: 'Bring a large pot of salted water to the boil.',
+            ru: 'Поставь кипятиться большую кастрюлю подсоленной воды.',
+          },
+        },
+      ),
+      step({
+        el: 'Βάλε το σκόρδο και το τσίλι και μετά την ντομάτα, τις ελιές και την κάπαρη. Σιγόβρασε.',
+        en: 'Add the garlic and chilli, then the tomatoes, olives and capers. Simmer.',
+        ru: 'Добавь чеснок и чили, затем помидоры, оливки и каперсы. Туши.',
+      }),
+      step(
+        {
+          el: 'Βράσε τα μακαρόνια ένα λεπτό λιγότερο από όσο γράφει το πακέτο. Κράτα ένα φλιτζάνι από το νερό.',
+          en: 'Cook the pasta for one minute less than the packet says. Keep a cup of the water.',
+          ru: 'Вари пасту на минуту меньше, чем указано на упаковке. Сохрани чашку воды.',
+        },
+        {
+          minutes: 9,
+          a: {
+            el: 'Στράγγισε τον τόνο και ψιλόκοψε τον μαϊντανό.',
+            en: 'Drain the tuna and chop the parsley.',
+            ru: 'Слей жидкость из тунца и измельчи петрушку.',
+          },
+        },
+      ),
+      step(
+        {
+          el: 'Ανακάτεψε τα μακαρόνια με τη σάλτσα, τον τόνο και λίγο από το νερό.',
+          en: 'Toss the pasta with the sauce, the tuna and a little of the water.',
+          ru: 'Смешай пасту с соусом, тунцом и небольшим количеством воды.',
+        },
+        { minutes: 1 },
+      ),
+      step({
+        el: 'Βάλε τον μαϊντανό και πιπέρι.',
+        en: 'Add the parsley and pepper.',
+        ru: 'Добавь петрушку и перец.',
+      }),
+    ],
+  },
+  {
+    id: 'banana-bread',
+    cuisine: 'other',
+    name: { el: 'Κέικ μπανάνας', en: 'Banana bread', ru: 'Банановый хлеб' },
+    image: 'dishes/banana-bread.svg',
+    minutes: 85,
+    note: { el: 'ένα κέικ για οκτώ', en: 'one loaf for eight', ru: 'один кекс на восьмерых' },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.bananas, 0.5),
+      toBuy(INGREDIENTS.eggs, 0.25),
+      toBuy(INGREDIENTS.butter, 15, 'gram'),
+      toBuy(INGREDIENTS.walnuts, 10, 'gram'),
+      atHome(INGREDIENTS.flour, 35, 'gram'),
+      atHome(INGREDIENTS.sugar, 15, 'gram'),
+      atHome(INGREDIENTS.bakingPowder, 0.25, 'teaspoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Λιώσε τις μπανάνες με ένα πιρούνι.',
+          en: 'Mash the bananas with a fork.',
+          ru: 'Разомни бананы вилкой.',
+        },
+        {
+          b: {
+            el: 'Άναψε τον φούρνο στους 175°, λιώσε το βούτυρο και στρώσε μια μακρόστενη φόρμα με λαδόκολλα.',
+            en: 'Heat the oven to 175°, melt the butter and line a loaf tin with baking paper.',
+            ru: 'Разогрей духовку до 175°, растопи масло и выстели прямоугольную форму бумагой для выпечки.',
+          },
+        },
+      ),
+      step(
+        {
+          el: 'Ανακάτεψε τις μπανάνες με το βούτυρο, τη ζάχαρη και τα αυγά.',
+          en: 'Mix the bananas with the butter, sugar and eggs.',
+          ru: 'Смешай бананы с маслом, сахаром и яйцами.',
+        },
+        {
+          a: { el: 'Χοντροκόψε τα καρύδια.', en: 'Chop the walnuts.', ru: 'Поруби грецкие орехи.' },
+        },
+      ),
+      step({
+        el: 'Βάλε το αλεύρι, το μπέικιν πάουντερ και λίγο αλάτι. Σταμάτα μόλις ενωθούν και ρίξε τα καρύδια.',
+        en: 'Add the flour, baking powder and a little salt. Stop as soon as it comes together and fold in the walnuts.',
+        ru: 'Добавь муку, разрыхлитель и щепотку соли. Перемешай только до однородности и всыпь орехи.',
+      }),
+      step(
+        {
+          el: 'Ψήσε στους 175° μέχρι ένα ξυλάκι στη μέση να βγαίνει καθαρό.',
+          en: 'Bake at 175° until a skewer in the middle comes out clean.',
+          ru: 'Выпекай при 175°, пока шпажка из середины не выйдет сухой.',
+        },
+        { minutes: 60 },
+      ),
+      step(
+        {
+          el: 'Άφησέ το να κρυώσει λίγο πριν το κόψεις.',
+          en: 'Let it cool a little before slicing.',
+          ru: 'Дай немного остыть, прежде чем резать.',
+        },
+        { minutes: 10 },
+      ),
+    ],
+  },
 ];

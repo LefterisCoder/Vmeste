@@ -1324,4 +1324,607 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       }),
     ],
   },
+  {
+    id: 'dolmadakia',
+    cuisine: 'greek',
+    name: {
+      el: 'Ντολμαδάκια',
+      en: 'Dolmadakia (stuffed vine leaves)',
+      ru: 'Долмадакья (рис в виноградных листьях)',
+    },
+    image: 'dishes/dolmadakia.svg',
+    minutes: 95,
+    note: { el: 'τρώγονται κρύα', en: 'eaten cold', ru: 'едят холодными' },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.vineLeaves, 10),
+      toBuy(INGREDIENTS.rice, 50, 'gram'),
+      toBuy(INGREDIENTS.onion, 0.5),
+      toBuy(INGREDIENTS.springOnions, 1),
+      toBuy(INGREDIENTS.dill, 0.25),
+      toBuy(INGREDIENTS.mint, 0.25),
+      toBuy(INGREDIENTS.lemon, 0.5),
+      toBuy(INGREDIENTS.yogurt, 50, 'gram'),
+      atHome(INGREDIENTS.oliveOil, 2.5, 'tablespoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Ξέπλυνε τα αμπελόφυλλα, σκέπασέ τα με βραστό νερό και μετά στράγγισέ τα.',
+          en: 'Rinse the vine leaves, cover them with boiling water, then drain.',
+          ru: 'Промой виноградные листья, залей кипятком, затем откинь.',
+        },
+        {
+          minutes: 5,
+          b: {
+            el: 'Ψιλόκοψε το κρεμμύδι, τα φρέσκα κρεμμυδάκια και τα μυρωδικά.',
+            en: 'Chop the onion, spring onions and herbs.',
+            ru: 'Измельчи репчатый и зелёный лук и зелень.',
+          },
+        },
+      ),
+      step(
+        {
+          el: 'Μαλάκωσε το ξερό και τα φρέσκα κρεμμύδια στο μισό λάδι.',
+          en: 'Soften the onion and spring onions in half of the oil.',
+          ru: 'Потуши репчатый и зелёный лук в половине масла.',
+        },
+        { minutes: 8 },
+      ),
+      step(
+        {
+          el: 'Βάλε το ρύζι και λίγο νερό και ανακάτευε μέχρι να το πιει. Κατέβασέ το από τη φωτιά και βάλε τα μυρωδικά, αλάτι και πιπέρι.',
+          en: 'Stir in the rice and a splash of water until it is absorbed. Take off the heat and add the herbs, salt and pepper.',
+          ru: 'Всыпь рис, влей немного воды и мешай, пока она не впитается. Сними с огня, добавь зелень, соль и перец.',
+        },
+        { minutes: 3 },
+      ),
+      step(
+        {
+          el: 'Βάλε ένα κουταλάκι γέμιση στη θαμπή πλευρά κάθε φύλλου, δίπλωσε τα πλάγια και τύλιξέ το χαλαρά, γιατί το ρύζι φουσκώνει.',
+          en: 'Put a teaspoon of filling on the dull side of each leaf, fold in the sides and roll it loosely, because the rice swells.',
+          ru: 'Клади чайную ложку начинки на матовую сторону листа, подверни края и сверни неплотно, потому что рис разбухает.',
+        },
+        {
+          a: {
+            el: 'Στρώσε την κατσαρόλα με τα σκισμένα φύλλα και βάλε τα ντολμαδάκια σφιχτά, με την ένωση κάτω.',
+            en: 'Line the pot with torn leaves and pack the rolls in snugly, seam down.',
+            ru: 'Выстели кастрюлю порванными листьями и плотно уложи рулетики швом вниз.',
+          },
+        },
+      ),
+      step(
+        {
+          el: 'Ρίξε το υπόλοιπο λάδι, τον χυμό λεμονιού και νερό μέχρι να σκεπαστούν. Βάλε ένα πιάτο από πάνω, σκέπασε και σιγόβρασε.',
+          en: 'Add the rest of the oil, the lemon juice and water to just cover. Put a plate on top, cover and simmer.',
+          ru: 'Влей оставшееся масло, лимонный сок и воду, чтобы только покрыть. Прижми тарелкой, накрой и вари на слабом огне.',
+        },
+        { minutes: 40 },
+      ),
+      step(
+        {
+          el: 'Άφησέ τα να κρυώσουν μέσα στην κατσαρόλα.',
+          en: 'Let them cool in the pot.',
+          ru: 'Дай остыть прямо в кастрюле.',
+        },
+        { minutes: 15 },
+      ),
+      step({ el: 'Σέρβιρέ τα με γιαούρτι.', en: 'Serve with yogurt.', ru: 'Подавай с йогуртом.' }),
+    ],
+  },
+  {
+    id: 'gigantes',
+    cuisine: 'greek',
+    name: {
+      el: 'Γίγαντες πλακί',
+      en: 'Gigantes (baked giant beans)',
+      ru: 'Гигантес (запечённая фасоль)',
+    },
+    image: 'dishes/gigantes.svg',
+    minutes: 145,
+    note: {
+      el: 'αφού μουλιάσουν οι γίγαντες όλη νύχτα',
+      en: 'after soaking the beans overnight',
+      ru: 'после замачивания фасоли на ночь',
+    },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.giantBeans, 110, 'gram'),
+      toBuy(INGREDIENTS.tomatoes, 150, 'gram'),
+      toBuy(INGREDIENTS.onion, 0.5),
+      toBuy(INGREDIENTS.carrot, 0.5),
+      toBuy(INGREDIENTS.celery, 0.5),
+      toBuy(INGREDIENTS.parsley, 0.25),
+      atHome(INGREDIENTS.oliveOil, 3, 'tablespoon'),
+      atHome(INGREDIENTS.garlic, 1, 'clove'),
+      atHome(INGREDIENTS.tomatoPaste, 0.5, 'tablespoon'),
+      atHome(INGREDIENTS.honey, 0.5, 'teaspoon'),
+      atHome(INGREDIENTS.oregano, 0.5, 'teaspoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Στράγγισε τους μουλιασμένους γίγαντες και βράσε τους σε καθαρό νερό μέχρι σχεδόν να μαλακώσουν.',
+          en: 'Drain the soaked beans and boil them in fresh water until almost tender.',
+          ru: 'Слей воду с замоченной фасоли и вари в свежей воде почти до мягкости.',
+        },
+        {
+          minutes: 50,
+          a: {
+            el: 'Ψιλόκοψε το κρεμμύδι, το καρότο, το σέλερι, το σκόρδο και τον μαϊντανό.',
+            en: 'Chop the onion, carrot, celery, garlic and parsley.',
+            ru: 'Измельчи лук, морковь, сельдерей, чеснок и петрушку.',
+          },
+        },
+      ),
+      step(
+        {
+          el: 'Μαλάκωσε το κρεμμύδι, το καρότο και το σέλερι στο μισό λάδι. Βάλε το σκόρδο στο τέλος.',
+          en: 'Soften the onion, carrot and celery in half of the oil. Add the garlic at the end.',
+          ru: 'Потуши лук, морковь и сельдерей в половине масла. В конце добавь чеснок.',
+        },
+        {
+          minutes: 8,
+          b: {
+            el: 'Άναψε τον φούρνο στους 180°.',
+            en: 'Heat the oven to 180°.',
+            ru: 'Разогрей духовку до 180°.',
+          },
+        },
+      ),
+      step({
+        el: 'Βάλε την ντομάτα, τον πελτέ, το μέλι, τη ρίγανη, αλάτι και πιπέρι και άφησέ τα να πάρουν βράση.',
+        en: 'Add the tomatoes, tomato paste, honey, oregano, salt and pepper, and bring to the boil.',
+        ru: 'Добавь помидоры, томатную пасту, мёд, орегано, соль и перец и доведи до кипения.',
+      }),
+      step({
+        el: 'Στράγγισε τους γίγαντες, αλλά κράτα λίγο ζουμί. Ανακάτεψέ τους σε ταψί με τη σάλτσα, τον μαϊντανό, το υπόλοιπο λάδι και μια κουτάλα ζουμί.',
+        en: 'Drain the beans but keep some of the water. Mix them in a tin with the sauce, parsley, the rest of the oil and a ladle of the water.',
+        ru: 'Откинь фасоль, оставив немного отвара. Смешай её в форме с соусом, петрушкой, оставшимся маслом и половником отвара.',
+      }),
+      step(
+        {
+          el: 'Ψήσε στους 180° μέχρι να μαλακώσουν τελείως και να δέσει η σάλτσα. Αν στεγνώσουν, βάλε λίγο ζουμί.',
+          en: 'Bake at 180° until completely soft and the sauce is thick. If they dry out, add a little of the water.',
+          ru: 'Запекай при 180° до полной мягкости, пока соус не загустеет. Если подсыхает, добавь немного отвара.',
+        },
+        { minutes: 60 },
+      ),
+      step(
+        {
+          el: 'Άφησέ τους να σταθούν πριν τους σερβίρεις.',
+          en: 'Let them rest before serving.',
+          ru: 'Дай постоять перед подачей.',
+        },
+        { minutes: 10 },
+      ),
+    ],
+  },
+  {
+    id: 'soutzoukakia',
+    cuisine: 'greek',
+    name: {
+      el: 'Σουτζουκάκια',
+      en: 'Soutzoukakia (meatballs with cumin)',
+      ru: 'Сузукакья (котлетки с кумином)',
+    },
+    image: 'dishes/soutzoukakia.svg',
+    minutes: 60,
+    note: { el: 'με ρύζι', en: 'with rice', ru: 'с рисом' },
+    meat: true,
+    ingredients: [
+      toBuy(INGREDIENTS.groundBeef, 150, 'gram'),
+      toBuy(INGREDIENTS.bread, 25, 'gram'),
+      toBuy(INGREDIENTS.tomatoes, 200, 'gram'),
+      toBuy(INGREDIENTS.rice, 75, 'gram'),
+      toBuy(INGREDIENTS.eggs, 0.25),
+      atHome(INGREDIENTS.redWine, 3, 'tablespoon'),
+      atHome(INGREDIENTS.oliveOil, 1.5, 'tablespoon'),
+      atHome(INGREDIENTS.garlic, 1, 'clove'),
+      atHome(INGREDIENTS.cumin, 0.5, 'teaspoon'),
+      atHome(INGREDIENTS.cinnamonStick, 0.25),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Μούλιασε το ψωμί στο μισό κρασί και μετά στύψε το.',
+          en: 'Soak the bread in half of the wine, then squeeze it out.',
+          ru: 'Замочи хлеб в половине вина, затем отожми.',
+        },
+        {
+          minutes: 5,
+          a: { el: 'Λιώσε το σκόρδο.', en: 'Crush the garlic.', ru: 'Раздави чеснок.' },
+        },
+      ),
+      step({
+        el: 'Ζύμωσε τον κιμά με το ψωμί, το αυγό, το μισό σκόρδο, το κύμινο, αλάτι και πιπέρι.',
+        en: 'Knead the beef with the bread, egg, half of the garlic, the cumin, salt and pepper.',
+        ru: 'Вымеси фарш с хлебом, яйцом, половиной чеснока, кумином, солью и перцем.',
+      }),
+      step(
+        {
+          el: 'Πλάσε μακρόστενα σουτζουκάκια με βρεγμένα χέρια.',
+          en: 'Shape long oval meatballs with wet hands.',
+          ru: 'Мокрыми руками слепи продолговатые котлетки.',
+        },
+        {
+          b: {
+            el: 'Ζέστανε το λάδι σε μεγάλο τηγάνι.',
+            en: 'Heat the oil in a wide pan.',
+            ru: 'Разогрей масло в широкой сковороде.',
+          },
+        },
+      ),
+      step(
+        {
+          el: 'Ρόδισέ τα από όλες τις πλευρές και βγάλε τα σε πιάτο.',
+          en: 'Brown them on all sides and lift them onto a plate.',
+          ru: 'Обжарь со всех сторон и переложи на тарелку.',
+        },
+        { minutes: 8 },
+      ),
+      step(
+        {
+          el: 'Στο ίδιο τηγάνι βάλε το υπόλοιπο σκόρδο, το υπόλοιπο κρασί, την ντομάτα και την κανέλα. Άφησε τη σάλτσα να δέσει λίγο.',
+          en: 'In the same pan add the rest of the garlic and wine, the tomatoes and the cinnamon. Let the sauce thicken a little.',
+          ru: 'В ту же сковороду добавь оставшиеся чеснок и вино, помидоры и корицу. Дай соусу немного загустеть.',
+        },
+        { minutes: 8 },
+      ),
+      step(
+        {
+          el: 'Βάλε τα σουτζουκάκια στη σάλτσα, σκέπασε και σιγόβρασε μέχρι να ψηθούν και μέσα.',
+          en: 'Return the meatballs to the sauce, cover and simmer until cooked through.',
+          ru: 'Верни котлетки в соус, накрой и туши до полной готовности.',
+        },
+        { minutes: 20, b: { el: 'Βράσε το ρύζι.', en: 'Cook the rice.', ru: 'Отвари рис.' } },
+      ),
+      step({
+        el: 'Βγάλε την κανέλα και σέρβιρέ τα με το ρύζι.',
+        en: 'Take out the cinnamon and serve with the rice.',
+        ru: 'Вынь корицу и подавай с рисом.',
+      }),
+    ],
+  },
+  {
+    id: 'tyropita',
+    cuisine: 'greek',
+    name: { el: 'Τυρόπιτα', en: 'Tyropita (cheese pie)', ru: 'Тиропита (пирог с сыром)' },
+    image: 'dishes/tyropita.svg',
+    minutes: 80,
+    note: { el: 'και κρύα είναι ωραία', en: 'good cold too', ru: 'вкусно и холодной' },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.phyllo, 90, 'gram'),
+      toBuy(INGREDIENTS.feta, 90, 'gram'),
+      toBuy(INGREDIENTS.farmerCheese, 60, 'gram'),
+      toBuy(INGREDIENTS.eggs, 0.5),
+      toBuy(INGREDIENTS.milk, 50, 'milliliter'),
+      toBuy(INGREDIENTS.mint, 0.25),
+      atHome(INGREDIENTS.oliveOil, 2, 'tablespoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Λιώσε τη φέτα με ένα πιρούνι και ανακάτεψέ τη με το μαλακό τυρί.',
+          en: 'Mash the feta with a fork and mix it with the soft cheese.',
+          ru: 'Разомни фету вилкой и смешай с мягким сыром.',
+        },
+        {
+          b: {
+            el: 'Άναψε τον φούρνο στους 180° και ψιλόκοψε τον δυόσμο.',
+            en: 'Heat the oven to 180° and chop the mint.',
+            ru: 'Разогрей духовку до 180° и измельчи мяту.',
+          },
+        },
+      ),
+      step({
+        el: 'Χτύπα τα αυγά με το μισό γάλα και ανακάτεψέ τα με τα τυριά, τον δυόσμο και πιπέρι. Δεν θέλει αλάτι.',
+        en: 'Beat the eggs with half of the milk and stir them into the cheeses with the mint and pepper. It needs no salt.',
+        ru: 'Взбей яйца с половиной молока и смешай с сырами, мятой и перцем. Соль не нужна.',
+      }),
+      step({
+        el: 'Στρώσε τα μισά φύλλα σε λαδωμένο ταψί, λαδώνοντας το καθένα.',
+        en: 'Lay half of the phyllo in an oiled tin, brushing each sheet with oil.',
+        ru: 'Выложи половину листов фило в смазанную форму, смазывая каждый маслом.',
+      }),
+      step({
+        el: 'Άπλωσε τη γέμιση και σκέπασε με τα υπόλοιπα λαδωμένα φύλλα.',
+        en: 'Spread the filling and cover with the rest of the phyllo, oiled too.',
+        ru: 'Распредели начинку и накрой остальными листами, тоже смазывая.',
+      }),
+      step({
+        el: 'Χάραξε το πάνω φύλλο σε κομμάτια και περίχυσε με το υπόλοιπο γάλα.',
+        en: 'Score the top into pieces and pour over the rest of the milk.',
+        ru: 'Надрежь верх на порции и полей оставшимся молоком.',
+      }),
+      step(
+        {
+          el: 'Ψήσε στους 180° μέχρι να φουσκώσει και να γίνει χρυσαφένια.',
+          en: 'Bake at 180° until puffed and golden.',
+          ru: 'Выпекай при 180°, пока пирог не поднимется и не зарумянится.',
+        },
+        { minutes: 45 },
+      ),
+      step(
+        {
+          el: 'Άφησέ τη να σταθεί πριν την κόψεις.',
+          en: 'Let it rest before cutting.',
+          ru: 'Дай постоять, прежде чем резать.',
+        },
+        { minutes: 10 },
+      ),
+    ],
+  },
+  {
+    id: 'kolokithokeftedes',
+    cuisine: 'greek',
+    name: {
+      el: 'Κολοκυθοκεφτέδες',
+      en: 'Kolokithokeftedes (zucchini fritters)',
+      ru: 'Колокитокефтедес (оладьи из кабачков)',
+    },
+    image: 'dishes/kolokithokeftedes.svg',
+    minutes: 55,
+    note: { el: 'ένα τηγάνι', en: 'one pan', ru: 'одна сковорода' },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.zucchini, 1),
+      toBuy(INGREDIENTS.feta, 50, 'gram'),
+      toBuy(INGREDIENTS.eggs, 0.5),
+      toBuy(INGREDIENTS.springOnions, 1),
+      toBuy(INGREDIENTS.dill, 0.25),
+      toBuy(INGREDIENTS.mint, 0.25),
+      toBuy(INGREDIENTS.yogurt, 50, 'gram'),
+      atHome(INGREDIENTS.flour, 35, 'gram'),
+      atHome(INGREDIENTS.vegetableOil, 2, 'tablespoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Τρίψε το κολοκύθι στον χοντρό τρίφτη, αλάτισέ το και άφησέ το σε σουρωτήρι.',
+          en: 'Grate the zucchini coarsely, salt it and leave it in a colander.',
+          ru: 'Натри кабачок на крупной тёрке, посоли и оставь в дуршлаге.',
+        },
+        {
+          minutes: 20,
+          a: {
+            el: 'Ψιλόκοψε τα κρεμμυδάκια, τον άνηθο και τον δυόσμο και θρυμμάτισε τη φέτα.',
+            en: 'Chop the spring onions, dill and mint, and crumble the feta.',
+            ru: 'Измельчи зелёный лук, укроп и мяту и раскроши фету.',
+          },
+        },
+      ),
+      step({
+        el: 'Στύψε το κολοκύθι πολύ καλά μέσα σε καθαρή πετσέτα. Αυτό τους κρατάει τραγανούς.',
+        en: 'Squeeze the zucchini very dry in a clean towel. This keeps them crisp.',
+        ru: 'Очень хорошо отожми кабачок в чистом полотенце. Так оладьи будут хрустящими.',
+      }),
+      step(
+        {
+          el: 'Ανακάτεψε το κολοκύθι με τη φέτα, τα μυρωδικά, το αυγό, το αλεύρι και πιπέρι.',
+          en: 'Mix the zucchini with the feta, herbs, egg, flour and pepper.',
+          ru: 'Смешай кабачок с фетой, зеленью, яйцом, мукой и перцем.',
+        },
+        {
+          b: {
+            el: 'Ζέστανε το λάδι σε μεγάλο τηγάνι.',
+            en: 'Heat the oil in a wide pan.',
+            ru: 'Разогрей масло в широкой сковороде.',
+          },
+        },
+      ),
+      step(
+        {
+          el: 'Ρίξε κουταλιές στο λάδι, πάτησέ τες λίγο και τηγάνισέ τες μέχρι να ροδίσουν, περίπου τέσσερα λεπτά από κάθε πλευρά.',
+          en: 'Drop spoonfuls into the oil, flatten them a little and fry until golden, about four minutes on each side.',
+          ru: 'Выкладывай ложкой в масло, слегка приплющи и жарь до румяности, около четырёх минут с каждой стороны.',
+        },
+        { minutes: 8 },
+      ),
+      step({
+        el: 'Στράγγισέ τους σε χαρτί και σέρβιρέ τους με γιαούρτι.',
+        en: 'Drain on paper and serve with yogurt.',
+        ru: 'Обсуши на бумаге и подавай с йогуртом.',
+      }),
+    ],
+  },
+  {
+    id: 'psari-plaki',
+    cuisine: 'greek',
+    name: { el: 'Ψάρι πλακί', en: 'Psari plaki (baked fish)', ru: 'Псари плаки (запечённая рыба)' },
+    image: 'dishes/psari-plaki.svg',
+    minutes: 80,
+    note: { el: 'ένα ταψί', en: 'one tray', ru: 'один противень' },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.whiteFish, 200, 'gram'),
+      toBuy(INGREDIENTS.potatoes, 200, 'gram'),
+      toBuy(INGREDIENTS.tomatoes, 150, 'gram'),
+      toBuy(INGREDIENTS.onion, 0.5),
+      toBuy(INGREDIENTS.parsley, 0.25),
+      toBuy(INGREDIENTS.lemon, 0.25),
+      atHome(INGREDIENTS.whiteWine, 2, 'tablespoon'),
+      atHome(INGREDIENTS.oliveOil, 2.5, 'tablespoon'),
+      atHome(INGREDIENTS.garlic, 1, 'clove'),
+      atHome(INGREDIENTS.oregano, 0.5, 'teaspoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Κόψε τις πατάτες σε λεπτές φέτες.',
+          en: 'Slice the potatoes thinly.',
+          ru: 'Нарежь картофель тонкими ломтиками.',
+        },
+        {
+          a: {
+            el: 'Κόψε το κρεμμύδι σε φέτες και ψιλόκοψε το σκόρδο και τον μαϊντανό. Άναψε τον φούρνο στους 190°.',
+            en: 'Slice the onion and chop the garlic and parsley. Heat the oven to 190°.',
+            ru: 'Нарежь лук и измельчи чеснок и петрушку. Разогрей духовку до 190°.',
+          },
+        },
+      ),
+      step(
+        {
+          el: 'Μαλάκωσε το κρεμμύδι στο μισό λάδι.',
+          en: 'Soften the onion in half of the oil.',
+          ru: 'Потуши лук в половине масла.',
+        },
+        { minutes: 8 },
+      ),
+      step(
+        {
+          el: 'Βάλε το σκόρδο, το κρασί, την ντομάτα, τη ρίγανη, αλάτι και πιπέρι και σιγόβρασε.',
+          en: 'Add the garlic, wine, tomatoes, oregano, salt and pepper, and simmer.',
+          ru: 'Добавь чеснок, вино, помидоры, орегано, соль и перец и потуши.',
+        },
+        { minutes: 5 },
+      ),
+      step(
+        {
+          el: 'Ανακάτεψε τις πατάτες σε ταψί με τη σάλτσα και το υπόλοιπο λάδι. Σκέπασε και ψήσε στους 190° μέχρι σχεδόν να μαλακώσουν.',
+          en: 'Mix the potatoes with the sauce and the rest of the oil in a tray. Cover and bake at 190° until almost tender.',
+          ru: 'Смешай в форме картофель с соусом и оставшимся маслом. Накрой и запекай при 190° почти до мягкости.',
+        },
+        { minutes: 35 },
+      ),
+      step(
+        {
+          el: 'Βάλε το ψάρι από πάνω, αλάτισέ το και περίχυσέ το με λίγη σάλτσα. Ψήσε το ξεσκέπαστο μέχρι να χωρίζει εύκολα με το πιρούνι.',
+          en: 'Lay the fish on top, salt it and spoon over some sauce. Bake uncovered until it flakes easily.',
+          ru: 'Выложи сверху рыбу, посоли и полей соусом. Запекай без крышки, пока она не будет легко расслаиваться.',
+        },
+        { minutes: 18 },
+      ),
+      step({
+        el: 'Βάλε τον μαϊντανό και σέρβιρέ το με λεμόνι.',
+        en: 'Add the parsley and serve with lemon.',
+        ru: 'Посыпь петрушкой и подавай с лимоном.',
+      }),
+    ],
+  },
+  {
+    id: 'revithada',
+    cuisine: 'greek',
+    name: { el: 'Ρεβιθάδα', en: 'Revithada (chickpea stew)', ru: 'Ревитада (рагу из нута)' },
+    image: 'dishes/revithada.svg',
+    minutes: 190,
+    note: {
+      el: 'αφού μουλιάσουν τα ρεβίθια όλη νύχτα',
+      en: 'after soaking the chickpeas overnight',
+      ru: 'после замачивания нута на ночь',
+    },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.chickpeas, 100, 'gram'),
+      toBuy(INGREDIENTS.onion, 0.5),
+      toBuy(INGREDIENTS.lemon, 0.5),
+      atHome(INGREDIENTS.oliveOil, 2.5, 'tablespoon'),
+      atHome(INGREDIENTS.bayLeaf, 0.5),
+      atHome(INGREDIENTS.oregano, 0.25, 'teaspoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Στράγγισε τα μουλιασμένα ρεβίθια, σκέπασέ τα με καθαρό νερό και βράσε τα. Ξάφρισε.',
+          en: 'Drain the soaked chickpeas, cover with fresh water and boil. Skim off the foam.',
+          ru: 'Слей воду с замоченного нута, залей свежей и вари. Снимай пену.',
+        },
+        {
+          minutes: 10,
+          b: {
+            el: 'Κόψε τα κρεμμύδια σε χοντρές φέτες και άναψε τον φούρνο στους 160°.',
+            en: 'Slice the onions thickly and heat the oven to 160°.',
+            ru: 'Нарежь лук толстыми кольцами и разогрей духовку до 160°.',
+          },
+        },
+      ),
+      step({
+        el: 'Βάλε σε γάστρα τα ρεβίθια με το κρεμμύδι, τη δάφνη, τη ρίγανη, το λάδι και αλάτι. Ρίξε από το ζουμί μέχρι δύο δάχτυλα πάνω από τα ρεβίθια.',
+        en: 'Put the chickpeas in a lidded oven pot with the onion, bay leaf, oregano, oil and salt. Add their water to two fingers above the chickpeas.',
+        ru: 'Сложи нут в жаропрочную кастрюлю с крышкой, добавь лук, лавровый лист, орегано, масло и соль. Влей отвар на два пальца выше нута.',
+      }),
+      step(
+        {
+          el: 'Σκέπασε και ψήσε στους 160° μέχρι να λιώνουν τα ρεβίθια. Κοίτα στη μέση μήπως θέλουν ζεστό νερό.',
+          en: 'Cover and bake at 160° until the chickpeas are meltingly soft. Check halfway whether they need hot water.',
+          ru: 'Накрой и запекай при 160°, пока нут не станет совсем мягким. В середине проверь, не нужна ли горячая вода.',
+        },
+        { minutes: 150 },
+      ),
+      step(
+        {
+          el: 'Βγάλε τη δάφνη, ρίξε τον χυμό λεμονιού και άφησέ τα να σταθούν.',
+          en: 'Take out the bay leaf, add the lemon juice and let it rest.',
+          ru: 'Вынь лавровый лист, влей лимонный сок и дай постоять.',
+        },
+        { minutes: 10 },
+      ),
+    ],
+  },
+  {
+    id: 'loukoumades',
+    cuisine: 'greek',
+    name: {
+      el: 'Λουκουμάδες',
+      en: 'Loukoumades (honey doughnuts)',
+      ru: 'Лукумадес (пончики с мёдом)',
+    },
+    image: 'dishes/loukoumades.svg',
+    minutes: 95,
+    note: { el: 'μαζί με το φούσκωμα', en: 'including the rising', ru: 'вместе с подъёмом теста' },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.walnuts, 15, 'gram'),
+      toBuy(INGREDIENTS.vegetableOil, 150, 'milliliter'),
+      atHome(INGREDIENTS.flour, 80, 'gram'),
+      atHome(INGREDIENTS.honey, 2, 'tablespoon'),
+      atHome(INGREDIENTS.yeast, 0.5, 'teaspoon'),
+      atHome(INGREDIENTS.sugar, 0.5, 'teaspoon'),
+      atHome(INGREDIENTS.cinnamon, 0.25, 'teaspoon'),
+    ],
+    steps: [
+      step({
+        el: 'Ανακάτεψε το αλεύρι, τη μαγιά, τη ζάχαρη και λίγο αλάτι. Ρίξε χλιαρό νερό, όσο ζυγίζει το αλεύρι, και χτύπα μέχρι να γίνει λείος, κολλώδης χυλός.',
+        en: 'Mix the flour, yeast, sugar and a little salt. Add lukewarm water, the same weight as the flour, and beat to a smooth, sticky batter.',
+        ru: 'Смешай муку, дрожжи, сахар и щепотку соли. Влей тёплую воду, по весу столько же, сколько муки, и взбей гладкое липкое тесто.',
+      }),
+      step(
+        {
+          el: 'Σκέπασε τον χυλό και άφησέ τον σε ζεστό μέρος μέχρι να διπλασιαστεί.',
+          en: 'Cover the batter and leave it somewhere warm until doubled.',
+          ru: 'Накрой тесто и оставь в тепле, пока оно не увеличится вдвое.',
+        },
+        {
+          minutes: 60,
+          a: { el: 'Χοντροκόψε τα καρύδια.', en: 'Chop the walnuts.', ru: 'Поруби грецкие орехи.' },
+        },
+      ),
+      step({
+        el: 'Ζέστανε το λάδι στους 170° σε μικρή, βαθιά κατσαρόλα, γεμάτη το πολύ ως τη μέση. Μην το αφήσεις στιγμή μόνο του.',
+        en: 'Heat the oil to 170° in a small, deep pot, at most half full. Don’t leave it alone for a moment.',
+        ru: 'Разогрей масло до 170° в маленькой глубокой кастрюле, заполненной не больше чем наполовину. Не оставляй его ни на минуту.',
+      }),
+      step(
+        {
+          el: 'Ρίξε τον χυλό με βρεγμένο κουταλάκι, λίγους λουκουμάδες κάθε φορά. Γύριζέ τους μέχρι να ροδίσουν.',
+          en: 'Drop in the batter with a wet teaspoon, a few at a time. Turn them until golden all over.',
+          ru: 'Опускай тесто мокрой чайной ложкой, по несколько штук. Переворачивай до румяности.',
+        },
+        {
+          minutes: 4,
+          b: {
+            el: 'Ζέστανε λίγο το μέλι.',
+            en: 'Warm the honey a little.',
+            ru: 'Слегка подогрей мёд.',
+          },
+        },
+      ),
+      step({
+        el: 'Στράγγισέ τους σε χαρτί. Περίχυσέ τους με το μέλι και βάλε κανέλα και καρύδια.',
+        en: 'Drain on paper. Pour over the honey and add the cinnamon and walnuts.',
+        ru: 'Обсуши на бумаге. Полей мёдом, посыпь корицей и орехами.',
+      }),
+    ],
+  },
 ];

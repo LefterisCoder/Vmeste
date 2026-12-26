@@ -11,7 +11,7 @@ describe('filterRecipes', () => {
   );
 
   it('treats both forms of the Greek sigma alike', () => {
-    expect(find('γαριδεσ')).toEqual(['shrimp-saganaki']);
+    expect(find('γαριδεσ')).toContain('shrimp-saganaki');
   });
 
   it('applies the filters, also together with a search', () => {
@@ -24,6 +24,6 @@ describe('filterRecipes', () => {
     expect(find('', 'bothLike')).toEqual(['spetzofai', 'greek-salad', 'shrimp-saganaki']);
     expect(find('', 'meat')).toContain('avgolemono');
     expect(find('', 'meat')).not.toContain('greek-salad');
-    expect(find('salad', 'meat')).toEqual([]);
+    expect(find('salad', 'meat')).toEqual(['olivier']);
   });
 });

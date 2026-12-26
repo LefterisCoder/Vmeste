@@ -62,7 +62,7 @@ describe('SupermarketPage', () => {
   it('suggests products and adds one with its aisle, ready for the next', async () => {
     const page = await PageDriver.open(SupermarketPage);
     document.body.append(page.element);
-    await page.type('Add an item', 'mu');
+    await page.type('Add an item', 'mush');
     expect(page.text).toContain('Suggestions: 1');
     await page.click(page.button('Mushrooms'));
     expect(repository.add).toHaveBeenCalledExactlyOnceWith(
