@@ -11,8 +11,125 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <!-- iPhones show these while an app from the Home Screen starts. One per screen size. -->
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+      href="splash/640x1136.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+      href="splash/750x1334.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+      href="splash/1125x2436.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+      href="splash/1170x2532.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+      href="splash/1179x2556.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+      href="splash/1206x2622.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+      href="splash/1242x2208.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+      href="splash/828x1792.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+      href="splash/1242x2688.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+      href="splash/1260x2736.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+      href="splash/1284x2778.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+      href="splash/1290x2796.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+      href="splash/1320x2868.png"
+    />
+    <!-- Here and not in a stylesheet, so that the opening screen is there from the first moment. -->
+    <style>
+      #splash {
+        position: fixed;
+        z-index: 10;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #16242e;
+        transition: opacity 200ms ease-out;
+      }
+
+      #splash.leaving {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #splash {
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <app-root></app-root>
+    <!-- `Splash` takes it away when the first screen is ready. -->
+    <div id="splash">
+      <svg aria-hidden="true" viewBox="96 94 320 440" width="150" height="206">
+        <g>
+          <path
+            d="M360 214L256 372"
+            fill="none"
+            stroke="#DDA63F"
+            stroke-width="50"
+            stroke-linecap="round"
+          />
+          <path
+            d="M152 214L256 372"
+            fill="none"
+            stroke="#8DB4D6"
+            stroke-width="50"
+            stroke-linecap="round"
+          />
+          <circle cx="140" cy="138" r="38" fill="#8DB4D6" />
+          <circle cx="372" cy="138" r="38" fill="#DDA63F" />
+        </g>
+        <path
+          fill="#F1F1EF"
+          d="M44 80Q41 69 38 57Q35 45 32 35L19 -10Q17 -18 14 -27Q12 -36 9 -45Q6 -54 4 -63H50Q52 -50 55 -36Q58 -22 61 -9L71 38H74L84 -10Q87 -22 90 -36Q93 -50 96 -63H141Q138 -54 136 -45Q133 -36 130 -27Q128 -18 126 -10L113 35Q110 45 106 57Q103 69 100 80ZM153 80Q153 69 153 60Q153 50 153 37V27Q153 15 153 4Q153 -8 153 -20L184 -22L186 -5H189Q193 -10 197 -14Q202 -18 207 -21Q213 -23 220 -23Q232 -23 238 -17Q244 -12 246 -1L249 -1Q250 2 250 5Q250 8 250 12Q250 19 250 25Q250 31 250 37Q250 50 250 59Q250 69 250 80H213Q213 69 213 60Q213 50 213 39V25Q213 18 211 14Q209 11 204 11Q201 11 199 12Q196 13 194 15Q192 17 191 20V39Q191 50 191 60Q191 69 191 80ZM273 80Q273 69 273 60Q273 50 273 39V25Q273 18 271 14Q269 11 264 11Q261 11 258 12Q256 13 254 15Q252 17 250 20L245 -5H248Q251 -10 256 -14Q261 -18 267 -21Q273 -23 280 -23Q295 -23 302 -14Q310 -5 310 12Q310 19 310 25Q310 31 310 37Q310 50 310 59Q310 69 310 80ZM380 83Q360 83 347 76Q334 69 328 57Q323 45 323 30Q323 14 328 2Q333 -10 344 -16Q355 -23 372 -23Q386 -23 397 -18Q407 -13 412 -3Q417 7 417 22Q417 26 417 29Q417 33 416 36L385 25Q385 23 385 22Q385 21 385 20Q385 11 382 6Q378 2 373 2Q369 2 365 4Q362 7 360 12Q358 17 358 24V30Q358 38 361 42Q364 47 369 50Q375 53 384 53Q388 53 393 52Q399 51 404 50Q410 48 415 46L416 77Q412 78 407 80Q401 81 395 82Q388 83 380 83ZM337 36V20L395 18L416 21V36ZM467 83Q458 83 451 82Q444 81 439 80Q433 78 429 76L431 46Q435 49 441 51Q446 53 452 54Q458 56 463 56Q466 56 469 55Q471 54 473 53Q474 51 474 49Q474 46 472 45Q471 43 467 42Q463 41 456 39Q446 37 440 33Q434 29 431 23Q428 18 428 10Q428 -6 439 -14Q449 -23 467 -23Q475 -23 483 -22Q490 -21 496 -19Q502 -18 506 -16L504 15Q499 12 494 10Q488 8 483 7Q479 6 476 6Q473 6 471 6Q469 7 468 9Q467 10 467 12Q467 14 468 16Q469 18 472 19Q475 20 481 22Q492 25 499 28Q506 32 509 37Q512 42 512 50Q512 60 507 67Q503 75 493 79Q483 83 467 83ZM570 83Q558 83 550 80Q542 76 537 69Q533 61 533 49Q533 43 533 37Q533 31 533 24Q533 17 533 9Q533 0 533 -11Q533 -23 533 -33Q533 -43 533 -53L569 -59Q569 -51 569 -44Q569 -36 569 -28Q569 -21 569 -11V36Q569 44 572 49Q575 53 581 53Q584 53 588 52Q591 51 595 48L597 78Q594 80 589 81Q585 82 580 82Q575 83 570 83ZM518 8V-20H596V8Q587 8 578 8Q569 8 561 8H544ZM662 83Q642 83 630 76Q617 69 611 57Q605 45 605 30Q605 14 611 2Q616 -10 627 -16Q638 -23 655 -23Q669 -23 679 -18Q689 -13 695 -3Q700 7 700 22Q700 26 700 29Q699 33 699 36L667 25Q667 23 668 22Q668 21 668 20Q668 11 664 6Q661 2 655 2Q651 2 648 4Q645 7 643 12Q641 17 641 24V30Q641 38 643 42Q646 47 652 50Q658 53 667 53Q671 53 676 52Q681 51 687 50Q692 48 697 46L698 77Q694 78 689 80Q684 81 677 82Q670 83 662 83ZM619 36V20L677 18L699 21V36Z"
+          transform="translate(147.6 502) scale(.308)"
+        />
+      </svg>
+    </div>
   </body>
 </html>

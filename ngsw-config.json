@@ -12,7 +12,7 @@
           "/favicon.svg",
           "/*.css",
           "/*.js",
-          "/dishes/**",
+          "/maps/**",
           "/media/*-latin-wght-*.woff2",
           "/media/*-greek-wght-*.woff2",
           "/media/*-cyrillic-wght-*.woff2"
@@ -23,7 +23,7 @@
       "name": "rarely-used",
       "installMode": "lazy",
       "updateMode": "prefetch",
-      "resources": { "files": ["/icons/**", "/media/**"] }
+      "resources": { "files": ["/dishes/**", "/icons/**", "/media/**"] }
     }
   ]
 }

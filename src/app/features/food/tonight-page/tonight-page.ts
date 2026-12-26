@@ -19,11 +19,12 @@ import { RECIPES } from '../data/recipes';
 import { WEEK_PLAN_REPOSITORY } from '../data/week-plan-repository';
 import { dinnerDeck, dinnerMatches } from '../dinner-deck';
 import { recipeCard } from '../recipe-card';
+import { QuietPhoto } from '../../../shared/quiet-photo/quiet-photo';
 
 /** Both people swipe through the same dishes. What both want tonight is a match. */
 @Component({
   selector: 'app-tonight-page',
-  imports: [HapticButton, Icon, LoadError, OfflineNotice, RouterLink, SwipeCard],
+  imports: [QuietPhoto, HapticButton, Icon, LoadError, OfflineNotice, RouterLink, SwipeCard],
   templateUrl: './tonight-page.html',
   styleUrl: './tonight-page.scss',
 })

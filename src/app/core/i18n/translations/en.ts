@@ -64,6 +64,11 @@ export const en = {
   'food.error': 'We couldn’t load the recipes.',
   'food.stale': 'We couldn’t get the latest recipes. These are the last ones we have.',
 
+  'credits.title': 'Photos and maps',
+  'credits.maps': 'Maps',
+  'credits.photos': 'Photos',
+  'credits.photosNote': 'Free photos from Wikimedia Commons, cropped and made smaller.',
+
   'dinner.title': 'Tonight',
   'dinner.yes': 'Yes please',
   'dinner.no': 'Not tonight',

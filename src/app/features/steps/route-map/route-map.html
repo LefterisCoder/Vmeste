@@ -3,28 +3,10 @@
   role="img"
   [attr.aria-label]="i18n.translate('steps.map', { route: title() })"
 >
-  <!-- The top row of the map, stretched upwards to fill the area behind the notch. -->
-  <svg x="0" y="-100" width="390" height="100.5" viewBox="0 0 390 1" preserveAspectRatio="none">
-    <path class="land" [attr.d]="route().land" />
-    @if (route().water; as water) {
-      <path class="water" [attr.d]="water" />
-    }
-  </svg>
-  <path class="land" [attr.d]="route().land" />
-  @if (route().water; as water) {
-    <path class="water" [attr.d]="water" />
-  }
-  @if (route().hills; as hills) {
-    <path class="hills" [attr.d]="hills" />
-  }
+  <image x="0" y="-100" width="390" height="420" [attr.href]="image()" />
 
+  <polyline class="line line--outline" [attr.points]="line()" />
   <polyline class="line" [attr.points]="line()" />
-  <polyline
-    class="line line--b-outline"
-    pathLength="100"
-    [attr.points]="line()"
-    [attr.stroke-dasharray]="dashB()"
-  />
   <polyline
     class="line line--a"
     pathLength="100"
@@ -39,9 +21,10 @@
   />
 
   @for (stop of stops(); track $index) {
-    <circle [attr.cx]="stop.x" [attr.cy]="stop.y" r="5.5" />
+    <circle [attr.cx]="stop.x" [attr.cy]="stop.y" r="5" />
     <text [attr.x]="stop.labelX" [attr.y]="stop.labelY" [attr.text-anchor]="stop.anchor">
       {{ stop.name }}
     </text>
   }
+  <text class="source" x="384" y="315" text-anchor="end">© OpenStreetMap</text>
 </svg>

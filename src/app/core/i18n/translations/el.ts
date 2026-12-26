@@ -65,6 +65,12 @@ export const el: Translations = {
   'food.error': 'Δεν φορτώθηκαν οι συνταγές.',
   'food.stale': 'Δεν ήρθαν οι νέες συνταγές. Βλέπεις τις τελευταίες που έχουμε.',
 
+  'credits.title': 'Φωτογραφίες και χάρτες',
+  'credits.maps': 'Χάρτες',
+  'credits.photos': 'Φωτογραφίες',
+  'credits.photosNote':
+    'Ελεύθερες φωτογραφίες από τα Wikimedia Commons, κομμένες και σε μικρότερο μέγεθος.',
+
   'dinner.title': 'Απόψε',
   'dinner.yes': 'Ναι, το θέλω',
   'dinner.no': 'Όχι απόψε',

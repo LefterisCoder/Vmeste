@@ -89,6 +89,9 @@ img {
   align-self: center;
   width: 3.5rem;
   height: 3.5rem;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  background: var(--color-selected);
 }
 
 .name {

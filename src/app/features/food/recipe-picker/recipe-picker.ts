@@ -5,11 +5,12 @@ import { BottomSheet } from '../../../shared/bottom-sheet/bottom-sheet';
 import { Recipe } from '../data/recipe';
 import { filterRecipes } from '../filter-recipes';
 import { recipeCard } from '../recipe-card';
+import { QuietPhoto } from '../../../shared/quiet-photo/quiet-photo';
 
 /** A sheet to choose the recipe for a day. What both people like comes first. */
 @Component({
   selector: 'app-recipe-picker',
-  imports: [BottomSheet, FormField],
+  imports: [QuietPhoto, BottomSheet, FormField],
   templateUrl: './recipe-picker.html',
   styleUrl: './recipe-picker.scss',
 })

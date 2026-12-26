@@ -18,13 +18,13 @@ export interface RouteStop {
   readonly label: { readonly name: LocalizedText; readonly placement: LabelPlacement } | null;
 }
 
-/** A route drawn in a 390 x 320 box. The last stop must have a label. */
+/**
+ * A route on the picture `public/maps/<id>.webp`, in a box of 390 x 320. The picture is 100 units
+ * taller at the top, for the area behind the notch. The last stop must have a label.
+ */
 export interface WalkRoute {
   readonly id: string;
   readonly country: Country;
   readonly name: LocalizedText;
-  readonly land: string;
-  readonly water: string | null;
-  readonly hills: string | null;
   readonly stops: readonly RouteStop[];
 }

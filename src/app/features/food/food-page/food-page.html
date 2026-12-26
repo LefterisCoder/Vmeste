@@ -34,7 +34,7 @@
     @for (card of cards(); track card.id) {
       <li>
         <a [routerLink]="card.id">
-          <img [src]="card.image" alt="" width="126" height="126" />
+          <img appQuietPhoto [src]="card.image" alt="" width="480" height="360" loading="lazy" />
           <span class="name">{{ card.name }}</span>
           <span class="time">{{ card.time }} · {{ card.calories }}</span>
         </a>

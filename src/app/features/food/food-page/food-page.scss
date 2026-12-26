@@ -71,8 +71,10 @@ li a {
 }
 
 img {
-  width: 7.875rem;
-  height: 7.875rem;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 45%);
 }
 
 .name {
@@ -98,8 +100,6 @@ img {
 }
 
 .skeleton {
-  justify-self: center;
-  width: 7.875rem;
-  height: 7.875rem;
-  border-radius: 50%;
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
 }

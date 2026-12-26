@@ -1,5 +1,13 @@
-import { Component, effect, inject, Injector } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { afterRenderEffect, Component, effect, inject, Injector } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import {
+  NavigationCancel,
+  NavigationEnd,
+  NavigationError,
+  Router,
+  RouterOutlet,
+} from '@angular/router';
+import { filter, map, take } from 'rxjs';
 import { Account } from './core/account/account';
 import { FaceId } from './core/account/face-id';
 import { FaceIdOffer } from './core/account/face-id-offer';
@@ -7,6 +15,7 @@ import { SignInPage } from './core/account/sign-in-page';
 import { I18n } from './core/i18n/i18n';
 import { AppUpdates } from './core/pwa/app-updates';
 import { Reminders } from './core/push/reminders';
+import { Splash } from './core/pwa/splash';
 import { UpdateNotice } from './core/pwa/update-notice';
 import { LoadError } from './shared/load-error/load-error';
 
@@ -64,7 +73,29 @@ export class App {
   protected readonly updates = inject(AppUpdates);
   protected readonly i18n = inject(I18n);
 
+  /** The first screen has loaded, or could not be. */
+  readonly #opened = toSignal(
+    inject(Router).events.pipe(
+      filter(
+        (event) =>
+          event instanceof NavigationEnd ||
+          event instanceof NavigationError ||
+          event instanceof NavigationCancel,
+      ),
+      take(1),
+      map(() => true),
+    ),
+    { initialValue: false },
+  );
+
   constructor() {
+    const splash = inject(Splash);
+    afterRenderEffect(() => {
+      const status = this.account.status();
+      if (status !== 'starting' && (status !== 'signedIn' || this.#opened())) {
+        splash.hide();
+      }
+    });
     const injector = inject(Injector);
     const reminders = inject(Reminders);
     // Reminders are written on the server, so it has to know the language of this phone.

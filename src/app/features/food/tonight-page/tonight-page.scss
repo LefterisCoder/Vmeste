@@ -49,15 +49,18 @@ app-swipe-card {
   flex-direction: column;
   align-items: center;
   /* Room for a name of two lines, so that the buttons stay where they are. */
-  min-height: 17.5rem;
+  min-height: 19.5rem;
   padding: 1rem;
   border-radius: var(--radius-sheet);
   background: var(--color-food);
   text-align: center;
 
   img {
-    width: 10rem;
-    height: 10rem;
+    width: 100%;
+    height: 12rem;
+    object-fit: cover;
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 45%);
     /* Otherwise a finger drags the picture and not the card. */
     pointer-events: none;
   }
@@ -170,6 +173,9 @@ li {
     align-self: center;
     width: 3.5rem;
     height: 3.5rem;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    background: var(--color-selected);
   }
 
   > button,
@@ -224,7 +230,7 @@ app-load-error {
 }
 
 .skeleton {
-  height: 17.5rem;
+  height: 19.5rem;
   border-radius: var(--radius-sheet);
 }
 
@@ -235,8 +241,7 @@ app-load-error {
     padding: 0.75rem 1rem;
 
     img {
-      width: 6.5rem;
-      height: 6.5rem;
+      height: 7rem;
     }
   }
 

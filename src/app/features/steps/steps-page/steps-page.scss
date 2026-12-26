@@ -26,9 +26,12 @@ header {
 
 .summary {
   position: absolute;
-  top: calc(40% + env(safe-area-inset-top) * 0.6);
-  left: var(--space-page);
-  width: 11.875rem;
+  top: calc(34% + env(safe-area-inset-top) * 0.66);
+  left: 0.75rem;
+  max-width: 12.5rem;
+  padding: 0.625rem;
+  border-radius: var(--radius-field);
+  background: rgb(255 255 255 / 82%);
   pointer-events: none;
 }
 
@@ -149,7 +152,7 @@ h1,
 /* The map is smaller on narrow phones, so the text over it shrinks with it. */
 @media (max-width: 360px) {
   .summary {
-    width: 9.75rem;
+    max-width: 10.5rem;
   }
 
   .total {

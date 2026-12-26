@@ -12,7 +12,6 @@ const SOUP: RecipeDetails = {
   id: 'soup',
   cuisine: 'other',
   name: NAME,
-  image: '',
   minutes: 10,
   note: NAME,
   meat: false,

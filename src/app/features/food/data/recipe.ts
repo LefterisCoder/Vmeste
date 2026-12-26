@@ -29,7 +29,6 @@ export interface RecipeDetails {
   readonly id: string;
   readonly cuisine: Cuisine;
   readonly name: LocalizedText;
-  readonly image: string;
   readonly minutes: number;
   /** Follows the time, such as "one pan". */
   readonly note: LocalizedText;

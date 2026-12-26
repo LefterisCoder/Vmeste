@@ -1,5 +1,6 @@
 import { I18n } from '../../core/i18n/i18n';
 import { caloriesPerPerson } from './calories';
+import { dishPhoto } from './data/dish-photos';
 import { RecipeDetails } from './data/recipe';
 
 /** What a recipe looks like in a list. */
@@ -14,7 +15,7 @@ export interface RecipeCard {
 export function recipeCard(i18n: I18n, recipe: RecipeDetails): RecipeCard {
   return {
     id: recipe.id,
-    image: recipe.image,
+    image: dishPhoto(recipe.id),
     name: i18n.pick(recipe.name),
     time: shortTime(i18n, recipe.minutes),
     calories: i18n.translate('food.calories', { count: i18n.number(caloriesPerPerson(recipe)) }),

@@ -65,6 +65,11 @@ export const ru: Translations = {
   'food.error': 'Не удалось загрузить рецепты.',
   'food.stale': 'Не удалось получить новые рецепты. Показаны последние сохранённые.',
 
+  'credits.title': 'Фото и карты',
+  'credits.maps': 'Карты',
+  'credits.photos': 'Фотографии',
+  'credits.photosNote': 'Свободные фотографии с Викисклада, обрезанные и уменьшенные.',
+
   'dinner.title': 'Ужин сегодня',
   'dinner.yes': 'Да, хочу',
   'dinner.no': 'Не сегодня',

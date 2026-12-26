@@ -19,7 +19,7 @@
         (decided)="vote(card.id, $event)"
       >
         <div class="card">
-          <img [src]="card.image" alt="" width="160" height="160" draggable="false" />
+          <img appQuietPhoto [src]="card.image" alt="" width="480" height="360" draggable="false" />
           <h2 aria-live="polite">{{ card.name }}</h2>
           <p class="details">
             <span>{{ card.time }}</span> · <span>{{ card.calories }}</span> ·
@@ -67,7 +67,7 @@
         @for (match of matches(); track match.id) {
           <li>
             <a [routerLink]="['/food', match.id]">
-              <img [src]="match.image" alt="" width="56" height="56" />
+              <img appQuietPhoto [src]="match.image" alt="" width="56" height="56" />
               <span class="name">{{ match.name }}</span>
               <span class="details">
                 <span>{{ match.time }}</span> · <span>{{ match.calories }}</span>

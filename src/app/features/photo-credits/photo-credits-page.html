@@ -1,0 +1,33 @@
+<header class="page-header">
+  <a class="back" routerLink="/settings" [attr.aria-label]="i18n.translate('matches.back')">
+    <app-icon name="back" />
+  </a>
+  <h1 class="page-title">{{ i18n.translate('credits.title') }}</h1>
+</header>
+
+<div class="content">
+  <h2 class="section-title">{{ i18n.translate('credits.maps') }}</h2>
+  <ul>
+    @for (map of maps; track map.url) {
+      <li>
+        <a lang="en" [href]="map.url" target="_blank" rel="noopener">{{ map.name }}</a>
+      </li>
+    }
+  </ul>
+
+  <h2 class="section-title">{{ i18n.translate('credits.photos') }}</h2>
+  <p class="note">{{ i18n.translate('credits.photosNote') }}</p>
+  <ul>
+    @for (photo of photos(); track photo.id) {
+      <li>
+        <span class="dish">{{ photo.dish }}</span>
+        <a [href]="photo.source" target="_blank" rel="noopener">{{ photo.author }}</a>
+        @if (photo.licenseUrl; as url) {
+          <a lang="en" [href]="url" target="_blank" rel="noopener">{{ photo.license }}</a>
+        } @else {
+          <span lang="en">{{ photo.license }}</span>
+        }
+      </li>
+    }
+  </ul>
+</div>

@@ -32,6 +32,8 @@ export class RouteMap {
     return `${this.i18n.pick(name)}, ${this.i18n.pick(COUNTRY_NAMES[country])}`;
   });
 
+  protected readonly image = computed(() => `maps/${this.route().id}.webp`);
+
   protected readonly line = computed(() =>
     this.route()
       .stops.map(({ x, y }) => `${x},${y}`)

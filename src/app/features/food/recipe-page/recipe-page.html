@@ -4,7 +4,7 @@
       <app-icon name="back" />
     </a>
     @if (recipe(); as recipe) {
-      <img [src]="recipe.image" alt="" width="204" height="204" />
+      <img appQuietPhoto [src]="photo()" alt="" width="1170" height="878" />
       <button
         type="button"
         class="round like"

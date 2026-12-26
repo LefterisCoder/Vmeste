@@ -8,15 +8,17 @@ import { liveResource } from '../../../shared/live-resource/live-resource';
 import { LoadError } from '../../../shared/load-error/load-error';
 import { OfflineNotice } from '../../../shared/offline-notice/offline-notice';
 import { SUPERMARKET_REPOSITORY } from '../../supermarket/data/supermarket-repository';
+import { largeDishPhoto } from '../data/dish-photos';
 import { Recipe } from '../data/recipe';
 import { RECIPES_REPOSITORY } from '../data/recipes-repository';
 import { caloriesIn, caloriesPerPerson } from '../calories';
 import { MAX_SERVINGS, MIN_SERVINGS, scaleAmount } from '../scale-amount';
 import { hasAtHome, RecipeSessions } from '../session/recipe-sessions';
+import { QuietPhoto } from '../../../shared/quiet-photo/quiet-photo';
 
 @Component({
   selector: 'app-recipe-page',
-  imports: [Icon, LoadError, OfflineNotice, RouterLink],
+  imports: [QuietPhoto, Icon, LoadError, OfflineNotice, RouterLink],
   templateUrl: './recipe-page.html',
   styleUrl: './recipe-page.scss',
 })
@@ -42,6 +44,7 @@ export class RecipePage {
   protected readonly recipe = computed(() =>
     this.recipes.value()?.find(({ id }) => id === this.recipeId()),
   );
+  protected readonly photo = computed(() => largeDishPhoto(this.recipeId()));
   protected readonly session = computed(() => this.#sessions.get(this.recipeId()));
   protected readonly liked = computed(
     () => this.recipe()?.likedBy.includes(this.#people.currentPerson()) ?? false,

@@ -3,7 +3,7 @@
   container-type: inline-size;
 }
 
-/* Lets the stretched top row show above the drawing. The page header cuts off the rest. */
+/* Lets the top of the picture show behind the notch. The page header cuts off the rest. */
 :host > svg {
   display: block;
   overflow: visible;
@@ -11,31 +11,21 @@
   aspect-ratio: 390 / 320;
 }
 
-.land {
-  fill: var(--color-land);
-}
-
-.water {
-  fill: var(--color-water);
-}
-
-.hills {
-  fill: none;
-  stroke: var(--color-hills);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .line {
   fill: none;
   stroke: var(--color-surface);
-  stroke-width: 9;
+  stroke-width: 6;
   stroke-linejoin: round;
 }
 
 .line:not([stroke-dasharray]) {
   stroke-linecap: round;
+}
+
+/* Keeps the line apart from streets, rocks and water in any colour. */
+.line--outline {
+  stroke: var(--color-ink);
+  stroke-width: 9;
 }
 
 .line--a {
@@ -44,12 +34,6 @@
 
 .line--b {
   stroke: var(--color-person-b);
-}
-
-/* Drawn under B's part of the line, because amber alone is too pale on the land colour. */
-.line--b-outline {
-  stroke: var(--color-ink);
-  stroke-width: 11.5;
 }
 
 circle {
@@ -61,12 +45,21 @@ circle {
 text {
   fill: var(--color-ink);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: rgb(255 255 255 / 88%);
+  stroke-linejoin: round;
+  stroke-width: 3.5px;
+}
+
+.source {
+  font-size: 9px;
+  font-weight: 500;
 }
 
 /* The drawing shrinks on narrow phones, so the labels grow to stay readable. */
 @container (max-width: 360px) {
-  text {
+  text:not(.source) {
     font-size: 13.5px;
   }
 }
