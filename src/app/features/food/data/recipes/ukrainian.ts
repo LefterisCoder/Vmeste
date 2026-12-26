@@ -368,7 +368,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
       toBuy(INGREDIENTS.breadcrumbs, 40, 'gram'),
       atHome(INGREDIENTS.garlic, 0.5, 'clove'),
       atHome(INGREDIENTS.flour, 2, 'tablespoon'),
-      atHome(INGREDIENTS.vegetableOil, 4, 'tablespoon'),
+      { ...atHome(INGREDIENTS.vegetableOil, 4, 'tablespoon'), eatenShare: 0.4 },
     ],
     steps: [
       step(

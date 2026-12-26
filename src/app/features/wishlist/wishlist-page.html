@@ -41,11 +41,11 @@
     }
     <ul>
       @for (wish of rows(); track wish.id) {
-        <li class="removable" [class.leaving]="deleting().has(wish.id)">
+        <li class="removable" (animate.leave)="leave($event, wish.id)">
           <app-swipe-to-remove
             [text]="i18n.translate('wishlist.delete')"
             [label]="i18n.translate('wishlist.deleteItem', { item: wish.name })"
-            (removed)="delete(wish.id)"
+            (removed)="delete(wish.id, wish.name)"
           >
             <div class="row" [class.bought]="wish.bought">
               <app-person-mark [people]="wish.owners" [label]="wish.ownersLabel" />
@@ -119,6 +119,8 @@
     {{ i18n.translate('wishlist.total') }} <strong>{{ total() }}</strong>
   </p>
 }
+
+<app-undo-bar [message]="removal.message()" (undone)="removal.undo()" />
 
 @if (adding()) {
   <app-wish-sheet (added)="added()" (closed)="adding.set(false)" />

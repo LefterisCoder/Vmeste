@@ -180,18 +180,28 @@ describe('WishlistPage', () => {
     expect(page.element.querySelector('dialog')).toBeNull();
   });
 
-  it('deletes a wish from its row, and keeps it when that fails', async () => {
+  it('deletes a wish from its row, unless that is undone', async () => {
     const page = await PageDriver.open(WishlistPage);
-    const row = () => page.button('Delete Air fryer').closest('li');
-    repository.delete.mockRejectedValueOnce(new Error('offline'));
     await page.click(page.button('Delete Air fryer'));
-    expect(page.text).toContain('That didn’t delete.');
-    expect(row()?.classList).not.toContain('leaving');
+    expect(page.text).toContain('Air fryer removed');
+    expect(page.text).toContain('Still to buy €280');
+    await page.click(page.button('Undo'));
+    expect(page.text).toContain('Still to buy €400');
 
     await page.click(page.button('Delete Air fryer'));
-    expect(repository.delete).toHaveBeenLastCalledWith('air-fryer');
-    expect(page.text).not.toContain('That didn’t delete.');
-    expect(row()?.classList).toContain('leaving');
+    expect(repository.delete).not.toHaveBeenCalled();
+    page.fixture.destroy();
+    expect(repository.delete).toHaveBeenCalledExactlyOnceWith('air-fryer');
+  });
+
+  it('shows the wish again when deleting fails', async () => {
+    repository.delete.mockRejectedValueOnce(new Error('offline'));
+    const page = await PageDriver.open(WishlistPage);
+    await page.click(page.button('Delete Air fryer'));
+    // Deleting something else finishes the first one.
+    await page.click(page.button('Delete Hiking shoes'));
+    expect(page.text).toContain('That didn’t delete.');
+    expect(page.text).toContain('Air fryer For the kitchen');
   });
 
   it('links to the shop', async () => {

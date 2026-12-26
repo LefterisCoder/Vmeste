@@ -24,6 +24,7 @@
       <div class="summary">
         <h1>{{ i18n.pick(recipe.name) }}</h1>
         <p>{{ i18n.duration(recipe.minutes) }}, {{ i18n.pick(recipe.note) }}</p>
+        <p>{{ i18n.translate('recipe.caloriesEach', { calories: caloriesEach() ?? '' }) }}</p>
       </div>
       <div class="servings">
         <button
@@ -63,11 +64,17 @@
                 (change)="setHave(ingredient.id, checkbox.checked)"
               />
               <span class="name">{{ ingredient.label }}</span>
-              <span class="amount">{{ ingredient.amountLabel }}</span>
+              <span class="amount">
+                {{ ingredient.amountLabel }}
+                @if (ingredient.calories) {
+                  <span class="calories">{{ ingredient.calories }}</span>
+                }
+              </span>
             </label>
           </li>
         }
       </ul>
+      <p class="estimate">{{ i18n.translate('recipe.caloriesNote') }}</p>
     </section>
 
     <div class="bottom">

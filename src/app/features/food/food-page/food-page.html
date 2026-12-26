@@ -32,7 +32,7 @@
         <a [routerLink]="card.id">
           <img [src]="card.image" alt="" width="126" height="126" />
           <span class="name">{{ card.name }}</span>
-          <span class="time">{{ card.time }}</span>
+          <span class="time">{{ card.time }} · {{ card.calories }}</span>
         </a>
       </li>
     }

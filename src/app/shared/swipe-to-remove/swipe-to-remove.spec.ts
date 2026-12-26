@@ -80,4 +80,19 @@ describe('SwipeToRemove', () => {
     expect(isOpen()).toBe(false);
     expect(page.text).toContain('removed 0');
   });
+
+  it('keeps the browser from scrolling with a swipe, but not with anything else', () => {
+    const move = (clientX: number, clientY: number) => {
+      const pointer = { bubbles: true, isPrimary: true, pointerId: 1 };
+      row.dispatchEvent(
+        new PointerEvent('pointerdown', { ...pointer, clientX: 300, clientY: 100 }),
+      );
+      row.dispatchEvent(new PointerEvent('pointermove', { ...pointer, clientX, clientY }));
+      const touch = new Event('touchmove', { bubbles: true, cancelable: true });
+      row.dispatchEvent(touch);
+      return touch.defaultPrevented;
+    };
+    expect(move(200, 100)).toBe(true);
+    expect(move(300, 200)).toBe(false);
+  });
 });

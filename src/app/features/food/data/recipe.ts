@@ -10,6 +10,8 @@ export interface Ingredient {
   readonly perPerson: Amount;
   /** Starts ticked, like olive oil. */
   readonly usuallyAtHome: boolean;
+  /** For oil that mostly stays in the pan: how much of it ends up on the plate, from 0 to 1. */
+  readonly eatenShare?: number;
 }
 
 export interface CookingStep {

@@ -1876,7 +1876,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     meat: false,
     ingredients: [
       toBuy(INGREDIENTS.walnuts, 15, 'gram'),
-      toBuy(INGREDIENTS.vegetableOil, 150, 'milliliter'),
+      { ...toBuy(INGREDIENTS.vegetableOil, 150, 'milliliter'), eatenShare: 0.15 },
       atHome(INGREDIENTS.flour, 80, 'gram'),
       atHome(INGREDIENTS.honey, 2, 'tablespoon'),
       atHome(INGREDIENTS.yeast, 0.5, 'teaspoon'),

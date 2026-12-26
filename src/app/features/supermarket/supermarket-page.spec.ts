@@ -47,15 +47,15 @@ describe('SupermarketPage', () => {
       'Drinks',
     ]);
     expect(page.text).toContain('6 left');
-    expect(page.text).toContain('Village sausage For Spetzofai 300 g');
+    expect(page.text).toContain('Village sausage For Spetzofai 300 kcal / 100 g 300 g');
     expect(page.element.querySelector('[aria-label="Added by Olena"]')).not.toBeNull();
   });
 
   it('shows items, units and recipes in the chosen language', async () => {
     await TestBed.inject(I18n).use('el');
     const page = await PageDriver.open(SupermarketPage);
-    expect(page.text).toContain('Χωριάτικο λουκάνικο Για Σπετσοφάι 300 γρ.');
-    expect(page.text).toContain('Γιαούρτι 1 κιλό');
+    expect(page.text).toContain('Χωριάτικο λουκάνικο Για Σπετσοφάι 300 kcal / 100 γρ. 300 γρ.');
+    expect(page.text).toContain('Γιαούρτι 61 kcal / 100 γρ. 1 κιλό');
   });
 
   it('adds what was typed, without spaces around it, and clears the field', async () => {
@@ -139,12 +139,29 @@ describe('SupermarketPage', () => {
   it('removes one item', async () => {
     const page = await PageDriver.open(SupermarketPage);
     await page.click(page.button('Remove Lemons'));
+    expect(page.text).toContain('Lemons removed');
+    expect(page.text).toContain('5 left');
+    expect(repository.remove).not.toHaveBeenCalled();
+    page.fixture.destroy();
     expect(repository.remove).toHaveBeenCalledExactlyOnceWith(['lemons']);
+  });
+
+  it('brings an item back', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    await page.click(page.button('Remove Lemons'));
+    await page.click(page.button('Undo'));
+    expect(page.text).toContain('Lemons');
+    expect(page.text).toContain('6 left');
+    expect(page.text).not.toContain('Lemons removed');
+    page.fixture.destroy();
+    expect(repository.remove).not.toHaveBeenCalled();
   });
 
   it('removes exactly the ticked items', async () => {
     const page = await PageDriver.open(SupermarketPage);
     await page.click(page.button('Remove ticked items'));
+    expect(page.text).toContain('Removed: 2');
+    page.fixture.destroy();
     expect(repository.remove).toHaveBeenCalledWith(['feta', 'coffee']);
   });
 

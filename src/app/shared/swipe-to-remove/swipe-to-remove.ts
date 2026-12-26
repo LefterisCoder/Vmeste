@@ -87,6 +87,14 @@ export class SwipeToRemove {
   constructor() {
     // Before anything in the row sees the click: a swipe must not also tick or press something.
     this.#host.addEventListener('click', (event) => this.#filterClick(event), { capture: true });
+    // Otherwise the browser sees a quick swipe as scrolling too, and takes the next tap, such as on
+    // undo, as a way to stop that and not as a click.
+    const claimSwipe = (event: TouchEvent) => {
+      if (this.#drag?.swiping && event.cancelable) {
+        event.preventDefault();
+      }
+    };
+    this.#host.addEventListener('touchmove', claimSwipe, { passive: false });
 
     const document = inject(DOCUMENT);
     effect((onCleanup) => {

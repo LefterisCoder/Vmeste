@@ -11,6 +11,9 @@ import { LoadError } from '../../shared/load-error/load-error';
 import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
 import { PersonMark } from '../../shared/person-mark/person-mark';
 import { SwipeToRemove } from '../../shared/swipe-to-remove/swipe-to-remove';
+import { UndoBar } from '../../shared/undo/undo-bar';
+import { undoableRemoval } from '../../shared/undo/undoable-removal';
+import { caloriesPer100 } from '../food/calories';
 import { Aisle, ShoppingItem } from './data/shopping-item';
 import { SUPERMARKET_REPOSITORY } from './data/supermarket-repository';
 import { groupByAisle } from './group-by-aisle';
@@ -43,6 +46,7 @@ const MAX_NAME_LENGTH = 80;
     OfflineNotice,
     PersonMark,
     SwipeToRemove,
+    UndoBar,
   ],
   templateUrl: './supermarket-page.html',
   styleUrl: './supermarket-page.scss',
@@ -65,6 +69,13 @@ export class SupermarketPage {
       : null;
   });
   protected readonly saveFailed = signal(false);
+  protected readonly removal = undoableRemoval({
+    remove: (ids) => this.#repository.remove(ids),
+    failed: () => this.saveFailed.set(true),
+  });
+  readonly #shown = computed(() =>
+    (this.items.value() ?? []).filter(({ id }) => !this.removal.hidden().has(id)),
+  );
 
   readonly #model = signal({ name: '' });
   protected readonly form = form(this.#model, (path) => maxLength(path.name, MAX_NAME_LENGTH), {
@@ -84,7 +95,7 @@ export class SupermarketPage {
 
   protected readonly nameField = viewChild.required<ElementRef<HTMLInputElement>>('nameField');
   protected readonly suggestions = computed(() => {
-    const toBuy = (this.items.value() ?? []).filter(({ ticked }) => !ticked);
+    const toBuy = this.#shown().filter(({ ticked }) => !ticked);
     return suggestProducts(this.#model().name, this.i18n.language()).map((product) => ({
       product,
       name: this.i18n.pick(product.name),
@@ -94,7 +105,7 @@ export class SupermarketPage {
   });
 
   protected readonly groups = computed(() =>
-    groupByAisle(this.items.value() ?? []).map(({ aisle, items }) => ({
+    groupByAisle(this.#shown()).map(({ aisle, items }) => ({
       id: aisle ?? 'justAdded',
       name: this.i18n.translate(aisle ? AISLE_NAMES[aisle] : 'supermarket.justAdded'),
       items: items.map((item) => ({
@@ -107,6 +118,7 @@ export class SupermarketPage {
               recipe: this.i18n.pick(item.recipe.name),
             })
           : null,
+        calories: this.#calories(item.name),
         amount: item.amount && this.i18n.amount(item.amount),
         // What is in the basket already keeps its amount.
         more: item.ticked ? undefined : moreOf(item.amount),
@@ -118,11 +130,11 @@ export class SupermarketPage {
       })),
     })),
   );
-  protected readonly left = computed(
-    () => this.items.value()?.filter(({ ticked }) => !ticked).length ?? 0,
-  );
+  protected readonly left = computed(() => this.#shown().filter(({ ticked }) => !ticked).length);
   protected readonly tickedIds = computed(() =>
-    (this.items.value() ?? []).filter(({ ticked }) => ticked).map(({ id }) => id),
+    this.#shown()
+      .filter(({ ticked }) => ticked)
+      .map(({ id }) => id),
   );
 
   protected async addProduct({ name, aisle }: Product): Promise<void> {
@@ -144,12 +156,30 @@ export class SupermarketPage {
     await this.#save(() => this.#repository.setAmount(id, amount));
   }
 
-  protected async remove(id: string): Promise<void> {
-    await this.#save(() => this.#repository.remove([id]));
+  protected remove(id: string, name: string): void {
+    this.removal.start([id], this.i18n.translate('common.removed', { name }));
   }
 
-  protected async removeTicked(): Promise<void> {
-    await this.#save(() => this.#repository.remove(this.tickedIds()));
+  protected removeTicked(): void {
+    const ids = this.tickedIds();
+    const count = this.i18n.number(ids.length);
+    this.removal.start(ids, this.i18n.translate('supermarket.removedTicked', { count }));
+  }
+
+  /** As on a label, so that products are easy to compare. Null when we don't know the product. */
+  #calories(name: ShoppingItem['name']): string | null {
+    const product = typeof name === 'string' ? findProduct(name)?.name.en : name.en;
+    const density = product === undefined ? null : caloriesPer100(product);
+    return (
+      density &&
+      this.i18n.translate('supermarket.calories', {
+        calories: this.i18n.translate('food.calories', {
+          count: this.i18n.number(density.calories),
+        }),
+        // Stays on one line.
+        amount: this.i18n.measure(100, density.per).replace(' ', '\u00a0'),
+      })
+    );
   }
 
   async #save(change: () => Promise<void>): Promise<boolean> {

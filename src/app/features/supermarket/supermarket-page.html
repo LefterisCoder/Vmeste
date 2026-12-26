@@ -77,7 +77,7 @@
               <app-swipe-to-remove
                 [text]="i18n.translate('supermarket.remove')"
                 [label]="i18n.translate('supermarket.removeItem', { name: item.name })"
-                (removed)="remove(item.id)"
+                (removed)="remove(item.id, item.name)"
               >
                 <div class="row" [class.ticked]="item.ticked">
                   <label>
@@ -97,8 +97,15 @@
                         }}</span>
                       }
                     </span>
-                    @if (item.recipe) {
-                      <span class="recipe">{{ item.recipe }}</span>
+                    @if (item.recipe || item.calories) {
+                      <span class="details">
+                        @if (item.recipe) {
+                          <span>{{ item.recipe }}</span>
+                        }
+                        @if (item.calories) {
+                          <span>{{ item.calories }}</span>
+                        }
+                      </span>
                     }
                   </label>
                   <div class="quantity">
@@ -146,3 +153,5 @@
     </div>
   }
 </div>
+
+<app-undo-bar [message]="removal.message()" (undone)="removal.undo()" />

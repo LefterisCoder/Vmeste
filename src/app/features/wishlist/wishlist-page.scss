@@ -1,6 +1,8 @@
 :host {
   --page-tint: var(--color-wishlist);
   --mark-size: 1.375rem;
+  /* Leaves the total in view. */
+  --undo-offset: 3.5rem;
 
   display: flex;
   flex: 1;
@@ -190,6 +192,10 @@ app-person-mark {
 
 /* In landscape the list needs the height more than the total does. */
 @media (max-height: 480px) {
+  :host {
+    --undo-offset: 0rem;
+  }
+
   .total {
     position: static;
   }

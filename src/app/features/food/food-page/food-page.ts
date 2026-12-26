@@ -7,6 +7,7 @@ import { liveResource } from '../../../shared/live-resource/live-resource';
 import { LoadError } from '../../../shared/load-error/load-error';
 import { OfflineNotice } from '../../../shared/offline-notice/offline-notice';
 import { Recipe } from '../data/recipe';
+import { caloriesPerPerson } from '../calories';
 import { RECIPES_REPOSITORY } from '../data/recipes-repository';
 import { filterRecipes, RecipeFilter } from '../filter-recipes';
 
@@ -40,11 +41,14 @@ export class FoodPage {
 
   protected readonly cards = computed(() =>
     filterRecipes(this.recipes.value() ?? [], this.#model().query, this.filter()).map(
-      ({ id, name, image, minutes }) => ({
+      ({ id, name, image, minutes, ingredients }) => ({
         id,
         image,
         name: this.i18n.pick(name),
         time: this.#shortTime(minutes),
+        calories: this.i18n.translate('food.calories', {
+          count: this.i18n.number(caloriesPerPerson({ ingredients })),
+        }),
       }),
     ),
   );

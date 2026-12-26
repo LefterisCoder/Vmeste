@@ -10,6 +10,7 @@ import { OfflineNotice } from '../../../shared/offline-notice/offline-notice';
 import { SUPERMARKET_REPOSITORY } from '../../supermarket/data/supermarket-repository';
 import { Recipe } from '../data/recipe';
 import { RECIPES_REPOSITORY } from '../data/recipes-repository';
+import { caloriesIn, caloriesPerPerson } from '../calories';
 import { MAX_SERVINGS, MIN_SERVINGS, scaleAmount } from '../scale-amount';
 import { RecipeSessions } from '../session/recipe-sessions';
 
@@ -56,9 +57,14 @@ export class RecipePage {
         amount,
         label: this.i18n.pick(ingredient.name),
         amountLabel: this.i18n.amount(amount),
+        calories: this.#calories(Math.round(caloriesIn(ingredient, amount))),
         have: have?.includes(ingredient.id) ?? ingredient.usuallyAtHome,
       };
     });
+  });
+  protected readonly caloriesEach = computed(() => {
+    const recipe = this.recipe();
+    return recipe && this.#calories(caloriesPerPerson(recipe));
   });
   protected readonly missing = computed(() => this.ingredients().filter(({ have }) => !have));
 
@@ -101,6 +107,13 @@ export class RecipePage {
     if (await this.#save(() => this.#supermarket.addForRecipe({ recipeId: id, name }, missing))) {
       this.#added.set(true);
     }
+  }
+
+  /** Null for spices and the like. */
+  #calories(count: number): string | null {
+    return count > 0
+      ? this.i18n.translate('food.calories', { count: this.i18n.number(count) })
+      : null;
   }
 
   async #save(change: () => Promise<void>): Promise<boolean> {

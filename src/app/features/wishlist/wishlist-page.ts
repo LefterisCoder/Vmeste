@@ -1,4 +1,12 @@
-import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
+import {
+  AnimationCallbackEvent,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { I18n } from '../../core/i18n/i18n';
 import { People, PersonId } from '../../core/people/people';
 import { Connectivity } from '../../shared/connectivity/connectivity';
@@ -10,6 +18,8 @@ import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
 import { PersonMark } from '../../shared/person-mark/person-mark';
 import { WishSheet } from './wish-sheet/wish-sheet';
 import { SwipeToRemove } from '../../shared/swipe-to-remove/swipe-to-remove';
+import { UndoBar } from '../../shared/undo/undo-bar';
+import { undoableRemoval } from '../../shared/undo/undoable-removal';
 import { Wish, WishOwner } from './data/wish';
 import { WISHLIST_REPOSITORY } from './data/wishlist-repository';
 import { shopOf } from './parse-link';
@@ -23,7 +33,7 @@ const OWNERS: Readonly<Record<WishOwner, readonly PersonId[]>> = {
 
 @Component({
   selector: 'app-wishlist-page',
-  imports: [Icon, LoadError, OfflineNotice, PersonMark, SwipeToRemove, WishSheet],
+  imports: [Icon, LoadError, OfflineNotice, PersonMark, SwipeToRemove, UndoBar, WishSheet],
   templateUrl: './wishlist-page.html',
   styleUrl: './wishlist-page.scss',
 })
@@ -45,10 +55,12 @@ export class WishlistPage {
   protected readonly adding = signal(false);
   /** The wish as it was when its sheet opened, so a reload doesn't reset what is being typed. */
   protected readonly editing = signal<Wish | null>(null);
-  /** Shown while the row that was swiped away folds up. */
-  protected readonly deleting = signal<ReadonlySet<string>>(new Set());
   protected readonly saveFailed = signal(false);
   protected readonly deleteFailed = signal(false);
+  protected readonly removal = undoableRemoval({
+    remove: async ([id]) => this.#repository.delete(id),
+    failed: () => this.deleteFailed.set(true),
+  });
 
   protected readonly filters = computed(() => [
     { id: 'all' as const, name: this.i18n.translate('wishlist.all') },
@@ -56,7 +68,11 @@ export class WishlistPage {
     ...this.#people.profiles().map(({ id, displayName }) => ({ id, name: displayName })),
   ]);
 
-  readonly #shown = computed(() => filterWishes(this.wishes.value() ?? [], this.filter()));
+  readonly #shown = computed(() =>
+    filterWishes(this.wishes.value() ?? [], this.filter()).filter(
+      ({ id }) => !this.removal.hidden().has(id),
+    ),
+  );
   protected readonly total = computed(() => this.i18n.euros(centsToBuy(this.#shown())));
   protected readonly rows = computed(() =>
     this.#shown().map((wish) => ({
@@ -91,15 +107,19 @@ export class WishlistPage {
     }
   }
 
-  protected async delete(id: string): Promise<void> {
+  protected delete(id: string, name: string): void {
     this.deleteFailed.set(false);
-    this.deleting.update((ids) => new Set(ids).add(id));
-    try {
-      await this.#repository.delete(id);
-    } catch {
-      this.deleteFailed.set(true);
-      this.deleting.update((ids) => new Set([...ids].filter((other) => other !== id)));
+    this.removal.start([id], this.i18n.translate('common.removed', { name }));
+  }
+
+  /** Only a deleted row folds up. Rows that a filter leaves out just go. */
+  protected leave({ target, animationComplete }: AnimationCallbackEvent, id: string): void {
+    if (!this.removal.hidden().has(id)) {
+      animationComplete();
+      return;
     }
+    target.addEventListener('animationend', () => animationComplete(), { once: true });
+    target.classList.add('leaving');
   }
 
   /** Shows every wish, so the new one is always in view. */
