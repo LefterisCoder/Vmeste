@@ -1,4 +1,4 @@
-import { RecipeSource, ShoppingItem } from './shopping-item';
+import { BoughtProduct, RecipeSource, ShoppingItem } from './shopping-item';
 
 const spetzofai = (ingredientId: string): RecipeSource => ({
   recipeId: 'spetzofai',
@@ -80,4 +80,16 @@ export const SAMPLE_SHOPPING_ITEMS: readonly ShoppingItem[] = [
     recipe: null,
     ticked: true,
   },
+];
+
+/** Coffee and feta are on the list already. */
+export const SAMPLE_OFTEN_BOUGHT: readonly BoughtProduct[] = [
+  { name: { el: 'Γάλα', en: 'Milk', ru: 'Молоко' }, aisle: 'dairy' },
+  { name: { el: 'Ψωμί', en: 'Bread', ru: 'Хлеб' }, aisle: 'bakery' },
+  { name: { el: 'Αυγά', en: 'Eggs', ru: 'Яйца' }, aisle: 'dairy' },
+  { name: { el: 'Μπανάνες', en: 'Bananas', ru: 'Бананы' }, aisle: 'vegetables' },
+  { name: { el: 'Καφές', en: 'Coffee', ru: 'Кофе' }, aisle: 'drinks' },
+  { name: { el: 'Φέτα', en: 'Feta', ru: 'Фета' }, aisle: 'dairy' },
+  { name: { el: 'Χαρτί υγείας', en: 'Toilet paper', ru: 'Туалетная бумага' }, aisle: 'household' },
+  { name: { el: 'Ντομάτες', en: 'Tomatoes', ru: 'Помидоры' }, aisle: 'vegetables' },
 ];

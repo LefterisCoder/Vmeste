@@ -4,9 +4,15 @@ import { newId } from '../../../core/ids/new-id';
 import { Listeners } from '../../../core/listeners/listeners';
 import { mockLatency } from '../../../core/mock/mock-support';
 import { People } from '../../../core/people/people';
-import { SAMPLE_SHOPPING_ITEMS } from './sample-shopping-items';
+import { SAMPLE_OFTEN_BOUGHT, SAMPLE_SHOPPING_ITEMS } from './sample-shopping-items';
 import { applyChange, ShoppingChange } from './shopping-change';
-import { Aisle, RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
+import {
+  Aisle,
+  BoughtProduct,
+  RecipeIngredient,
+  RecipeSource,
+  ShoppingItem,
+} from './shopping-item';
 import type { SupermarketRepository } from './supermarket-repository';
 
 /** Keeps the sample list in memory. Changes are lost when the page is reloaded. */
@@ -54,6 +60,15 @@ export class MockSupermarketRepository implements SupermarketRepository {
 
   async remove(ids: readonly string[]): Promise<void> {
     this.#change({ kind: 'remove', ids });
+  }
+
+  async loadOftenBought(): Promise<readonly BoughtProduct[]> {
+    await this.#ready;
+    return SAMPLE_OFTEN_BOUGHT;
+  }
+
+  savedOftenBought(): undefined {
+    return undefined;
   }
 
   onChange(listener: () => void): () => void {

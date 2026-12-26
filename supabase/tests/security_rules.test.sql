@@ -6,7 +6,7 @@ set search_path = public, extensions;
 select no_plan();
 
 -- Made-up accounts. Remove existing profiles only inside this transaction.
-delete from public.recipe_likes; delete from public.wishes; delete from public.shopping_items;
+delete from public.purchases; delete from public.recipe_likes; delete from public.wishes; delete from public.shopping_items;
 delete from public.daily_steps; delete from public.profiles;
 delete from realtime.messages;
 insert into auth.users (id, email) values
@@ -172,6 +172,39 @@ select throws_ok($$ insert into shopping_items (name, added_by) values ('"X"', '
   'B cannot add an item as A');
 select isnt_empty($$ delete from shopping_items where ticked returning id $$, 'B removes ticked items');
 
+-- Buy again ---------------------------------------------------------------------------------
+reset role;
+delete from purchases; delete from shopping_items;
+select pg_temp.sign_in('a');
+insert into shopping_items (id, name, aisle) values
+  ('00000000-0000-4000-8000-0000000000f1', '{"el":"Γάλα","en":"Milk","ru":"Молоко"}', 'dairy'),
+  ('00000000-0000-4000-8000-0000000000f2', '" milk "', null),
+  ('00000000-0000-4000-8000-0000000000f3', '"Candles"', null);
+select is_empty($$ select * from often_bought $$, 'nothing is bought before it is ticked');
+update shopping_items set ticked = true;
+update shopping_items set ticked = true;
+select pg_temp.sign_in('b');
+select results_eq($$ select name, aisle, times from often_bought order by aisle $$,
+  $$ values ('{"el":"Γάλα","en":"Milk","ru":"Молоко"}'::jsonb, 'dairy', 1::bigint),
+            ('"Candles"'::jsonb, null, 1::bigint) $$,
+  'B sees what was bought, the same product once per day');
+update shopping_items set ticked = false where name = '"Candles"';
+delete from shopping_items;
+select results_eq($$ select name ->> 'en' from often_bought $$, $$ values ('Milk') $$,
+  'unticked is forgotten, removed from the list is not');
+select throws_ok($$ insert into purchases (item_id, name) values (gen_random_uuid(), '"X"') $$,
+  '42501', null, 'nobody adds purchases by hand');
+select throws_ok($$ update purchases set name = '"X"' $$, '42501', null, 'or changes them');
+select throws_ok($$ delete from purchases $$, '42501', null, 'or deletes them');
+reset role;
+insert into purchases (item_id, name, bought_at) values
+  (gen_random_uuid(), '{"el":"Γ","en":"Milk","ru":"М"}', now() - interval '7 days'),
+  (gen_random_uuid(), '"Sun cream"', now() - interval '200 days');
+select pg_temp.sign_in('a');
+select results_eq($$ select name ->> 'el', times from often_bought $$, $$ values ('Γάλα', 2::bigint) $$,
+  'counts days, uses the latest name and leaves out what is long ago');
+select pg_temp.sign_in('b');
+
 -- Likes and profiles ------------------------------------------------------------------------
 select lives_ok($$ insert into recipe_likes (recipe_id) values ('soup') $$, 'B likes a recipe');
 select throws_ok($$ insert into recipe_likes (person, recipe_id) values ('a', 'soup') $$, '42501', null,
@@ -184,7 +217,8 @@ select throws_ok($$ update profiles set person = 'b' $$, '42501', null, 'nobody 
 select pg_temp.sign_in('c');
 select is((select count(*) from profiles) + (select count(*) from daily_steps)
   + (select count(*) from shopping_items) + (select count(*) from wishes)
-  + (select count(*) from recipe_likes) + (select count(*) from steps_connections), 0::bigint,
+  + (select count(*) from recipe_likes) + (select count(*) from purchases)
+  + (select count(*) from often_bought) + (select count(*) from steps_connections), 0::bigint,
   'a stranger sees nothing');
 select throws_ok($$ insert into shopping_items (name) values ('"Spam"') $$, null, null, 'a stranger adds nothing');
 select throws_ok($$ insert into wishes (name, owner) values ('Spam', 'a') $$, null, null, 'not even a wish');

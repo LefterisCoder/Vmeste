@@ -4,24 +4,30 @@ import { PageDriver } from '../../../testing/page-driver';
 import { I18n } from '../../core/i18n/i18n';
 import { provideI18n } from '../../core/i18n/provide-i18n';
 import { SAMPLE_SHOPPING_ITEMS } from './data/sample-shopping-items';
-import { ShoppingItem } from './data/shopping-item';
+import { BoughtProduct, ShoppingItem } from './data/shopping-item';
 import { SUPERMARKET_REPOSITORY, SupermarketRepository } from './data/supermarket-repository';
 import { SupermarketPage } from './supermarket-page';
 
 class FakeRepository implements SupermarketRepository {
   items: readonly ShoppingItem[] = SAMPLE_SHOPPING_ITEMS;
-  notify: () => void = () => undefined;
+  readonly #listeners = new Set<() => void>();
   readonly load = vi.fn(async (): Promise<readonly ShoppingItem[]> => this.items);
   readonly waiting = signal(0);
   readonly saved = (): readonly ShoppingItem[] | undefined => undefined;
+  oftenBought: readonly BoughtProduct[] = [];
+  readonly loadOftenBought = vi.fn(async (): Promise<readonly BoughtProduct[]> => this.oftenBought);
+  readonly savedOftenBought = (): undefined => undefined;
   readonly add = vi.fn(async () => undefined);
   readonly addForRecipe = vi.fn(async () => undefined);
   readonly setTicked = vi.fn(async () => undefined);
   readonly setAmount = vi.fn(async () => undefined);
   readonly remove = vi.fn(async () => undefined);
   onChange(listener: () => void): () => void {
-    this.notify = listener;
-    return () => undefined;
+    this.#listeners.add(listener);
+    return () => this.#listeners.delete(listener);
+  }
+  notify(): void {
+    this.#listeners.forEach((listener) => listener());
   }
 }
 
@@ -96,6 +102,36 @@ describe('SupermarketPage', () => {
     await page.type('Add an item', 'village');
     expect(page.button('Village sausage').disabled).toBe(true);
     expect(page.button('Village sausage').textContent).toContain('On the list');
+  });
+
+  it('offers what is bought often, but not what is on the list', async () => {
+    const eggs = { el: 'Αυγά', en: 'Eggs', ru: 'Яйца' };
+    repository.oftenBought = [
+      { name: 'feta', aisle: null },
+      { name: eggs, aisle: 'dairy' },
+      { name: 'Candles', aisle: null },
+    ];
+    const page = await PageDriver.open(SupermarketPage);
+    const offers = () =>
+      [...page.element.querySelectorAll('.buy-again li')].map((li) => li.textContent.trim());
+    expect(offers()).toEqual(['Eggs', 'Candles']);
+    await page.click(page.button('Eggs'));
+    expect(repository.add).toHaveBeenLastCalledWith(eggs, 'dairy');
+    await page.click(page.button('Candles'));
+    expect(repository.add).toHaveBeenLastCalledWith('Candles', undefined);
+
+    repository.items = [...repository.items, { ...repository.items[0], id: 'e', name: eggs }];
+    repository.notify();
+    await page.settle();
+    expect(offers()).toEqual(['Candles']);
+  });
+
+  it('works without knowing what is bought often', async () => {
+    repository.loadOftenBought.mockRejectedValue(new Error('offline'));
+    const page = await PageDriver.open(SupermarketPage);
+    expect(page.text).toContain('6 left');
+    expect(page.text).not.toContain('Buy again');
+    expect(page.text).not.toContain('couldn’t');
   });
 
   it('ignores an empty item', async () => {

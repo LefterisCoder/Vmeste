@@ -34,6 +34,9 @@ export interface RecipeIngredient {
   readonly aisle: Aisle;
 }
 
+/** Something that was bought before and can be put on the list again. */
+export type BoughtProduct = Pick<ShoppingItem, 'name' | 'aisle'>;
+
 export interface ShoppingItem {
   readonly id: string;
   /** Typed items are plain text. Ingredients from a recipe come in every language. */

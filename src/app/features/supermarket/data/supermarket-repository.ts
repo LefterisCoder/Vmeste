@@ -3,7 +3,13 @@ import { Amount } from '../../../core/amounts/amount';
 import { Backend } from '../../../core/backend/backend';
 import { MockSupermarketRepository } from './mock-supermarket-repository';
 import { SupabaseSupermarketRepository } from './supabase-supermarket-repository';
-import { Aisle, RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
+import {
+  Aisle,
+  BoughtProduct,
+  RecipeIngredient,
+  RecipeSource,
+  ShoppingItem,
+} from './shopping-item';
 
 /**
  * Changes resolve as soon as they are stored on the phone. Sending them to the other phone is
@@ -32,6 +38,9 @@ export interface SupermarketRepository {
    * even when the change is only sent later.
    */
   remove(ids: readonly string[]): Promise<void>;
+  /** What was bought in the last months, on the most days first. */
+  loadOftenBought(): Promise<readonly BoughtProduct[]>;
+  savedOftenBought(): readonly BoughtProduct[] | undefined;
   /** Calls `listener` after any change, from either phone. Returns a function that stops it. */
   onChange(listener: () => void): () => void;
 }

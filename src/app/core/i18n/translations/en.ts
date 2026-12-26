@@ -119,6 +119,7 @@ export const en = {
   'supermarket.removeItem': 'Remove {{ name }}',
   'supermarket.more': 'More: {{ name }}',
   'supermarket.less': 'Less: {{ name }}',
+  'supermarket.buyAgain': 'Buy again',
   'supermarket.calories': '{{ calories }} / {{ amount }}',
   'supermarket.removedTicked': 'Removed: {{ count }}',
   'supermarket.removeTicked': 'Remove ticked items',

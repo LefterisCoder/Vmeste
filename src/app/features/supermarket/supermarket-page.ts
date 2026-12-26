@@ -14,8 +14,9 @@ import { SwipeToRemove } from '../../shared/swipe-to-remove/swipe-to-remove';
 import { UndoBar } from '../../shared/undo/undo-bar';
 import { undoableRemoval } from '../../shared/undo/undoable-removal';
 import { caloriesPer100 } from '../food/calories';
-import { Aisle, ShoppingItem } from './data/shopping-item';
+import { Aisle, BoughtProduct, ShoppingItem } from './data/shopping-item';
 import { SUPERMARKET_REPOSITORY } from './data/supermarket-repository';
+import { buyAgain, productKey } from './buy-again';
 import { groupByAisle } from './group-by-aisle';
 import { lessOf, moreOf } from './change-amount';
 import { findProduct, Product, suggestProducts } from './products';
@@ -62,6 +63,24 @@ export class SupermarketPage {
     saved: () => this.#repository.saved(),
     onChange: (listener) => this.#repository.onChange(listener),
   });
+  readonly #oftenBought = liveResource<readonly BoughtProduct[], 'list'>({
+    key: () => 'list',
+    load: () => this.#repository.loadOftenBought(),
+    saved: () => this.#repository.savedOftenBought(),
+    onChange: (listener) => this.#repository.onChange(listener),
+  });
+  protected readonly buyAgain = computed(() => {
+    const items = this.items.value();
+    // Without the list we don't know what to leave out. An extra like this needs no error.
+    return items
+      ? buyAgain(this.#oftenBought.value() ?? [], items).map((product) => ({
+          product,
+          key: productKey(product.name),
+          name: this.i18n.pick(product.name),
+        }))
+      : [];
+  });
+  protected readonly buyAgainList = viewChild<ElementRef<HTMLElement>>('buyAgainList');
   protected readonly waiting = computed(() => {
     const count = this.#repository.waiting();
     return count > 0
@@ -143,6 +162,12 @@ export class SupermarketPage {
     if (await this.#save(() => this.#repository.add(name, aisle))) {
       this.form().reset({ name: '' });
     }
+  }
+
+  protected async addAgain({ name, aisle }: BoughtProduct): Promise<void> {
+    // The pressed button disappears, so keep a keyboard or screen reader in the same place.
+    this.buyAgainList()?.nativeElement.focus({ preventScroll: true });
+    await this.#save(() => this.#repository.add(name, aisle ?? undefined));
   }
 
   protected async tick(id: string, checkbox: HTMLInputElement): Promise<void> {

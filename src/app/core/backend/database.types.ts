@@ -65,6 +65,28 @@ export type Database = {
         };
         Relationships: [];
       };
+      purchases: {
+        Row: {
+          aisle: string | null;
+          bought_at: string;
+          item_id: string;
+          name: NonNullable<Json>;
+        };
+        ComputedFields: never;
+        Insert: {
+          aisle?: string | null;
+          bought_at?: string;
+          item_id: string;
+          name: NonNullable<Json>;
+        };
+        Update: {
+          aisle?: string | null;
+          bought_at?: string;
+          item_id?: string;
+          name?: NonNullable<Json>;
+        };
+        Relationships: [];
+      };
       recipe_likes: {
         Row: {
           person: string;
@@ -211,6 +233,16 @@ export type Database = {
       };
     };
     Views: {
+      often_bought: {
+        Row: {
+          aisle: string | null;
+          last_bought_at: string | null;
+          name: Json | null;
+          times: number;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
       steps_connections: {
         Row: {
           last_sent_at: string | null;
@@ -225,8 +257,8 @@ export type Database = {
         Args: { ingredients: Json; recipe: string; title: Json };
         Returns: undefined;
       };
-      create_steps_code: { Args: Record<PropertyKey, never>; Returns: string };
       correct_steps: { Args: { day: string; steps: number }; Returns: undefined };
+      create_steps_code: { Args: Record<PropertyKey, never>; Returns: string };
       record_steps: { Args: { code: string; days: Json }; Returns: string };
     };
     Enums: {

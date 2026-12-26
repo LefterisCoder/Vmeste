@@ -120,6 +120,7 @@ export const el: Translations = {
   'supermarket.removeItem': 'Αφαίρεση: {{ name }}',
   'supermarket.more': 'Περισσότερο: {{ name }}',
   'supermarket.less': 'Λιγότερο: {{ name }}',
+  'supermarket.buyAgain': 'Ξανά στη λίστα',
   'supermarket.calories': '{{ calories }} / {{ amount }}',
   'supermarket.removedTicked': 'Αφαιρέθηκαν: {{ count }}',
   'supermarket.removeTicked': 'Αφαίρεση τσεκαρισμένων',

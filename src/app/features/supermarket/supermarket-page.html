@@ -68,6 +68,21 @@
     @if (items.failed()) {
       <app-load-error message="supermarket.stale" (retry)="items.retry()" />
     }
+    @if (buyAgain().length > 0) {
+      <section class="buy-again" aria-labelledby="buy-again">
+        <h2 id="buy-again">{{ i18n.translate('supermarket.buyAgain') }}</h2>
+        <ul #buyAgainList tabindex="-1">
+          @for (offer of buyAgain(); track offer.key) {
+            <li>
+              <button type="button" (click)="addAgain(offer.product)">
+                <app-icon name="add" />
+                <span>{{ offer.name }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+    }
     @for (group of groups(); track group.id) {
       <section [attr.aria-labelledby]="'aisle-' + group.id">
         <h2 [id]="'aisle-' + group.id">{{ group.name }}</h2>

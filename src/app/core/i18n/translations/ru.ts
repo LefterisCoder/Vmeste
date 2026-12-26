@@ -120,6 +120,7 @@ export const ru: Translations = {
   'supermarket.removeItem': 'Убрать: {{ name }}',
   'supermarket.more': 'Больше: {{ name }}',
   'supermarket.less': 'Меньше: {{ name }}',
+  'supermarket.buyAgain': 'Купить снова',
   'supermarket.calories': '{{ calories }} / {{ amount }}',
   'supermarket.removedTicked': 'Убрано: {{ count }}',
   'supermarket.removeTicked': 'Убрать отмеченное',

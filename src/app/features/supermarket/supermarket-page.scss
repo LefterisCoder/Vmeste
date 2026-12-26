@@ -144,6 +144,50 @@ ul {
   list-style: none;
 }
 
+/* One line that scrolls sideways, so that the list below stays where it is. */
+.buy-again {
+  ul {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: calc(-1 * var(--space-page));
+    padding: 0.25rem var(--space-page) 0.5rem;
+    overflow-x: auto;
+    outline: none;
+    scroll-padding-inline: var(--space-page);
+    scrollbar-width: none;
+  }
+
+  li {
+    flex-shrink: 0;
+  }
+
+  button {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+    max-width: 14rem;
+    min-height: var(--touch-target);
+    padding: 0 1rem 0 0.75rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-selected);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  app-icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
 .row {
   display: flex;
   gap: 0.5rem;

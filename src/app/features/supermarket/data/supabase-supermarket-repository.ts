@@ -7,7 +7,13 @@ import { newId } from '../../../core/ids/new-id';
 import { SavedData } from '../../../core/offline/saved-data';
 import { People, PersonId } from '../../../core/people/people';
 import { applyChange, ShoppingChange } from './shopping-change';
-import { Aisle, RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
+import {
+  Aisle,
+  BoughtProduct,
+  RecipeIngredient,
+  RecipeSource,
+  ShoppingItem,
+} from './shopping-item';
 import type { SupermarketRepository } from './supermarket-repository';
 
 /** What the checks in the database guarantee beyond the generated types. */
@@ -25,6 +31,9 @@ interface WaitingChange {
 }
 
 const LIST = 'shopping-items';
+const OFTEN_BOUGHT = 'often-bought';
+/** More than are shown, because most are often on the list already. */
+const MAX_OFTEN_BOUGHT = 40;
 const WAITING = 'shopping-changes';
 
 /**
@@ -95,6 +104,23 @@ export class SupabaseSupermarketRepository implements SupermarketRepository {
 
   async remove(ids: readonly string[]): Promise<void> {
     this.#change({ kind: 'remove', ids });
+  }
+
+  async loadOftenBought(): Promise<readonly BoughtProduct[]> {
+    const { data } = await this.#backend.client
+      .from('often_bought')
+      .select('name, aisle')
+      .order('times', { ascending: false })
+      .order('last_bought_at', { ascending: false })
+      .limit(MAX_OFTEN_BOUGHT)
+      .overrideTypes<Pick<CheckedColumns, 'name' | 'aisle'>[]>()
+      .throwOnError();
+    this.#saved.write(OFTEN_BOUGHT, data);
+    return data;
+  }
+
+  savedOftenBought(): readonly BoughtProduct[] | undefined {
+    return this.#saved.read<readonly BoughtProduct[]>(OFTEN_BOUGHT);
   }
 
   onChange(listener: () => void): () => void {

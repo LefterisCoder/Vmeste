@@ -129,6 +129,15 @@ describe('SupabaseSupermarketRepository', () => {
     expect(changesSent()).toMatchObject([{ body: { name, aisle: 'dairy' } }]);
   });
 
+  it('keeps what is bought often for when there is no signal', async () => {
+    rows = [{ name: SOUP, aisle: 'cupboard' }];
+    let repository = await open();
+    expect(await repository.loadOftenBought()).toEqual(rows);
+    expect(requests.at(-1)?.path).toContain('order=times.desc,last_bought_at.desc');
+    repository = await open();
+    expect(repository.savedOftenBought()).toEqual(rows);
+  });
+
   it('sends a new amount', async () => {
     const repository = await open();
     await repository.setAmount('milk', { value: 2, unit: 'liter' });
