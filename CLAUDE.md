@@ -23,7 +23,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - Never stage, commit or push. The owner makes every git commit.
 - Never put secrets or personal data in the code. The repository is public. Only the project address and publishable key belong in `environment.live.ts`.
 - Ask before adding a dependency that is not in the brief.
-- Work on one phase at a time, then stop and summarise. Phases 1 to 4 are built. Phase 5 needs approval.
+- Work on one phase at a time, then stop and summarise. Phases 1 to 5 are built. Phase 6 needs approval.
 - A phase is done when lint, unit tests and the production build pass and its screens are checked in a browser at 390x844 in Greek, English and Russian. The app is mostly used on iPhones, so also check 320 px wide, landscape, touch, and the notch and home bar areas. Say clearly what could not be checked.
 - Match the design screens closely, but don't copy the prototype code.
 
@@ -61,3 +61,4 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - After a schema change, generate `core/backend/database.types.ts` again.
 - `Account` decides whether the screens open. An account without a row in `profiles` has no access.
 - Face ID is a passkey (`FaceId`). It shows only when the phone supports it and passkeys are on in the Supabase dashboard. Passkeys belong to one web address, so set the relying party to the final one and keep it.
+- Steps arrive through the Edge Function `supabase/functions/steps`, which only passes them to `record_steps()`. Keep the rules in that database function, where they are tested. `docs/steps-shortcut.md` explains the Shortcut.

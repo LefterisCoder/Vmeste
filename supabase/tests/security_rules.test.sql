@@ -8,6 +8,7 @@ select no_plan();
 -- Made-up accounts. Remove existing profiles only inside this transaction.
 delete from public.recipe_likes; delete from public.wishes; delete from public.shopping_items;
 delete from public.daily_steps; delete from public.profiles;
+delete from realtime.messages;
 insert into auth.users (id, email) values
   ('00000000-0000-4000-8000-00000000000a', 'a@rules.test'),
   ('00000000-0000-4000-8000-00000000000b', 'b@rules.test'),

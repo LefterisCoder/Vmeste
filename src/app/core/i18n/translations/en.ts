@@ -177,8 +177,35 @@ export const en = {
   'settings.statusLoading': 'Checking both iPhones',
   'settings.statusError': 'We couldn’t check the iPhones.',
   'settings.setUp': 'Set up on this iPhone',
-  'settings.setUpSoon':
-    'Setup isn’t ready yet. The steps to follow will be here once the app can receive steps from your iPhone. Until then, you can type today’s steps on the Steps screen.',
+
+  'setUp.intro':
+    'Your iPhone sends its steps to Vmeste with an app from Apple called Shortcuts. You set it up once.',
+  'setUp.codeTitle': 'Create a private code',
+  'setUp.codeText': 'It tells Vmeste that the steps are yours.',
+  'setUp.createCode': 'Create my code',
+  'setUp.replaceNote':
+    'Your steps are already being sent. If you make a new code, the old one stops working and you have to paste the new one into the Shortcut.',
+  'setUp.replaceCode': 'Replace my code',
+  'setUp.codeNote':
+    'Copy it now. You can’t see it again later, but you can always make a new one. Don’t share it.',
+  'setUp.copy': 'Copy code',
+  'setUp.copied': 'Copied',
+  'setUp.copyFailed': 'Copying didn’t work. Press and hold the code to copy it.',
+  'setUp.codeFailed': 'We couldn’t make a code. Check your connection and try again.',
+  'setUp.shortcutTitle': 'Add the Shortcut',
+  'setUp.shortcutText': 'When it asks for your code, paste it.',
+  'setUp.getShortcut': 'Get the Shortcut',
+  'setUp.shortcutMissing': 'The Shortcut has no link yet. It will be here once it’s shared.',
+  'setUp.runTitle': 'Run it once',
+  'setUp.runText':
+    'Open Shortcuts and tap “Vmeste steps”. Allow it to read your steps and to send them, always. Then come back here.',
+  'setUp.waiting': 'Waiting for your steps…',
+  'setUp.works': 'It works! Your steps have arrived.',
+  'setUp.automationTitle': 'Make it run by itself',
+  'setUp.automationText':
+    'In Shortcuts, open Automation and add a new one. Choose an app that you open every day, set it to run immediately when the app opens, and pick “Vmeste steps”.',
+  'setUp.automationWhy':
+    'The iPhone may not share steps while it’s locked, so a fixed time is less reliable. If a day is missed, the next run sends it.',
 } as const;
 
 export type TranslationKey = keyof typeof en;

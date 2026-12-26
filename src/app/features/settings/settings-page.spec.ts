@@ -69,7 +69,7 @@ describe('SettingsPage', () => {
     expect(page.text).toContain('Olena Not connected yet');
 
     await page.click(page.button('Set up on this iPhone'));
-    expect(page.text).toContain('Setup isn’t ready yet.');
+    expect(page.text).toContain('Your iPhone sends its steps to Vmeste');
     await page.click(page.button('Close'));
     expect(page.element.querySelector('dialog')).toBeNull();
   });

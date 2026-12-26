@@ -12,6 +12,8 @@ export interface StepsConnection {
 
 export interface StepsConnectionRepository {
   load(): Promise<readonly StepsConnection[]>;
+  /** Makes a private code for this person's iPhone. Their old code stops working. */
+  createCode(): Promise<string>;
   /** Calls `listener` after any change. Returns a function that stops it. */
   onChange(listener: () => void): () => void;
 }
@@ -33,6 +35,10 @@ export const STEPS_CONNECTION_REPOSITORY = new InjectionToken<StepsConnectionRep
           return people
             .profiles()
             .map(({ id }) => ({ person: id, lastSentAt: id === me ? openedAt : null }));
+        },
+        createCode: async () => {
+          await mockLatency();
+          return 'vmeste_sample_code_that_does_not_work';
         },
         onChange: () => () => undefined,
       };

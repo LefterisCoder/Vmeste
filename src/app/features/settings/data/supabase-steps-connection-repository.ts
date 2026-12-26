@@ -19,6 +19,11 @@ export class SupabaseStepsConnectionRepository implements StepsConnectionReposit
     return data;
   }
 
+  async createCode(): Promise<string> {
+    const { data } = await this.#client.rpc('create_steps_code').throwOnError();
+    return data;
+  }
+
   onChange(listener: () => void): () => void {
     return this.#live.listen('daily_steps', listener);
   }

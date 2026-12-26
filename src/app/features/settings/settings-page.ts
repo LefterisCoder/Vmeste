@@ -1,11 +1,10 @@
-import { Component, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Account } from '../../core/account/account';
 import { Today } from '../../core/dates/today';
 import { I18n } from '../../core/i18n/i18n';
 import { Language, LANGUAGE_NAMES, LANGUAGES } from '../../core/i18n/language';
 import { People } from '../../core/people/people';
-import { BottomSheet } from '../../shared/bottom-sheet/bottom-sheet';
 import { Icon } from '../../shared/icon/icon';
 import { liveResource } from '../../shared/live-resource/live-resource';
 import { LoadError } from '../../shared/load-error/load-error';
@@ -14,10 +13,11 @@ import { PersonMark } from '../../shared/person-mark/person-mark';
 import { FaceIdSetting } from './face-id-setting/face-id-setting';
 import { STEPS_CONNECTION_REPOSITORY, StepsConnection } from './data/steps-connection';
 import { lastSent } from './last-sent';
+import { SetUpSheet } from './set-up-sheet/set-up-sheet';
 
 @Component({
   selector: 'app-settings-page',
-  imports: [BottomSheet, FaceIdSetting, Icon, LoadError, OfflineNotice, PersonMark, RouterLink],
+  imports: [FaceIdSetting, Icon, LoadError, OfflineNotice, PersonMark, RouterLink, SetUpSheet],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.scss',
 })
@@ -25,7 +25,6 @@ export class SettingsPage {
   readonly #repository = inject(STEPS_CONNECTION_REPOSITORY);
   readonly #people = inject(People);
   readonly #today = inject(Today).date;
-  private readonly setUpSheet = viewChild(BottomSheet);
   protected readonly i18n = inject(I18n);
   protected readonly languages = LANGUAGES.map((id) => ({ id, name: LANGUAGE_NAMES[id] }));
   protected readonly failed = signal(false);
@@ -47,6 +46,11 @@ export class SettingsPage {
       name: this.#people.nameOf(person),
       status: this.#describe(lastSentAt),
     })),
+  );
+  protected readonly myLastSentAt = computed(
+    () =>
+      this.connections.value()?.find(({ person }) => person === this.#people.currentPerson())
+        ?.lastSentAt ?? null,
   );
 
   protected async choose(language: Language, radio: HTMLInputElement): Promise<void> {
@@ -73,10 +77,6 @@ export class SettingsPage {
       this.signOutFailed.set(true);
       this.signingOut.set(false);
     }
-  }
-
-  protected closeSetUp(): void {
-    this.setUpSheet()?.close();
   }
 
   #describe(lastSentAt: string | null): string {

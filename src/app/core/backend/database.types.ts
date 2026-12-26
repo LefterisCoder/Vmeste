@@ -222,7 +222,9 @@ export type Database = {
         Args: { ingredients: Json; recipe: string; title: Json };
         Returns: undefined;
       };
+      create_steps_code: { Args: Record<PropertyKey, never>; Returns: string };
       correct_steps: { Args: { day: string; steps: number }; Returns: undefined };
+      record_steps: { Args: { code: string; days: Json }; Returns: string };
     };
     Enums: {
       [_ in never]: never;

@@ -3,6 +3,8 @@
   "$schema": "https://supabase.com/schemas/config/v1.json",
   "project_id": "vmeste",
   "db": { "major_version": 17 },
+  // The Shortcut has a code of its own instead of a Supabase session. The function checks it.
+  "functions": { "steps": { "verify_jwt": false } },
   "auth": {
     "enable_signup": false,
     "passkey": { "enabled": true },

@@ -1,0 +1,76 @@
+<dialog appBottomSheet [focusSheet]="true" aria-labelledby="set-up-title" (closed)="closed.emit()">
+  <h2 id="set-up-title">{{ i18n.translate('settings.setUp') }}</h2>
+  <p>{{ i18n.translate('setUp.intro') }}</p>
+
+  <ol>
+    <li>
+      <h3>{{ i18n.translate('setUp.codeTitle') }}</h3>
+      @if (code(); as code) {
+        <p id="code-note">{{ i18n.translate('setUp.codeNote') }}</p>
+        <code>{{ code }}</code>
+        <button
+          type="button"
+          class="button button--primary"
+          aria-describedby="code-note"
+          (click)="copy(code)"
+        >
+          {{ i18n.translate('setUp.copy') }}
+        </button>
+      } @else {
+        <p id="code-note">
+          {{ i18n.translate(lastSentAt() ? 'setUp.replaceNote' : 'setUp.codeText') }}
+        </p>
+        <button
+          type="button"
+          class="button button--primary"
+          aria-describedby="code-note"
+          [disabled]="creating()"
+          (click)="createCode()"
+        >
+          {{ i18n.translate(lastSentAt() ? 'setUp.replaceCode' : 'setUp.createCode') }}
+        </button>
+      }
+      <p class="message" role="status">
+        @if (copyMessage(); as key) {
+          {{ i18n.translate(key) }}
+        }
+      </p>
+      <p class="field-error" role="alert">
+        @if (error(); as key) {
+          {{ i18n.translate(key) }}
+        }
+      </p>
+    </li>
+    <li>
+      <h3>{{ i18n.translate('setUp.shortcutTitle') }}</h3>
+      @if (shortcutLink) {
+        <p>{{ i18n.translate('setUp.shortcutText') }}</p>
+        <a class="button" [href]="shortcutLink" target="_blank" rel="noopener">
+          {{ i18n.translate('setUp.getShortcut') }}
+        </a>
+      } @else {
+        <p>{{ i18n.translate('setUp.shortcutMissing') }}</p>
+      }
+    </li>
+    <li>
+      <h3>{{ i18n.translate('setUp.runTitle') }}</h3>
+      <p>{{ i18n.translate('setUp.runText') }}</p>
+      <p class="result" [class.result--works]="works()" role="status">
+        @if (works()) {
+          {{ i18n.translate('setUp.works') }}
+        } @else if (code()) {
+          {{ i18n.translate('setUp.waiting') }}
+        }
+      </p>
+    </li>
+    <li>
+      <h3>{{ i18n.translate('setUp.automationTitle') }}</h3>
+      <p>{{ i18n.translate('setUp.automationText') }}</p>
+      <p>{{ i18n.translate('setUp.automationWhy') }}</p>
+    </li>
+  </ol>
+
+  <button type="button" class="button close" (click)="close()">
+    {{ i18n.translate('common.close') }}
+  </button>
+</dialog>

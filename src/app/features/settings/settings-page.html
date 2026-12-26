@@ -82,11 +82,5 @@
 </div>
 
 @if (settingUp()) {
-  <dialog appBottomSheet aria-labelledby="set-up-title" (closed)="settingUp.set(false)">
-    <h2 id="set-up-title" class="section-title">{{ i18n.translate('settings.setUp') }}</h2>
-    <p class="set-up-text">{{ i18n.translate('settings.setUpSoon') }}</p>
-    <button type="button" class="button close" (click)="closeSetUp()">
-      {{ i18n.translate('common.close') }}
-    </button>
-  </dialog>
+  <app-set-up-sheet [lastSentAt]="myLastSentAt()" (closed)="settingUp.set(false)" />
 }
