@@ -38,18 +38,11 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
       }),
       step(
         {
-          el: 'Βάλε τη δάφνη και αλάτι, μισοσκέπασε και σιγόβρασε μέχρι να μαλακώσει το κρέας.',
-          en: 'Add the bay leaf and salt, half cover and simmer until the meat is tender.',
-          ru: 'Добавь лавровый лист и соль, неплотно накрой и вари на слабом огне до мягкости мяса.',
+          el: 'Βάλε τη δάφνη και αλάτι, μισοσκέπασε και σιγόβρασε μέχρι να μαλακώσει το κρέας. Στο μεταξύ, κόψε το παντζάρι σε λεπτά μπαστουνάκια. Τρίψε το καρότο και ψιλόκοψε το κρεμμύδι. Κόψε τις πατάτες σε κύβους και το λάχανο σε λεπτές λωρίδες.',
+          en: 'Add the bay leaf and salt, half cover and simmer until the meat is tender. Meanwhile, cut the beetroot into thin sticks. Grate the carrot and chop the onion. Dice the potatoes and shred the cabbage.',
+          ru: 'Добавь лавровый лист и соль, неплотно накрой и вари на слабом огне до мягкости мяса. Тем временем нарежь свёклу тонкой соломкой. Натри морковь и измельчи лук. Нарежь картофель кубиками, а капусту тонко нашинкуй.',
         },
-        {
-          minutes: 90,
-          b: {
-            el: 'Κόψε το παντζάρι σε λεπτά μπαστουνάκια. Τρίψε το καρότο και ψιλόκοψε το κρεμμύδι.',
-            en: 'Cut the beetroot into thin sticks. Grate the carrot and chop the onion.',
-            ru: 'Нарежь свёклу тонкой соломкой. Натри морковь и измельчи лук.',
-          },
-        },
+        { minutes: 90 },
       ),
       step(
         {
@@ -57,14 +50,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
           en: 'Fry the onion, carrot and beetroot in the oil. Add the vinegar to keep the colour, then the tomato paste and a ladle of broth.',
           ru: 'Обжарь лук, морковь и свёклу в масле. Влей уксус, чтобы сохранить цвет, затем добавь томатную пасту и половник бульона.',
         },
-        {
-          minutes: 12,
-          a: {
-            el: 'Κόψε τις πατάτες σε κύβους και το λάχανο σε λεπτές λωρίδες.',
-            en: 'Dice the potatoes and shred the cabbage.',
-            ru: 'Нарежь картофель кубиками, а капусту тонко нашинкуй.',
-          },
-        },
+        { minutes: 12 },
       ),
       step(
         {
@@ -76,18 +62,11 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
       ),
       step(
         {
-          el: 'Βάλε το λάχανο, το παντζάρι και το κρέας και σιγόβρασε.',
-          en: 'Add the cabbage, the beetroot and the meat, and simmer.',
-          ru: 'Добавь капусту, свёклу и мясо и вари на слабом огне.',
+          el: 'Βάλε το λάχανο, το παντζάρι και το κρέας και σιγόβρασε. Στο μεταξύ, λιώσε το σκόρδο και ψιλόκοψε τον άνηθο.',
+          en: 'Add the cabbage, the beetroot and the meat, and simmer. Meanwhile, crush the garlic and chop the dill.',
+          ru: 'Добавь капусту, свёклу и мясо и вари на слабом огне. Тем временем раздави чеснок и измельчи укроп.',
         },
-        {
-          minutes: 10,
-          b: {
-            el: 'Λιώσε το σκόρδο και ψιλόκοψε τον άνηθο.',
-            en: 'Crush the garlic and chop the dill.',
-            ru: 'Раздави чеснок и измельчи укроп.',
-          },
-        },
+        { minutes: 10 },
       ),
       step(
         {
@@ -122,53 +101,30 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Καθάρισε τις πατάτες και βράσε τες σε αλατισμένο νερό μέχρι να μαλακώσουν πολύ.',
-          en: 'Peel the potatoes and boil them in salted water until very soft.',
-          ru: 'Очисти картофель и отвари в подсоленной воде до полной мягкости.',
+          el: 'Καθάρισε τις πατάτες και βράσε τες σε αλατισμένο νερό μέχρι να μαλακώσουν πολύ. Στο μεταξύ, ανακάτεψε αλεύρι, λάδι, αλάτι και ζεστό νερό, λίγο πάνω από το μισό βάρος του αλευριού. Ζύμωσε και σκέπασε τη ζύμη.',
+          en: 'Peel the potatoes and boil them in salted water until very soft. Meanwhile, mix the flour, oil, salt and hot water, a little over half the weight of the flour. Knead until smooth and cover the dough.',
+          ru: 'Очисти картофель и отвари в подсоленной воде до полной мягкости. Тем временем смешай муку, масло, соль и горячую воду, чуть больше половины веса муки. Вымеси гладкое тесто и накрой.',
         },
-        {
-          minutes: 20,
-          b: {
-            el: 'Ανακάτεψε αλεύρι, λάδι, αλάτι και ζεστό νερό, λίγο πάνω από το μισό βάρος του αλευριού. Ζύμωσε και σκέπασε τη ζύμη.',
-            en: 'Mix the flour, oil, salt and hot water, a little over half the weight of the flour. Knead until smooth and cover the dough.',
-            ru: 'Смешай муку, масло, соль и горячую воду, чуть больше половины веса муки. Вымеси гладкое тесто и накрой.',
-          },
-        },
+        { minutes: 20 },
       ),
       step(
         {
-          el: 'Ψιλόκοψε το κρεμμύδι και τηγάνισέ το στο βούτυρο σε χαμηλή φωτιά μέχρι να πάρει χρυσό χρώμα.',
-          en: 'Fry the chopped onion in the butter over low heat until golden.',
-          ru: 'Обжарь измельчённый лук в сливочном масле на слабом огне до золотистого цвета.',
+          el: 'Στράγγισε τις πατάτες και λιώσε τες χωρίς γάλα. Ψιλόκοψε το κρεμμύδι και τηγάνισέ το στο βούτυρο σε χαμηλή φωτιά μέχρι να πάρει χρυσό χρώμα.',
+          en: 'Drain the potatoes and mash them without milk. Fry the chopped onion in the butter over low heat until golden.',
+          ru: 'Слей воду с картофеля и разомни его без молока. Обжарь измельчённый лук в сливочном масле на слабом огне до золотистого цвета.',
         },
-        {
-          minutes: 12,
-          b: {
-            el: 'Στράγγισε τις πατάτες και λιώσε τες χωρίς γάλα.',
-            en: 'Drain the potatoes and mash them without milk.',
-            ru: 'Слей воду с картофеля и разомни его без молока.',
-          },
-        },
+        { minutes: 12 },
       ),
       step({
         el: 'Ανακάτεψε τις πατάτες με το μισό κρεμμύδι, αλάτι και πιπέρι. Άφησέ τες να κρυώσουν.',
         en: 'Mix the potatoes with half of the onion, salt and pepper. Let them cool.',
         ru: 'Смешай картофель с половиной лука, солью и перцем. Дай остыть.',
       }),
-      step(
-        {
-          el: 'Άνοιξε τη ζύμη λεπτή και κόψε κύκλους με ένα ποτήρι.',
-          en: 'Roll the dough out thin and cut circles with a glass.',
-          ru: 'Тонко раскатай тесто и вырежь кружки стаканом.',
-        },
-        {
-          b: {
-            el: 'Βάλε ένα κουταλάκι γέμιση σε κάθε κύκλο, δίπλωσε και τσίμπησε καλά τις άκρες.',
-            en: 'Put a teaspoon of filling on each circle, fold it and pinch the edges shut.',
-            ru: 'Клади на каждый кружок чайную ложку начинки, складывай и плотно защипывай края.',
-          },
-        },
-      ),
+      step({
+        el: 'Άνοιξε τη ζύμη λεπτή και κόψε κύκλους με ένα ποτήρι. Βάλε ένα κουταλάκι γέμιση σε κάθε κύκλο, δίπλωσε και τσίμπησε καλά τις άκρες.',
+        en: 'Roll the dough out thin and cut circles with a glass. Put a teaspoon of filling on each circle, fold it and pinch the edges shut.',
+        ru: 'Тонко раскатай тесто и вырежь кружки стаканом. Клади на каждый кружок чайную ложку начинки, складывай и плотно защипывай края.',
+      }),
       step(
         {
           el: 'Βράσε τα λίγα λίγα σε αλατισμένο νερό. Όταν ανέβουν στην επιφάνεια, περίμενε ακόμα δύο λεπτά.',
@@ -206,48 +162,25 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Βγάλε το κοτσάνι από το λάχανο και βράσε το ολόκληρο. Ξεκόλλα τα φύλλα όσο μαλακώνουν.',
-          en: 'Cut out the core and boil the whole cabbage. Peel off the leaves as they soften.',
-          ru: 'Вырежь кочерыжку и вари капусту целиком. Снимай листья по мере размягчения.',
+          el: 'Βγάλε το κοτσάνι από το λάχανο και βράσε το ολόκληρο. Ξεκόλλα τα φύλλα όσο μαλακώνουν. Στο μεταξύ, μισοβράσε το ρύζι για επτά λεπτά και στράγγισέ το.',
+          en: 'Cut out the core and boil the whole cabbage. Peel off the leaves as they soften. Meanwhile, half cook the rice for seven minutes and drain it.',
+          ru: 'Вырежь кочерыжку и вари капусту целиком. Снимай листья по мере размягчения. Тем временем отвари рис до полуготовности, семь минут, и слей воду.',
         },
-        {
-          minutes: 12,
-          b: {
-            el: 'Μισοβράσε το ρύζι για επτά λεπτά και στράγγισέ το.',
-            en: 'Half cook the rice for seven minutes and drain it.',
-            ru: 'Отвари рис до полуготовности, семь минут, и слей воду.',
-          },
-        },
+        { minutes: 12 },
       ),
       step(
         {
-          el: 'Τσιγάρισε το ψιλοκομμένο κρεμμύδι και το τριμμένο καρότο στο λάδι.',
-          en: 'Fry the chopped onion and grated carrot in the oil.',
-          ru: 'Обжарь измельчённый лук и тёртую морковь в масле.',
+          el: 'Κόψε το χοντρό νεύρο από κάθε φύλλο. Τσιγάρισε το ψιλοκομμένο κρεμμύδι και το τριμμένο καρότο στο λάδι.',
+          en: 'Trim the thick rib from each leaf. Fry the chopped onion and grated carrot in the oil.',
+          ru: 'Срежь толстую прожилку с каждого листа. Обжарь измельчённый лук и тёртую морковь в масле.',
         },
-        {
-          minutes: 8,
-          b: {
-            el: 'Κόψε το χοντρό νεύρο από κάθε φύλλο.',
-            en: 'Trim the thick rib from each leaf.',
-            ru: 'Срежь толстую прожилку с каждого листа.',
-          },
-        },
+        { minutes: 8 },
       ),
-      step(
-        {
-          el: 'Ανακάτεψε τον κιμά με το ρύζι, τα μισά τηγανισμένα λαχανικά, αλάτι και πιπέρι.',
-          en: 'Mix the pork with the rice, half of the fried vegetables, salt and pepper.',
-          ru: 'Смешай фарш с рисом, половиной обжаренных овощей, солью и перцем.',
-        },
-        {
-          a: {
-            el: 'Ανακάτεψε τα υπόλοιπα λαχανικά με τις ντομάτες, τον πελτέ και ένα ποτήρι νερό.',
-            en: 'Mix the other vegetables with the tomatoes, tomato paste and a glass of water.',
-            ru: 'Смешай остальные овощи с помидорами, томатной пастой и стаканом воды.',
-          },
-        },
-      ),
+      step({
+        el: 'Ανακάτεψε τον κιμά με το ρύζι, τα μισά τηγανισμένα λαχανικά, αλάτι και πιπέρι. Ανακάτεψε τα υπόλοιπα λαχανικά με τις ντομάτες, τον πελτέ και ένα ποτήρι νερό.',
+        en: 'Mix the pork with the rice, half of the fried vegetables, salt and pepper. Mix the other vegetables with the tomatoes, tomato paste and a glass of water.',
+        ru: 'Смешай фарш с рисом, половиной обжаренных овощей, солью и перцем. Смешай остальные овощи с помидорами, томатной пастой и стаканом воды.',
+      }),
       step({
         el: 'Βάλε γέμιση σε κάθε φύλλο, δίπλωσε τα πλάγια και τύλιξε σφιχτά.',
         en: 'Put filling on each leaf, fold in the sides and roll it up tightly.',
@@ -255,18 +188,11 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
       }),
       step(
         {
-          el: 'Στρώσε τα στην κατσαρόλα με την ένωση προς τα κάτω. Ρίξε τη σάλτσα, τη δάφνη και νερό μέχρι να σκεπαστούν σχεδόν. Σιγόβρασε σκεπασμένα.',
-          en: 'Pack them in a pot, seam down. Add the sauce, bay leaf and water to almost cover them. Simmer with the lid on.',
-          ru: 'Плотно уложи в кастрюлю швом вниз. Добавь соус, лавровый лист и воду почти до верха. Туши под крышкой.',
+          el: 'Στρώσε τα στην κατσαρόλα με την ένωση προς τα κάτω. Ρίξε τη σάλτσα, τη δάφνη και νερό μέχρι να σκεπαστούν σχεδόν. Σιγόβρασε σκεπασμένα. Στο μεταξύ, βράσε πατάτες ή κόψε ψωμί.',
+          en: 'Pack them in a pot, seam down. Add the sauce, bay leaf and water to almost cover them. Simmer with the lid on. Meanwhile, boil some potatoes or cut some bread.',
+          ru: 'Плотно уложи в кастрюлю швом вниз. Добавь соус, лавровый лист и воду почти до верха. Туши под крышкой. Тем временем отвари картофель или нарежь хлеб.',
         },
-        {
-          minutes: 60,
-          b: {
-            el: 'Βράσε πατάτες ή κόψε ψωμί.',
-            en: 'Boil some potatoes or cut some bread.',
-            ru: 'Отвари картофель или нарежь хлеб.',
-          },
-        },
+        { minutes: 60 },
       ),
       step(
         {
@@ -294,34 +220,16 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
       atHome(INGREDIENTS.vegetableOil, 2, 'tablespoon'),
     ],
     steps: [
-      step(
-        {
-          el: 'Τρίψε τις πατάτες στην ψιλή πλευρά του τρίφτη.',
-          en: 'Grate the potatoes on the fine side of the grater.',
-          ru: 'Натри картофель на мелкой тёрке.',
-        },
-        {
-          b: {
-            el: 'Τρίψε το κρεμμύδι και ανακάτεψέ το αμέσως με τις πατάτες, για να μη μαυρίσουν.',
-            en: 'Grate the onion and mix it into the potatoes at once, so that they stay pale.',
-            ru: 'Натри лук и сразу смешай с картофелем, чтобы он не потемнел.',
-          },
-        },
-      ),
-      step(
-        {
-          el: 'Στύψε το πολύ υγρό. Ανακάτεψε με το αυγό, το αλεύρι, αλάτι και πιπέρι.',
-          en: 'Squeeze out most of the liquid. Mix in the egg, flour, salt and pepper.',
-          ru: 'Отожми лишнюю жидкость. Добавь яйцо, муку, соль и перец.',
-        },
-        {
-          a: {
-            el: 'Ζέστανε το λάδι σε φαρδύ τηγάνι.',
-            en: 'Heat the oil in a wide pan.',
-            ru: 'Разогрей масло в широкой сковороде.',
-          },
-        },
-      ),
+      step({
+        el: 'Τρίψε τις πατάτες στην ψιλή πλευρά του τρίφτη. Τρίψε το κρεμμύδι και ανακάτεψέ το αμέσως με τις πατάτες, για να μη μαυρίσουν.',
+        en: 'Grate the potatoes on the fine side of the grater. Grate the onion and mix it into the potatoes at once, so that they stay pale.',
+        ru: 'Натри картофель на мелкой тёрке. Натри лук и сразу смешай с картофелем, чтобы он не потемнел.',
+      }),
+      step({
+        el: 'Στύψε το πολύ υγρό. Ανακάτεψε με το αυγό, το αλεύρι, αλάτι και πιπέρι. Ζέστανε το λάδι σε φαρδύ τηγάνι.',
+        en: 'Squeeze out most of the liquid. Mix in the egg, flour, salt and pepper. Heat the oil in a wide pan.',
+        ru: 'Отожми лишнюю жидкость. Добавь яйцо, муку, соль и перец. Разогрей масло в широкой сковороде.',
+      }),
       step(
         {
           el: 'Ρίξε κουταλιές από το μείγμα, πάτησέ τες ελαφρά και τηγάνισε μέχρι να ροδίσουν από κάτω.',
@@ -336,10 +244,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
           en: 'Turn them and fry the other side. Do the same with the rest.',
           ru: 'Переверни и обжарь с другой стороны. Так же пожарь остальные.',
         },
-        {
-          minutes: 4,
-          b: { el: 'Στρώσε το τραπέζι.', en: 'Set the table.', ru: 'Накрой на стол.' },
-        },
+        { minutes: 4 },
       ),
       step({
         el: 'Σέρβιρέ τα αμέσως με ξινή κρέμα.',
@@ -368,47 +273,24 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Ανακάτεψε μαλακό βούτυρο με μαϊντανό, λιωμένο σκόρδο και αλάτι. Πλάσε ένα ραβδάκι για κάθε άτομο και βάλε τα στην κατάψυξη.',
-          en: 'Mix soft butter with chopped parsley, crushed garlic and salt. Shape one stick for each person and put them in the freezer.',
-          ru: 'Смешай мягкое масло с петрушкой, давленым чесноком и солью. Сформируй по брусочку на человека и убери в морозилку.',
+          el: 'Ανακάτεψε μαλακό βούτυρο με μαϊντανό, λιωμένο σκόρδο και αλάτι. Πλάσε ένα ραβδάκι για κάθε άτομο και βάλε τα στην κατάψυξη. Στο μεταξύ, άνοιξε τα στήθη στη μέση και χτύπα τα ανάμεσα σε δύο φύλλα λαδόκολλας, μέχρι να γίνουν λεπτά.',
+          en: 'Mix soft butter with chopped parsley, crushed garlic and salt. Shape one stick for each person and put them in the freezer. Meanwhile, butterfly the breasts and pound them thin between two sheets of baking paper.',
+          ru: 'Смешай мягкое масло с петрушкой, давленым чесноком и солью. Сформируй по брусочку на человека и убери в морозилку. Тем временем разрежь филе книжкой и тонко отбей между двумя листами пергамента.',
         },
-        {
-          minutes: 30,
-          b: {
-            el: 'Άνοιξε τα στήθη στη μέση και χτύπα τα ανάμεσα σε δύο φύλλα λαδόκολλας, μέχρι να γίνουν λεπτά.',
-            en: 'Butterfly the breasts and pound them thin between two sheets of baking paper.',
-            ru: 'Разрежь филе книжкой и тонко отбей между двумя листами пергамента.',
-          },
-        },
+        { minutes: 30 },
       ),
+      step({
+        el: 'Αλάτισε το κοτόπουλο. Τύλιξε το καθένα γύρω από ένα ραβδάκι βούτυρο, χωρίς να μείνει κανένα άνοιγμα. Βάλε σε τρία πιάτα το αλεύρι, το χτυπημένο αυγό και τη φρυγανιά.',
+        en: 'Salt the chicken. Wrap each piece around a stick of butter, leaving no gaps. Set out three plates with flour, beaten egg and breadcrumbs.',
+        ru: 'Посоли курицу. Оберни каждым куском брусочек масла так, чтобы не осталось щелей. Приготовь три тарелки: с мукой, взбитым яйцом и сухарями.',
+      }),
       step(
         {
-          el: 'Αλάτισε το κοτόπουλο. Τύλιξε το καθένα γύρω από ένα ραβδάκι βούτυρο, χωρίς να μείνει κανένα άνοιγμα.',
-          en: 'Salt the chicken. Wrap each piece around a stick of butter, leaving no gaps.',
-          ru: 'Посоли курицу. Оберни каждым куском брусочек масла так, чтобы не осталось щелей.',
+          el: 'Πέρασέ τα από αλεύρι, αυγό και φρυγανιά και μετά ξανά από αυγό και φρυγανιά. Βάλε τα στην κατάψυξη να σφίξουν. Στο μεταξύ, άναψε τον φούρνο στους 180° και βράσε πατάτες.',
+          en: 'Coat them in flour, egg and breadcrumbs, then egg and breadcrumbs again. Firm them up in the freezer. Meanwhile, heat the oven to 180° and boil some potatoes.',
+          ru: 'Обваляй в муке, яйце и сухарях, затем ещё раз в яйце и сухарях. Убери в морозилку, чтобы схватились. Тем временем разогрей духовку до 180° и отвари картофель.',
         },
-        {
-          b: {
-            el: 'Βάλε σε τρία πιάτα το αλεύρι, το χτυπημένο αυγό και τη φρυγανιά.',
-            en: 'Set out three plates with flour, beaten egg and breadcrumbs.',
-            ru: 'Приготовь три тарелки: с мукой, взбитым яйцом и сухарями.',
-          },
-        },
-      ),
-      step(
-        {
-          el: 'Πέρασέ τα από αλεύρι, αυγό και φρυγανιά και μετά ξανά από αυγό και φρυγανιά. Βάλε τα στην κατάψυξη να σφίξουν.',
-          en: 'Coat them in flour, egg and breadcrumbs, then egg and breadcrumbs again. Firm them up in the freezer.',
-          ru: 'Обваляй в муке, яйце и сухарях, затем ещё раз в яйце и сухарях. Убери в морозилку, чтобы схватились.',
-        },
-        {
-          minutes: 20,
-          a: {
-            el: 'Άναψε τον φούρνο στους 180° και βράσε πατάτες.',
-            en: 'Heat the oven to 180° and boil some potatoes.',
-            ru: 'Разогрей духовку до 180° и отвари картофель.',
-          },
-        },
+        { minutes: 20 },
       ),
       step(
         {
@@ -455,48 +337,23 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
         en: 'Mash the cheese with a fork. If it is wet, squeeze it in a cloth first.',
         ru: 'Разомни творог вилкой. Если он влажный, сначала отожми его в ткани.',
       }),
-      step(
-        {
-          el: 'Ανακάτεψε το αυγό, τη ζάχαρη, λίγο αλάτι και το μισό αλεύρι.',
-          en: 'Mix in the egg, sugar, a little salt and half of the flour.',
-          ru: 'Вмешай яйцо, сахар, щепотку соли и половину муки.',
-        },
-        {
-          b: {
-            el: 'Άπλωσε το υπόλοιπο αλεύρι σε ένα πιάτο.',
-            en: 'Spread the rest of the flour on a plate.',
-            ru: 'Рассыпь оставшуюся муку по тарелке.',
-          },
-        },
-      ),
-      step(
-        {
-          el: 'Πλάσε χοντρά, στρογγυλά κομμάτια και αλεύρωσέ τα.',
-          en: 'Shape thick round cakes and coat them in the flour.',
-          ru: 'Сформируй толстые круглые лепёшки и обваляй в муке.',
-        },
-        {
-          b: {
-            el: 'Ζέστανε το λάδι σε μέτρια προς χαμηλή φωτιά.',
-            en: 'Heat the oil over medium-low heat.',
-            ru: 'Разогрей масло на огне чуть ниже среднего.',
-          },
-        },
-      ),
+      step({
+        el: 'Ανακάτεψε το αυγό, τη ζάχαρη, λίγο αλάτι και το μισό αλεύρι. Άπλωσε το υπόλοιπο αλεύρι σε ένα πιάτο.',
+        en: 'Mix in the egg, sugar, a little salt and half of the flour. Spread the rest of the flour on a plate.',
+        ru: 'Вмешай яйцо, сахар, щепотку соли и половину муки. Рассыпь оставшуюся муку по тарелке.',
+      }),
+      step({
+        el: 'Πλάσε χοντρά, στρογγυλά κομμάτια και αλεύρωσέ τα. Ζέστανε το λάδι σε μέτρια προς χαμηλή φωτιά.',
+        en: 'Shape thick round cakes and coat them in the flour. Heat the oil over medium-low heat.',
+        ru: 'Сформируй толстые круглые лепёшки и обваляй в муке. Разогрей масло на огне чуть ниже среднего.',
+      }),
       step(
         {
           el: 'Τηγάνισέ τα μέχρι να ροδίσουν από κάτω.',
           en: 'Fry until golden underneath.',
           ru: 'Жарь, пока низ не станет золотистым.',
         },
-        {
-          minutes: 4,
-          a: {
-            el: 'Φτιάξε καφέ ή τσάι.',
-            en: 'Make coffee or tea.',
-            ru: 'Свари кофе или завари чай.',
-          },
-        },
+        { minutes: 4 },
       ),
       step(
         {
@@ -530,25 +387,19 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Κόψε την πανσέτα σε κυβάκια και τηγάνισέ τη μέχρι να γίνει τραγανή. Βγάλ’ τη και κράτησε το λίπος.',
-          en: 'Dice the pork belly and fry until crisp. Lift it out and keep the fat.',
-          ru: 'Нарежь грудинку кубиками и обжарь до хруста. Вынь её и оставь жир.',
+          el: 'Κόψε τα μανιτάρια σε φέτες. Κόψε την πανσέτα σε κυβάκια και τηγάνισέ τη μέχρι να γίνει τραγανή. Βγάλ’ τη και κράτησε το λίπος.',
+          en: 'Slice the mushrooms. Dice the pork belly and fry until crisp. Lift it out and keep the fat.',
+          ru: 'Нарежь грибы. Нарежь грудинку кубиками и обжарь до хруста. Вынь её и оставь жир.',
         },
-        {
-          minutes: 8,
-          b: { el: 'Κόψε τα μανιτάρια σε φέτες.', en: 'Slice the mushrooms.', ru: 'Нарежь грибы.' },
-        },
+        { minutes: 8 },
       ),
       step(
         {
-          el: 'Τηγάνισε τα μανιτάρια στο λίπος.',
-          en: 'Fry the mushrooms in the fat.',
-          ru: 'Обжарь грибы в этом жире.',
+          el: 'Τρίψε το τυρί. Τηγάνισε τα μανιτάρια στο λίπος.',
+          en: 'Crumble the cheese. Fry the mushrooms in the fat.',
+          ru: 'Раскроши брынзу. Обжарь грибы в этом жире.',
         },
-        {
-          minutes: 8,
-          b: { el: 'Τρίψε το τυρί.', en: 'Crumble the cheese.', ru: 'Раскроши брынзу.' },
-        },
+        { minutes: 8 },
       ),
       step({
         el: 'Ζέστανε σε κατσαρόλα την ξινή κρέμα με άλλο τόσο νερό και λίγο αλάτι, μέχρι να αρχίσει να βράζει.',
@@ -561,10 +412,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
           en: 'Rain in the cornmeal. Stir all the time over low heat until thick and coming away from the pot.',
           ru: 'Всыпь крупу тонкой струйкой. Постоянно мешай на слабом огне, пока каша не загустеет и не начнёт отставать от стенок.',
         },
-        {
-          minutes: 15,
-          b: { el: 'Στρώσε το τραπέζι.', en: 'Set the table.', ru: 'Накрой на стол.' },
-        },
+        { minutes: 15 },
       ),
       step(
         {
@@ -605,33 +453,17 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Χτύπα τα μισά αυγά με το γάλα, το αλεύρι, το λάδι και λίγο αλάτι, μέχρι να μην έχει σβόλους. Άφησε το μείγμα να ξεκουραστεί.',
-          en: 'Whisk half of the eggs with the milk, flour, oil and a little salt until smooth. Let the batter rest.',
-          ru: 'Взбей половину яиц с молоком, мукой, маслом и щепоткой соли до гладкости. Дай тесту постоять.',
+          el: 'Χτύπα τα μισά αυγά με το γάλα, το αλεύρι, το λάδι και λίγο αλάτι, μέχρι να μην έχει σβόλους. Άφησε το μείγμα να ξεκουραστεί. Στο μεταξύ, ανακάτεψε το τυρί με τα υπόλοιπα αυγά, τον άνηθο και αλάτι.',
+          en: 'Whisk half of the eggs with the milk, flour, oil and a little salt until smooth. Let the batter rest. Meanwhile, mix the cheese with the rest of the eggs, the chopped dill and salt.',
+          ru: 'Взбей половину яиц с молоком, мукой, маслом и щепоткой соли до гладкости. Дай тесту постоять. Тем временем смешай творог с оставшимися яйцами, измельчённым укропом и солью.',
         },
-        {
-          minutes: 15,
-          b: {
-            el: 'Ανακάτεψε το τυρί με τα υπόλοιπα αυγά, τον άνηθο και αλάτι.',
-            en: 'Mix the cheese with the rest of the eggs, the chopped dill and salt.',
-            ru: 'Смешай творог с оставшимися яйцами, измельчённым укропом и солью.',
-          },
-        },
+        { minutes: 15 },
       ),
-      step(
-        {
-          el: 'Ψήσε λεπτές κρέπες σε καυτό, ελαφρά λαδωμένο τηγάνι, περίπου ένα λεπτό από κάθε πλευρά.',
-          en: 'Cook thin crêpes in a hot, lightly oiled pan, about a minute on each side.',
-          ru: 'Жарь тонкие блинчики на горячей, слегка смазанной сковороде, примерно по минуте с каждой стороны.',
-        },
-        {
-          b: {
-            el: 'Άπλωσε γέμιση στις έτοιμες κρέπες και τύλιξέ τες.',
-            en: 'Spread filling on the finished crêpes and roll them up.',
-            ru: 'Клади начинку на готовые блинчики и сворачивай их.',
-          },
-        },
-      ),
+      step({
+        el: 'Ψήσε λεπτές κρέπες σε καυτό, ελαφρά λαδωμένο τηγάνι, περίπου ένα λεπτό από κάθε πλευρά. Άπλωσε γέμιση στις έτοιμες κρέπες και τύλιξέ τες.',
+        en: 'Cook thin crêpes in a hot, lightly oiled pan, about a minute on each side. Spread filling on the finished crêpes and roll them up.',
+        ru: 'Жарь тонкие блинчики на горячей, слегка смазанной сковороде, примерно по минуте с каждой стороны. Клади начинку на готовые блинчики и сворачивай их.',
+      }),
       step({
         el: 'Στρώσε τες σε βουτυρωμένο ταψί. Βάλε από πάνω το υπόλοιπο βούτυρο και τη μισή ξινή κρέμα.',
         en: 'Lay them in a buttered dish. Dot with the rest of the butter and half of the sour cream.',
@@ -643,10 +475,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
           en: 'Cover and bake at 180° until hot all the way through.',
           ru: 'Накрой и запекай при 180°, пока полностью не прогреются.',
         },
-        {
-          minutes: 20,
-          a: { el: 'Στρώσε το τραπέζι.', en: 'Set the table.', ru: 'Накрой на стол.' },
-        },
+        { minutes: 20 },
       ),
       step({
         el: 'Σέρβιρέ τες με την υπόλοιπη ξινή κρέμα.',
@@ -674,48 +503,27 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Κόψε την πανσέτα σε κυβάκια και τηγάνισέ τη σε χαμηλή φωτιά μέχρι να ροδίσει και να βγάλει το λίπος της.',
-          en: 'Dice the pork belly and fry it gently until browned and the fat runs out.',
-          ru: 'Нарежь грудинку кубиками и обжарь на слабом огне, пока она не подрумянится и не вытопится жир.',
+          el: 'Ψιλόκοψε το κρεμμύδι και κόψε το καρότο και τις πατάτες σε κύβους. Κόψε την πανσέτα σε κυβάκια και τηγάνισέ τη σε χαμηλή φωτιά μέχρι να ροδίσει και να βγάλει το λίπος της.',
+          en: 'Chop the onion and dice the carrot and potatoes. Dice the pork belly and fry it gently until browned and the fat runs out.',
+          ru: 'Измельчи лук, нарежь морковь и картофель кубиками. Нарежь грудинку кубиками и обжарь на слабом огне, пока она не подрумянится и не вытопится жир.',
         },
-        {
-          minutes: 8,
-          b: {
-            el: 'Ψιλόκοψε το κρεμμύδι και κόψε το καρότο και τις πατάτες σε κύβους.',
-            en: 'Chop the onion and dice the carrot and potatoes.',
-            ru: 'Измельчи лук, нарежь морковь и картофель кубиками.',
-          },
-        },
+        { minutes: 8 },
       ),
       step(
         {
-          el: 'Ρίξε το κρεμμύδι και το καρότο στο λίπος και μαλάκωσέ τα.',
-          en: 'Add the onion and carrot to the fat and soften them.',
-          ru: 'Добавь лук и морковь и потуши до мягкости.',
+          el: 'Ξέπλυνε το κεχρί με ζεστό νερό μέχρι να βγαίνει καθαρό, για να μην πικρίζει. Ρίξε το κρεμμύδι και το καρότο στο λίπος και μαλάκωσέ τα.',
+          en: 'Rinse the millet in hot water until it runs clear, so that it is not bitter. Add the onion and carrot to the fat and soften them.',
+          ru: 'Промой пшено горячей водой, пока она не станет прозрачной, чтобы оно не горчило. Добавь лук и морковь и потуши до мягкости.',
         },
-        {
-          minutes: 6,
-          a: {
-            el: 'Ξέπλυνε το κεχρί με ζεστό νερό μέχρι να βγαίνει καθαρό, για να μην πικρίζει.',
-            en: 'Rinse the millet in hot water until it runs clear, so that it is not bitter.',
-            ru: 'Промой пшено горячей водой, пока она не станет прозрачной, чтобы оно не горчило.',
-          },
-        },
+        { minutes: 6 },
       ),
       step(
         {
-          el: 'Βάλε τις πατάτες, το κεχρί, αλάτι και σχεδόν μισό λίτρο νερό για κάθε άτομο. Σιγόβρασε, ανακατεύοντας πού και πού.',
-          en: 'Add the potatoes, millet, salt and almost half a litre of water for each person. Simmer, stirring now and then.',
-          ru: 'Добавь картофель, пшено, соль и почти пол-литра воды на человека. Вари на слабом огне, изредка помешивая.',
+          el: 'Βάλε τις πατάτες, το κεχρί, αλάτι και σχεδόν μισό λίτρο νερό για κάθε άτομο. Σιγόβρασε, ανακατεύοντας πού και πού. Στο μεταξύ, ψιλόκοψε τον άνηθο και λιώσε το σκόρδο.',
+          en: 'Add the potatoes, millet, salt and almost half a litre of water for each person. Simmer, stirring now and then. Meanwhile, chop the dill and crush the garlic.',
+          ru: 'Добавь картофель, пшено, соль и почти пол-литра воды на человека. Вари на слабом огне, изредка помешивая. Тем временем измельчи укроп и раздави чеснок.',
         },
-        {
-          minutes: 25,
-          b: {
-            el: 'Ψιλόκοψε τον άνηθο και λιώσε το σκόρδο.',
-            en: 'Chop the dill and crush the garlic.',
-            ru: 'Измельчи укроп и раздави чеснок.',
-          },
-        },
+        { minutes: 25 },
       ),
       step(
         {
@@ -756,48 +564,25 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Κόψε το χοιρινό σε κύβους, αλάτισέ το και ρόδισέ το στο μισό λάδι σε σκεύος για τον φούρνο.',
-          en: 'Cut the pork into cubes, salt it and brown it in half of the oil in an ovenproof pot.',
-          ru: 'Нарежь свинину кубиками, посоли и обжарь в половине масла в посуде для духовки.',
+          el: 'Κόψε τα μανιτάρια, το κρεμμύδι και το καρότο. Κόψε το χοιρινό σε κύβους, αλάτισέ το και ρόδισέ το στο μισό λάδι σε σκεύος για τον φούρνο.',
+          en: 'Slice the mushrooms, onion and carrot. Cut the pork into cubes, salt it and brown it in half of the oil in an ovenproof pot.',
+          ru: 'Нарежь грибы, лук и морковь. Нарежь свинину кубиками, посоли и обжарь в половине масла в посуде для духовки.',
         },
-        {
-          minutes: 8,
-          b: {
-            el: 'Κόψε τα μανιτάρια, το κρεμμύδι και το καρότο.',
-            en: 'Slice the mushrooms, onion and carrot.',
-            ru: 'Нарежь грибы, лук и морковь.',
-          },
-        },
+        { minutes: 8 },
       ),
       step(
         {
-          el: 'Βγάλε το κρέας. Τσιγάρισε τα μανιτάρια, το κρεμμύδι και το καρότο στο υπόλοιπο λάδι.',
-          en: 'Lift out the meat. Fry the mushrooms, onion and carrot in the rest of the oil.',
-          ru: 'Вынь мясо. Обжарь грибы, лук и морковь в оставшемся масле.',
+          el: 'Καθάρισε τις πατάτες και κόψε τες σε μεγάλα κομμάτια. Βγάλε το κρέας. Τσιγάρισε τα μανιτάρια, το κρεμμύδι και το καρότο στο υπόλοιπο λάδι.',
+          en: 'Peel the potatoes and cut them into large chunks. Lift out the meat. Fry the mushrooms, onion and carrot in the rest of the oil.',
+          ru: 'Очисти картофель и нарежь крупными кусками. Вынь мясо. Обжарь грибы, лук и морковь в оставшемся масле.',
         },
-        {
-          minutes: 8,
-          b: {
-            el: 'Καθάρισε τις πατάτες και κόψε τες σε μεγάλα κομμάτια.',
-            en: 'Peel the potatoes and cut them into large chunks.',
-            ru: 'Очисти картофель и нарежь крупными кусками.',
-          },
-        },
+        { minutes: 8 },
       ),
-      step(
-        {
-          el: 'Βάλε πάλι το κρέας με τις πατάτες, το σκόρδο, τη δάφνη και αλάτι. Ρίξε ζεστό νερό ως τη μέση.',
-          en: 'Return the meat with the potatoes, garlic, bay leaf and salt. Pour in hot water to halfway up.',
-          ru: 'Верни мясо, добавь картофель, чеснок, лавровый лист и соль. Налей горячей воды до половины.',
-        },
-        {
-          a: {
-            el: 'Άναψε τον φούρνο στους 180°.',
-            en: 'Heat the oven to 180°.',
-            ru: 'Разогрей духовку до 180°.',
-          },
-        },
-      ),
+      step({
+        el: 'Βάλε πάλι το κρέας με τις πατάτες, το σκόρδο, τη δάφνη και αλάτι. Ρίξε ζεστό νερό ως τη μέση. Άναψε τον φούρνο στους 180°.',
+        en: 'Return the meat with the potatoes, garlic, bay leaf and salt. Pour in hot water to halfway up. Heat the oven to 180°.',
+        ru: 'Верни мясо, добавь картофель, чеснок, лавровый лист и соль. Налей горячей воды до половины. Разогрей духовку до 180°.',
+      }),
       step(
         {
           el: 'Σκέπασε και ψήσε στους 180° μέχρι να μαλακώσει πολύ το κρέας.',
@@ -836,48 +621,25 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Βράσε τα παντζάρια με τη φλούδα τους μέχρι να μπαίνει εύκολα το μαχαίρι. Τα μεγάλα θέλουν περισσότερη ώρα.',
-          en: 'Boil the beetroot in its skin until a knife goes in easily. Large ones take longer.',
-          ru: 'Вари свёклу в кожуре, пока нож не будет входить легко. Крупная варится дольше.',
+          el: 'Βράσε τα παντζάρια με τη φλούδα τους μέχρι να μπαίνει εύκολα το μαχαίρι. Τα μεγάλα θέλουν περισσότερη ώρα. Στο μεταξύ, βράσε σε άλλη κατσαρόλα τις πατάτες και τα καρότα με τη φλούδα, περίπου 25 λεπτά.',
+          en: 'Boil the beetroot in its skin until a knife goes in easily. Large ones take longer. Meanwhile, boil the potatoes and carrots in their skins in another pot, about 25 minutes.',
+          ru: 'Вари свёклу в кожуре, пока нож не будет входить легко. Крупная варится дольше. Тем временем в другой кастрюле отвари картофель и морковь в кожуре, около 25 минут.',
         },
-        {
-          minutes: 60,
-          b: {
-            el: 'Βράσε σε άλλη κατσαρόλα τις πατάτες και τα καρότα με τη φλούδα, περίπου 25 λεπτά.',
-            en: 'Boil the potatoes and carrots in their skins in another pot, about 25 minutes.',
-            ru: 'В другой кастрюле отвари картофель и морковь в кожуре, около 25 минут.',
-          },
-        },
+        { minutes: 60 },
       ),
       step(
         {
-          el: 'Στράγγισέ τα όλα και άφησέ τα να κρυώσουν.',
-          en: 'Drain everything and let it cool.',
-          ru: 'Слей воду и дай всему остыть.',
+          el: 'Στράγγισέ τα όλα και άφησέ τα να κρυώσουν. Στο μεταξύ, κόψε τα αγγουράκια και το κρεμμύδι σε κυβάκια. Ξέπλυνε τα φασόλια.',
+          en: 'Drain everything and let it cool. Meanwhile, dice the pickles and onion. Rinse the beans.',
+          ru: 'Слей воду и дай всему остыть. Тем временем нарежь огурцы и лук кубиками. Промой фасоль.',
         },
-        {
-          minutes: 30,
-          b: {
-            el: 'Κόψε τα αγγουράκια και το κρεμμύδι σε κυβάκια. Ξέπλυνε τα φασόλια.',
-            en: 'Dice the pickles and onion. Rinse the beans.',
-            ru: 'Нарежь огурцы и лук кубиками. Промой фасоль.',
-          },
-        },
+        { minutes: 30 },
       ),
-      step(
-        {
-          el: 'Καθάρισε τα παντζάρια, κόψε τα σε κυβάκια και ανακάτεψέ τα πρώτα με το λάδι, για να μη βάψουν τα υπόλοιπα.',
-          en: 'Peel and dice the beetroot. Mix it with the oil first, so that it doesn’t colour the rest.',
-          ru: 'Очисти свёклу, нарежь кубиками и сначала смешай с маслом, чтобы она не окрасила остальное.',
-        },
-        {
-          b: {
-            el: 'Καθάρισε και κόψε σε κυβάκια τις πατάτες και τα καρότα.',
-            en: 'Peel and dice the potatoes and carrots.',
-            ru: 'Очисти и нарежь кубиками картофель и морковь.',
-          },
-        },
-      ),
+      step({
+        el: 'Καθάρισε τα παντζάρια, κόψε τα σε κυβάκια και ανακάτεψέ τα πρώτα με το λάδι, για να μη βάψουν τα υπόλοιπα. Καθάρισε και κόψε σε κυβάκια τις πατάτες και τα καρότα.',
+        en: 'Peel and dice the beetroot. Mix it with the oil first, so that it doesn’t colour the rest. Peel and dice the potatoes and carrots.',
+        ru: 'Очисти свёклу, нарежь кубиками и сначала смешай с маслом, чтобы она не окрасила остальное. Очисти и нарежь кубиками картофель и морковь.',
+      }),
       step({
         el: 'Ανακάτεψε όλα τα υλικά με το ξινολάχανο. Δοκίμασε πριν βάλεις αλάτι.',
         en: 'Mix everything with the sauerkraut. Taste before adding salt.',
@@ -901,33 +663,21 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
       atHome(INGREDIENTS.sugar, 1, 'tablespoon'),
     ],
     steps: [
-      step(
-        {
-          el: 'Λιώσε το τυρί με το αυγό, τη μισή ζάχαρη και λίγο αλάτι.',
-          en: 'Mash the cheese with the egg, half of the sugar and a little salt.',
-          ru: 'Разомни творог с яйцом, половиной сахара и щепоткой соли.',
-        },
-        {
-          b: {
-            el: 'Βάλε μια μεγάλη κατσαρόλα νερό να βράσει.',
-            en: 'Bring a large pot of water to the boil.',
-            ru: 'Поставь кипятиться большую кастрюлю воды.',
-          },
-        },
-      ),
+      step({
+        el: 'Λιώσε το τυρί με το αυγό, τη μισή ζάχαρη και λίγο αλάτι. Βάλε μια μεγάλη κατσαρόλα νερό να βράσει.',
+        en: 'Mash the cheese with the egg, half of the sugar and a little salt. Bring a large pot of water to the boil.',
+        ru: 'Разомни творог с яйцом, половиной сахара и щепоткой соли. Поставь кипятиться большую кастрюлю воды.',
+      }),
       step({
         el: 'Πρόσθεσε το αλεύρι και ανακάτεψε μέχρι να γίνει μαλακή ζύμη. Αν κολλάει πολύ, βάλε λίγο ακόμα.',
         en: 'Add the flour and mix to a soft dough. If it is very sticky, add a little more.',
         ru: 'Добавь муку и замеси мягкое тесто. Если сильно липнет, добавь ещё немного.',
       }),
-      step(
-        {
-          el: 'Πλάσε ένα μακρύ κορδόνι σε αλευρωμένο πάγκο και κόψε το σε μικρά κομμάτια.',
-          en: 'Roll it into a long rope on a floured surface and cut it into small pieces.',
-          ru: 'Раскатай на присыпанном мукой столе длинный жгут и нарежь небольшими кусочками.',
-        },
-        { b: { el: 'Λιώσε το βούτυρο.', en: 'Melt the butter.', ru: 'Растопи сливочное масло.' } },
-      ),
+      step({
+        el: 'Πλάσε ένα μακρύ κορδόνι σε αλευρωμένο πάγκο και κόψε το σε μικρά κομμάτια. Λιώσε το βούτυρο.',
+        en: 'Roll it into a long rope on a floured surface and cut it into small pieces. Melt the butter.',
+        ru: 'Раскатай на присыпанном мукой столе длинный жгут и нарежь небольшими кусочками. Растопи сливочное масло.',
+      }),
       step(
         {
           el: 'Βράσε τα σε νερό που μόλις βράζει. Όταν ανέβουν στην επιφάνεια, περίμενε ακόμα δύο λεπτά.',
@@ -970,33 +720,19 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Βάλε τον ζωμό να βράσει με τη δάφνη. Ρίξε τις πατάτες σε κύβους και βράσε τες μέχρι να μαλακώσουν.',
-          en: 'Bring the stock to the boil with the bay leaf. Add the diced potatoes and cook until tender.',
-          ru: 'Доведи бульон с лавровым листом до кипения. Положи картофель кубиками и вари до мягкости.',
+          el: 'Βάλε τον ζωμό να βράσει με τη δάφνη. Ρίξε τις πατάτες σε κύβους και βράσε τες μέχρι να μαλακώσουν. Στο μεταξύ, βράσε τα αυγά σφιχτά για δέκα λεπτά.',
+          en: 'Bring the stock to the boil with the bay leaf. Add the diced potatoes and cook until tender. Meanwhile, hard-boil the eggs for ten minutes.',
+          ru: 'Доведи бульон с лавровым листом до кипения. Положи картофель кубиками и вари до мягкости. Тем временем свари яйца вкрутую, десять минут.',
         },
-        {
-          minutes: 15,
-          b: {
-            el: 'Βράσε τα αυγά σφιχτά για δέκα λεπτά.',
-            en: 'Hard-boil the eggs for ten minutes.',
-            ru: 'Свари яйца вкрутую, десять минут.',
-          },
-        },
+        { minutes: 15 },
       ),
       step(
         {
-          el: 'Μαλάκωσε το ψιλοκομμένο κρεμμύδι και το τριμμένο καρότο στο λάδι και βάλε τα στη σούπα.',
-          en: 'Soften the chopped onion and grated carrot in the oil, then add them to the soup.',
-          ru: 'Потуши измельчённый лук и тёртую морковь в масле и добавь в суп.',
+          el: 'Πλύνε το ξινολάπαθο και κόψε το σε λωρίδες. Ψιλόκοψε τα κρεμμυδάκια και τον άνηθο. Μαλάκωσε το ψιλοκομμένο κρεμμύδι και το τριμμένο καρότο στο λάδι και βάλε τα στη σούπα.',
+          en: 'Wash the sorrel and cut it into ribbons. Chop the spring onions and dill. Soften the chopped onion and grated carrot in the oil, then add them to the soup.',
+          ru: 'Вымой щавель и нарежь полосками. Измельчи зелёный лук и укроп. Потуши измельчённый лук и тёртую морковь в масле и добавь в суп.',
         },
-        {
-          minutes: 6,
-          a: {
-            el: 'Πλύνε το ξινολάπαθο και κόψε το σε λωρίδες. Ψιλόκοψε τα κρεμμυδάκια και τον άνηθο.',
-            en: 'Wash the sorrel and cut it into ribbons. Chop the spring onions and dill.',
-            ru: 'Вымой щавель и нарежь полосками. Измельчи зелёный лук и укроп.',
-          },
-        },
+        { minutes: 6 },
       ),
       step(
         {
@@ -1050,33 +786,19 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
       }),
       step(
         {
-          el: 'Βάλε τη δάφνη και σιγόβρασε μέχρι να μαλακώσει το κρέας.',
-          en: 'Add the bay leaf and simmer until the meat is tender.',
-          ru: 'Добавь лавровый лист и вари на слабом огне до мягкости мяса.',
+          el: 'Βάλε τη δάφνη και σιγόβρασε μέχρι να μαλακώσει το κρέας. Στο μεταξύ, ψιλόκοψε το κρεμμύδι, τρίψε το καρότο και κόψε τις πατάτες σε κύβους.',
+          en: 'Add the bay leaf and simmer until the meat is tender. Meanwhile, chop the onion, grate the carrot and dice the potatoes.',
+          ru: 'Добавь лавровый лист и вари на слабом огне до мягкости мяса. Тем временем измельчи лук, натри морковь и нарежь картофель кубиками.',
         },
-        {
-          minutes: 60,
-          a: {
-            el: 'Ψιλόκοψε το κρεμμύδι, τρίψε το καρότο και κόψε τις πατάτες σε κύβους.',
-            en: 'Chop the onion, grate the carrot and dice the potatoes.',
-            ru: 'Измельчи лук, натри морковь и нарежь картофель кубиками.',
-          },
-        },
+        { minutes: 60 },
       ),
       step(
         {
-          el: 'Βάλε τις πατάτες και το πλυμένο κεχρί στη σούπα.',
-          en: 'Add the potatoes and the rinsed millet to the soup.',
-          ru: 'Положи в суп картофель и промытое пшено.',
+          el: 'Βάλε τις πατάτες και το πλυμένο κεχρί στη σούπα. Στο μεταξύ, τσιγάρισε το κρεμμύδι και το καρότο στο λάδι και μετά βάλε τον πελτέ.',
+          en: 'Add the potatoes and the rinsed millet to the soup. Meanwhile, fry the onion and carrot in the oil, then stir in the tomato paste.',
+          ru: 'Положи в суп картофель и промытое пшено. Тем временем обжарь лук и морковь в масле, затем добавь томатную пасту.',
         },
-        {
-          minutes: 15,
-          b: {
-            el: 'Τσιγάρισε το κρεμμύδι και το καρότο στο λάδι και μετά βάλε τον πελτέ.',
-            en: 'Fry the onion and carrot in the oil, then stir in the tomato paste.',
-            ru: 'Обжарь лук и морковь в масле, затем добавь томатную пасту.',
-          },
-        },
+        { minutes: 15 },
       ),
       step(
         {
@@ -1143,20 +865,11 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
         en: 'Heat a pan well with a little butter. Pour in a small ladle of batter and swirl to spread it.',
         ru: 'Хорошо разогрей сковороду с кусочком масла. Влей маленький половник теста и поверни сковороду, чтобы оно растеклось.',
       }),
-      step(
-        {
-          el: 'Ψήσε κάθε κρέπα περίπου ένα λεπτό από κάθε πλευρά και στοίβαξέ τες.',
-          en: 'Cook each one for about a minute on each side and stack them.',
-          ru: 'Жарь каждый блин около минуты с каждой стороны и складывай стопкой.',
-        },
-        {
-          b: {
-            el: 'Βάζε λίγο βούτυρο σε κάθε ζεστή κρέπα.',
-            en: 'Put a little butter on each hot pancake.',
-            ru: 'Клади немного масла на каждый горячий блин.',
-          },
-        },
-      ),
+      step({
+        el: 'Ψήσε κάθε κρέπα περίπου ένα λεπτό από κάθε πλευρά και στοίβαξέ τες. Βάζε λίγο βούτυρο σε κάθε ζεστή κρέπα.',
+        en: 'Cook each one for about a minute on each side and stack them. Put a little butter on each hot pancake.',
+        ru: 'Жарь каждый блин около минуты с каждой стороны и складывай стопкой. Клади немного масла на каждый горячий блин.',
+      }),
       step({
         el: 'Σέρβιρέ τες με ξινή κρέμα και μέλι.',
         en: 'Serve with sour cream and honey.',
@@ -1205,33 +918,19 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
       ),
       step(
         {
-          el: 'Πλάσε μπαλάκια, δύο για κάθε άτομο, και βάλε τα κοντά κοντά σε λαδωμένο ταψί. Άφησέ τα να φουσκώσουν ξανά.',
-          en: 'Shape balls, two for each person, and set them close together in an oiled tin. Let them rise again.',
-          ru: 'Скатай шарики, по два на человека, и уложи близко друг к другу в смазанную форму. Дай подняться ещё раз.',
+          el: 'Πλάσε μπαλάκια, δύο για κάθε άτομο, και βάλε τα κοντά κοντά σε λαδωμένο ταψί. Άφησέ τα να φουσκώσουν ξανά. Στο μεταξύ, άναψε τον φούρνο στους 190° και χτύπα το αυγό.',
+          en: 'Shape balls, two for each person, and set them close together in an oiled tin. Let them rise again. Meanwhile, heat the oven to 190° and beat the egg.',
+          ru: 'Скатай шарики, по два на человека, и уложи близко друг к другу в смазанную форму. Дай подняться ещё раз. Тем временем разогрей духовку до 190° и взбей яйцо.',
         },
-        {
-          minutes: 20,
-          a: {
-            el: 'Άναψε τον φούρνο στους 190° και χτύπα το αυγό.',
-            en: 'Heat the oven to 190° and beat the egg.',
-            ru: 'Разогрей духовку до 190° и взбей яйцо.',
-          },
-        },
+        { minutes: 20 },
       ),
       step(
         {
-          el: 'Άλειψέ τα με το αυγό και ψήσε στους 190° μέχρι να ροδίσουν.',
-          en: 'Brush with the egg and bake at 190° until golden.',
-          ru: 'Смажь яйцом и выпекай при 190° до румяности.',
+          el: 'Άλειψέ τα με το αυγό και ψήσε στους 190° μέχρι να ροδίσουν. Στο μεταξύ, λιώσε το σκόρδο και ανακάτεψέ το με το υπόλοιπο λάδι, τον άνηθο και αλάτι.',
+          en: 'Brush with the egg and bake at 190° until golden. Meanwhile, crush the garlic and mix it with the rest of the oil, the dill and salt.',
+          ru: 'Смажь яйцом и выпекай при 190° до румяности. Тем временем раздави чеснок и смешай с оставшимся маслом, укропом и солью.',
         },
-        {
-          minutes: 20,
-          b: {
-            el: 'Λιώσε το σκόρδο και ανακάτεψέ το με το υπόλοιπο λάδι, τον άνηθο και αλάτι.',
-            en: 'Crush the garlic and mix it with the rest of the oil, the dill and salt.',
-            ru: 'Раздави чеснок и смешай с оставшимся маслом, укропом и солью.',
-          },
-        },
+        { minutes: 20 },
       ),
       step({
         el: 'Άλειψε τα ζεστά ψωμάκια με το σκορδόλαδο.',
@@ -1258,18 +957,11 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Ξέπλυνε το φαγόπυρο. Βάλε για κάθε φλιτζάνι δύο φλιτζάνια νερό και αλάτι, σκέπασε και σιγόβρασε χωρίς να ανακατεύεις.',
-          en: 'Rinse the buckwheat. For each cup add two cups of water and some salt, cover and simmer without stirring.',
-          ru: 'Промой гречку. На каждую чашку влей две чашки воды, посоли, накрой и вари на слабом огне, не мешая.',
+          el: 'Ξέπλυνε το φαγόπυρο. Βάλε για κάθε φλιτζάνι δύο φλιτζάνια νερό και αλάτι, σκέπασε και σιγόβρασε χωρίς να ανακατεύεις. Στο μεταξύ, κόψε τα μανιτάρια σε φέτες και ψιλόκοψε το κρεμμύδι.',
+          en: 'Rinse the buckwheat. For each cup add two cups of water and some salt, cover and simmer without stirring. Meanwhile, slice the mushrooms and chop the onion.',
+          ru: 'Промой гречку. На каждую чашку влей две чашки воды, посоли, накрой и вари на слабом огне, не мешая. Тем временем нарежь грибы ломтиками и измельчи лук.',
         },
-        {
-          minutes: 15,
-          b: {
-            el: 'Κόψε τα μανιτάρια σε φέτες και ψιλόκοψε το κρεμμύδι.',
-            en: 'Slice the mushrooms and chop the onion.',
-            ru: 'Нарежь грибы ломтиками и измельчи лук.',
-          },
-        },
+        { minutes: 15 },
       ),
       step({
         el: 'Βγάλε το από τη φωτιά, βάλε το μισό βούτυρο και άφησέ το σκεπασμένο.',
@@ -1278,14 +970,11 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
       }),
       step(
         {
-          el: 'Τηγάνισε τα μανιτάρια στο λάδι σε δυνατή φωτιά, μέχρι να φύγει το νερό τους και να ροδίσουν.',
-          en: 'Fry the mushrooms in the oil over high heat until their water is gone and they are golden.',
-          ru: 'Жарь грибы в растительном масле на сильном огне, пока не выпарится вода и они не зарумянятся.',
+          el: 'Ψιλόκοψε τον άνηθο. Τηγάνισε τα μανιτάρια στο λάδι σε δυνατή φωτιά, μέχρι να φύγει το νερό τους και να ροδίσουν.',
+          en: 'Chop the dill. Fry the mushrooms in the oil over high heat until their water is gone and they are golden.',
+          ru: 'Измельчи укроп. Жарь грибы в растительном масле на сильном огне, пока не выпарится вода и они не зарумянятся.',
         },
-        {
-          minutes: 8,
-          a: { el: 'Ψιλόκοψε τον άνηθο.', en: 'Chop the dill.', ru: 'Измельчи укроп.' },
-        },
+        { minutes: 8 },
       ),
       step(
         {
@@ -1322,18 +1011,11 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Βράσε τις πατάτες και το καρότο με τη φλούδα μέχρι να μαλακώσουν.',
-          en: 'Boil the potatoes and carrot in their skins until tender.',
-          ru: 'Отвари картофель и морковь в кожуре до мягкости.',
+          el: 'Βράσε τις πατάτες και το καρότο με τη φλούδα μέχρι να μαλακώσουν. Στο μεταξύ, βράσε τα αυγά σφιχτά για δέκα λεπτά και τον αρακά για τρία.',
+          en: 'Boil the potatoes and carrot in their skins until tender. Meanwhile, hard-boil the eggs for ten minutes and cook the peas for three.',
+          ru: 'Отвари картофель и морковь в кожуре до мягкости. Тем временем свари яйца вкрутую, десять минут, а горошек три минуты.',
         },
-        {
-          minutes: 25,
-          b: {
-            el: 'Βράσε τα αυγά σφιχτά για δέκα λεπτά και τον αρακά για τρία.',
-            en: 'Hard-boil the eggs for ten minutes and cook the peas for three.',
-            ru: 'Свари яйца вкрутую, десять минут, а горошек три минуты.',
-          },
-        },
+        { minutes: 25 },
       ),
       step(
         {
@@ -1343,20 +1025,11 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
         },
         { minutes: 20 },
       ),
-      step(
-        {
-          el: 'Καθάρισε τις πατάτες, το καρότο και τα αυγά και κόψε τα σε μικρούς κύβους.',
-          en: 'Peel the potatoes, carrot and eggs, and cut them into small cubes.',
-          ru: 'Очисти картофель, морковь и яйца и нарежь мелкими кубиками.',
-        },
-        {
-          a: {
-            el: 'Κόψε το ζαμπόν και τα αγγουράκια σε κύβους και ψιλόκοψε τα κρεμμυδάκια.',
-            en: 'Dice the ham and pickles and chop the spring onions.',
-            ru: 'Нарежь кубиками ветчину и огурцы и измельчи зелёный лук.',
-          },
-        },
-      ),
+      step({
+        el: 'Καθάρισε τις πατάτες, το καρότο και τα αυγά και κόψε τα σε μικρούς κύβους. Κόψε το ζαμπόν και τα αγγουράκια σε κύβους και ψιλόκοψε τα κρεμμυδάκια.',
+        en: 'Peel the potatoes, carrot and eggs, and cut them into small cubes. Dice the ham and pickles and chop the spring onions.',
+        ru: 'Очисти картофель, морковь и яйца и нарежь мелкими кубиками. Нарежь кубиками ветчину и огурцы и измельчи зелёный лук.',
+      }),
       step({
         el: 'Ανακάτεψέ τα όλα απαλά με τον αρακά, τη μαγιονέζα και πιπέρι. Δοκίμασε πριν βάλεις αλάτι.',
         en: 'Gently mix everything with the peas, mayonnaise and pepper. Taste before adding salt.',
@@ -1392,30 +1065,16 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
       atHome(INGREDIENTS.cinnamon, 0.25, 'teaspoon'),
     ],
     steps: [
-      step(
-        {
-          el: 'Λιώσε το βούτυρο με το μέλι σε χαμηλή φωτιά και άφησέ τα να κρυώσουν λίγο.',
-          en: 'Melt the butter with the honey over low heat and let it cool a little.',
-          ru: 'Растопи масло с мёдом на слабом огне и дай немного остыть.',
-        },
-        {
-          a: {
-            el: 'Άναψε τον φούρνο στους 170° και στρώσε μια μακρόστενη φόρμα με λαδόκολλα.',
-            en: 'Heat the oven to 170° and line a loaf tin with baking paper.',
-            ru: 'Разогрей духовку до 170° и выстели прямоугольную форму бумагой для выпечки.',
-          },
-        },
-      ),
-      step(
-        {
-          el: 'Χτύπα τα αυγά με τη ζάχαρη μέχρι να αφρίσουν. Βάλε το μέλι με το βούτυρο και την ξινή κρέμα.',
-          en: 'Beat the eggs with the sugar until foamy. Add the honey butter and the sour cream.',
-          ru: 'Взбей яйца с сахаром до пены. Добавь мёд с маслом и сметану.',
-        },
-        {
-          b: { el: 'Χοντροκόψε τα καρύδια.', en: 'Chop the walnuts.', ru: 'Поруби грецкие орехи.' },
-        },
-      ),
+      step({
+        el: 'Άναψε τον φούρνο στους 170° και στρώσε μια μακρόστενη φόρμα με λαδόκολλα. Λιώσε το βούτυρο με το μέλι σε χαμηλή φωτιά και άφησέ τα να κρυώσουν λίγο.',
+        en: 'Heat the oven to 170° and line a loaf tin with baking paper. Melt the butter with the honey over low heat and let it cool a little.',
+        ru: 'Разогрей духовку до 170° и выстели прямоугольную форму бумагой для выпечки. Растопи масло с мёдом на слабом огне и дай немного остыть.',
+      }),
+      step({
+        el: 'Χτύπα τα αυγά με τη ζάχαρη μέχρι να αφρίσουν. Βάλε το μέλι με το βούτυρο και την ξινή κρέμα. Χοντροκόψε τα καρύδια.',
+        en: 'Beat the eggs with the sugar until foamy. Add the honey butter and the sour cream. Chop the walnuts.',
+        ru: 'Взбей яйца с сахаром до пены. Добавь мёд с маслом и сметану. Поруби грецкие орехи.',
+      }),
       step({
         el: 'Ανακάτεψε το αλεύρι, το μπέικιν πάουντερ, την κανέλα και λίγο αλάτι και βάλε τα στα υγρά. Σταμάτα μόλις ενωθούν και ρίξε τα καρύδια.',
         en: 'Mix the flour, baking powder, cinnamon and a little salt, and add to the wet mixture. Stop as soon as it comes together and fold in the walnuts.',

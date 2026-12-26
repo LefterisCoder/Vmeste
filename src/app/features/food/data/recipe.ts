@@ -18,8 +18,6 @@ export interface CookingStep {
   readonly text: LocalizedText;
   /** Null for a step without a timer. */
   readonly minutes: number | null;
-  /** What the other person can do during this step. */
-  readonly meanwhile: { readonly person: PersonId; readonly task: LocalizedText } | null;
 }
 
 export type Cuisine = 'greek' | 'ukrainian' | 'other';

@@ -20,10 +20,12 @@ describe('CookPage', () => {
     return page;
   };
 
-  it('walks through the steps with a task for the other person', async () => {
+  it('walks through the steps', async () => {
     const page = await open();
     expect(page.text).toContain('Step 1 of 6');
-    expect(page.text).toContain('Meanwhile, Olena Cut the peppers into wide strips.');
+    // Written for one cook: nothing is left to the other person.
+    expect(page.text).toContain('Cut the peppers into wide strips.');
+    expect(page.text).not.toContain('Olena');
     expect(page.button('Back').disabled).toBe(true);
     expect(page.text).not.toContain('Start timer');
 
@@ -62,5 +64,26 @@ describe('CookPage', () => {
     await page.click(page.button('Finish'));
     expect(navigate).toHaveBeenCalledWith('/food', { replaceUrl: true });
     expect(TestBed.inject(RecipeSessions).get('spetzofai').step).toBeNull();
+  });
+
+  it('shows all steps on one page, each with its own timer, and remembers that', async () => {
+    const page = await open();
+    await page.click(page.button('All steps'));
+    expect(page.text).toContain('Cut the sausage into thick coins.');
+    expect(page.text).toContain('Taste, add salt if it needs it, and serve.');
+    expect(page.text).toContain('6:00');
+    expect(page.text).toContain('25:00');
+    expect(page.text).not.toContain('Next step');
+
+    await page.click(page.button('Start timer'));
+    expect(page.text).toContain('Pause');
+    page.fixture.destroy();
+
+    const again = await PageDriver.open(CookPage, { recipeId: 'spetzofai' });
+    await vi.waitFor(() => expect(again.text).toContain('Pause'));
+    // One by one continues at the step whose timer was started.
+    await again.click(again.button('Step by step'));
+    expect(again.text).toContain('Step 2 of 6');
+    expect(again.text).toContain('Pause');
   });
 });

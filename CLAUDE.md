@@ -52,6 +52,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - "Buy again" shows the view `often_bought`. A database trigger fills `purchases` when an item is ticked, and forgets it when it is unticked.
 - Recipe amounts are for one person. Format them with `I18n.amount()` after `scaleAmount()`.
 - Texts with a count use `I18n.plural()` with keys ending in `.one`, `.few`, `.many` and `.other`.
+- Recipe steps are written for one cook. Preparation stands in the step where there is time for it, and nothing is addressed to the other person. The cooking screen shows them one by one or all on one page (`CookingView`).
 - `RecipeSessions` keeps ticks, the cooking step and timers on the phone. Timers store their end time, never a countdown.
 - Screens with the tab bar are children of `TabLayout` in `app.routes.ts`. Full-screen ones are next to it.
 - Money is whole cents. New ids come from `newId()`, which also works without HTTPS.

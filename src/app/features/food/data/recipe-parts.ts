@@ -4,11 +4,6 @@ import type { CookingStep, Ingredient } from './recipe';
 
 type IngredientName = Pick<Ingredient, 'id' | 'name' | 'aisle'>;
 
-type StepOptions = { /** Starts a timer. */ readonly minutes?: number } & (
-  | { readonly a?: LocalizedText; readonly b?: never }
-  | { readonly b?: LocalizedText; readonly a?: never }
-);
-
 /** An ingredient to buy, with the amount for one person. */
 export function toBuy(
   ingredient: IngredientName,
@@ -27,12 +22,10 @@ export function atHome(
   return { ...toBuy(ingredient, value, unit), usuallyAtHome: true };
 }
 
-/** A cooking step. `a` or `b` is what that person can do meanwhile. */
-export function step(text: LocalizedText, { minutes, a, b }: StepOptions = {}): CookingStep {
-  const meanwhile = a
-    ? ({ person: 'a', task: a } as const)
-    : b
-      ? ({ person: 'b', task: b } as const)
-      : null;
-  return { text, minutes: minutes ?? null, meanwhile };
+/** A cooking step, written for one cook. `minutes` gives it a timer. */
+export function step(
+  text: LocalizedText,
+  { minutes }: { readonly minutes?: number } = {},
+): CookingStep {
+  return { text, minutes: minutes ?? null };
 }

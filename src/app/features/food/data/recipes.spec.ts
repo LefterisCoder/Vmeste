@@ -12,7 +12,6 @@ describe('RECIPES', () => {
       recipe.note,
       ...recipe.ingredients.map(({ name }) => name),
       ...recipe.steps.map(({ text }) => text),
-      ...recipe.steps.flatMap(({ meanwhile }) => (meanwhile ? [meanwhile.task] : [])),
     ];
     for (const { el, en, ru } of texts) {
       expect(el).toMatch(/^[\p{Script=Greek}\P{L}]+$/u);

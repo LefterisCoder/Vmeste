@@ -1,0 +1,47 @@
+:host {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.button {
+  flex: 1 1 6.5rem;
+  max-width: 8.75rem;
+  min-height: 3.5rem;
+  padding-inline: 0.75rem;
+}
+
+.time-up {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.clock {
+  font-size: 3.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+@media (max-width: 360px), (max-height: 700px) {
+  .clock {
+    font-size: 3rem;
+  }
+}
+
+/* In the list of all steps. */
+:host(.compact) {
+  align-items: center;
+
+  .button {
+    min-height: 3rem;
+  }
+
+  .clock {
+    font-size: 2rem;
+    letter-spacing: -1px;
+  }
+}

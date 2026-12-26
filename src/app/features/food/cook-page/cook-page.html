@@ -7,74 +7,96 @@
     >
       <app-icon name="close" />
     </a>
-    @if (steps(); as steps) {
-      <p class="count">
-        {{
-          i18n.translate('cook.step', {
-            step: i18n.number(index() + 1),
-            total: i18n.number(steps.length),
-          })
-        }}
-      </p>
+    @if (steps()) {
+      <div class="views" role="group" [attr.aria-label]="i18n.translate('cook.view')">
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="view.current() === 'oneByOne'"
+          (click)="view.use('oneByOne')"
+        >
+          {{ i18n.translate('cook.oneByOne') }}
+        </button>
+        <button
+          type="button"
+          class="chip"
+          [attr.aria-pressed]="view.current() === 'allSteps'"
+          (click)="view.use('allSteps')"
+        >
+          {{ i18n.translate('cook.allSteps') }}
+        </button>
+      </div>
     }
   </header>
 
-  @if (steps(); as steps) {
-    <div class="progress" aria-hidden="true">
-      @for (step of steps; track $index) {
-        <span [class.done]="$index <= index()"></span>
-      }
-    </div>
-
-    <div class="step" aria-live="polite">
-      <h1>{{ step()?.text }}</h1>
-      @if (step()?.meanwhile; as meanwhile) {
-        <div class="meanwhile">
-          <h2>
-            <span class="dot person-mark" [attr.data-person]="meanwhile.person"></span>
-            {{ meanwhile.title }}
-          </h2>
-          <p>{{ meanwhile.task }}</p>
-        </div>
-      }
-    </div>
-
-    <div class="bottom">
-      @if (timer(); as timer) {
-        <div class="timer">
-          <div>
-            <p class="time-up" role="alert">
-              @if (timer.finished) {
-                {{ i18n.translate('cook.timeUp') }}
+  @if (recipe(); as recipe) {
+    @if (view.current() === 'allSteps') {
+      <div class="all">
+        <h1>{{ i18n.pick(recipe.name) }}</h1>
+        <ol>
+          @for (step of recipe.steps; track $index) {
+            <li>
+              <span class="number" aria-hidden="true">{{ i18n.number($index + 1) }}</span>
+              <p>{{ i18n.pick(step.text) }}</p>
+              @if (step.minutes; as minutes) {
+                <app-step-timer
+                  class="compact"
+                  [recipeId]="recipeId()"
+                  [step]="$index"
+                  [minutes]="minutes"
+                />
               }
-            </p>
-            <span class="clock" role="timer">{{ timer.clock }}</span>
-          </div>
-          <button type="button" class="button button--primary" (click)="toggleTimer()">
-            {{ timer.action }}
-          </button>
-        </div>
-      }
-      <div class="actions">
-        <button
-          type="button"
-          class="button previous"
-          [disabled]="index() === 0"
-          (click)="goTo(index() - 1)"
-        >
-          {{ i18n.translate('cook.previous') }}
+            </li>
+          }
+        </ol>
+        <button type="button" class="button button--strong finish" (click)="finish()">
+          {{ i18n.translate('cook.finish') }}
         </button>
-        @if (isLast()) {
-          <button type="button" class="button button--strong" (click)="finish()">
-            {{ i18n.translate('cook.finish') }}
-          </button>
-        } @else {
-          <button type="button" class="button button--strong" (click)="goTo(index() + 1)">
-            {{ i18n.translate('cook.next') }}
-          </button>
+      </div>
+    } @else if (recipe.steps[index()]; as step) {
+      <div class="progress" aria-hidden="true">
+        @for (step of recipe.steps; track $index) {
+          <span [class.done]="$index <= index()"></span>
         }
       </div>
-    </div>
+
+      <div class="step" aria-live="polite">
+        <p class="count">
+          {{
+            i18n.translate('cook.step', {
+              step: i18n.number(index() + 1),
+              total: i18n.number(recipe.steps.length),
+            })
+          }}
+        </p>
+        <h1 [class.long]="i18n.pick(step.text).length > longText">{{ i18n.pick(step.text) }}</h1>
+      </div>
+
+      <div class="bottom">
+        @if (step.minutes; as minutes) {
+          <app-step-timer [recipeId]="recipeId()" [step]="index()" [minutes]="minutes" />
+        }
+        <div class="actions">
+          <button
+            type="button"
+            class="button previous"
+            [disabled]="index() === 0"
+            (click)="goTo(index() - 1)"
+          >
+            {{ i18n.translate('cook.previous') }}
+          </button>
+          @if (isLast()) {
+            <button type="button" class="button button--strong" (click)="finish()">
+              {{ i18n.translate('cook.finish') }}
+            </button>
+          } @else {
+            <button type="button" class="button button--strong" (click)="goTo(index() + 1)">
+              {{ i18n.translate('cook.next') }}
+            </button>
+          }
+        </div>
+      </div>
+    }
   } @else if (recipes.value()) {
     <p class="message">{{ i18n.translate('recipe.missing') }}</p>
   } @else if (recipes.failed()) {

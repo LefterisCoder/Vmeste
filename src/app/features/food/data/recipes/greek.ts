@@ -22,34 +22,18 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       atHome(INGREDIENTS.oregano, 0.5, 'teaspoon'),
     ],
     steps: [
+      step({
+        el: 'Κόψε το λουκάνικο σε χοντρές ροδέλες. Κόψε τις πιπεριές σε φαρδιές λωρίδες.',
+        en: 'Cut the sausage into thick coins. Cut the peppers into wide strips.',
+        ru: 'Нарежь колбасу толстыми кружками. Нарежь перец широкими полосками.',
+      }),
       step(
         {
-          el: 'Κόψε το λουκάνικο σε χοντρές ροδέλες.',
-          en: 'Cut the sausage into thick coins.',
-          ru: 'Нарежь колбасу толстыми кружками.',
+          el: 'Κόψε το κρεμμύδι σε φέτες και ψιλόκοψε το σκόρδο. Ρόδισε το λουκάνικο σε φαρδύ τηγάνι, βγάλ’ το και κράτησε το λίπος.',
+          en: 'Slice the onion and chop the garlic. Brown the sausage in a wide pan, then lift it out and keep the fat.',
+          ru: 'Нарежь лук и измельчи чеснок. Обжарь колбасу в широкой сковороде, затем вынь её и оставь жир.',
         },
-        {
-          b: {
-            el: 'Κόψε τις πιπεριές σε φαρδιές λωρίδες.',
-            en: 'Cut the peppers into wide strips.',
-            ru: 'Нарежь перец широкими полосками.',
-          },
-        },
-      ),
-      step(
-        {
-          el: 'Ρόδισε το λουκάνικο σε φαρδύ τηγάνι, βγάλ’ το και κράτησε το λίπος.',
-          en: 'Brown the sausage in a wide pan, then lift it out and keep the fat.',
-          ru: 'Обжарь колбасу в широкой сковороде, затем вынь её и оставь жир.',
-        },
-        {
-          minutes: 6,
-          b: {
-            el: 'Κόψε το κρεμμύδι σε φέτες και ψιλόκοψε το σκόρδο.',
-            en: 'Slice the onion and chop the garlic.',
-            ru: 'Нарежь лук и измельчи чеснок.',
-          },
-        },
+        { minutes: 6 },
       ),
       step(
         {
@@ -57,14 +41,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
           en: 'Soften the peppers and onion in the same pan with the olive oil.',
           ru: 'Туши перец и лук до мягкости в той же сковороде с оливковым маслом.',
         },
-        {
-          minutes: 10,
-          a: {
-            el: 'Άνοιξε τις ντομάτες και μέτρησε το κρασί.',
-            en: 'Open the tomatoes and measure the wine.',
-            ru: 'Открой помидоры и отмерь вино.',
-          },
-        },
+        { minutes: 10 },
       ),
       step(
         {
@@ -76,18 +53,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       ),
       step(
         {
-          el: 'Ρίξε τις ντομάτες, τη ρίγανη και το λουκάνικο. Σιγόβρασε μέχρι να δέσει η σάλτσα και να ψηθεί καλά το λουκάνικο.',
-          en: 'Add the tomatoes, oregano and sausage. Simmer until thick and the sausage is cooked through.',
-          ru: 'Добавь помидоры, орегано и колбасу. Туши, пока соус не загустеет, а колбаса полностью не приготовится.',
+          el: 'Ρίξε τις ντομάτες, τη ρίγανη και το λουκάνικο. Σιγόβρασε μέχρι να δέσει η σάλτσα και να ψηθεί καλά το λουκάνικο. Στο μεταξύ, κόψε ψωμί.',
+          en: 'Add the tomatoes, oregano and sausage. Simmer until thick and the sausage is cooked through. Meanwhile, cut the bread.',
+          ru: 'Добавь помидоры, орегано и колбасу. Туши, пока соус не загустеет, а колбаса полностью не приготовится. Тем временем нарежь хлеб.',
         },
-        {
-          minutes: 25,
-          b: {
-            el: 'Κόψε ψωμί και στρώσε το τραπέζι.',
-            en: 'Cut the bread and set the table.',
-            ru: 'Нарежь хлеб и накрой на стол.',
-          },
-        },
+        { minutes: 25 },
       ),
       step({
         el: 'Δοκίμασε, βάλε αλάτι αν χρειάζεται και σέρβιρε.',
@@ -114,28 +84,16 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       atHome(INGREDIENTS.oregano, 0.5, 'teaspoon'),
     ],
     steps: [
-      step(
-        {
-          el: 'Κόψε τις ντομάτες σε φέτες.',
-          en: 'Cut the tomatoes into wedges.',
-          ru: 'Нарежь помидоры дольками.',
-        },
-        {
-          b: {
-            el: 'Κόψε το αγγούρι και την πιπεριά σε ροδέλες.',
-            en: 'Slice the cucumber and the pepper.',
-            ru: 'Нарежь огурец и перец кружками.',
-          },
-        },
-      ),
-      step(
-        {
-          el: 'Κόψε το κρεμμύδι όσο πιο λεπτά μπορείς.',
-          en: 'Slice the onion as thin as you can.',
-          ru: 'Нарежь лук как можно тоньше.',
-        },
-        { b: { el: 'Κόψε ψωμί.', en: 'Cut the bread.', ru: 'Нарежь хлеб.' } },
-      ),
+      step({
+        el: 'Κόψε τις ντομάτες σε φέτες. Κόψε το αγγούρι και την πιπεριά σε ροδέλες.',
+        en: 'Cut the tomatoes into wedges. Slice the cucumber and the pepper.',
+        ru: 'Нарежь помидоры дольками. Нарежь огурец и перец кружками.',
+      }),
+      step({
+        el: 'Κόψε το κρεμμύδι όσο πιο λεπτά μπορείς. Κόψε ψωμί.',
+        en: 'Slice the onion as thin as you can. Cut the bread.',
+        ru: 'Нарежь лук как можно тоньше. Нарежь хлеб.',
+      }),
       step({
         el: 'Βάλε τα όλα σε μπολ με τις ελιές και λίγο αλάτι.',
         en: 'Put everything in a bowl with the olives and a little salt.',
@@ -167,18 +125,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Ψιλόκοψε το κρεμμύδι και μαλάκωσέ το στο ελαιόλαδο.',
-          en: 'Chop the onion and soften it in the olive oil.',
-          ru: 'Измельчи лук и туши его в оливковом масле до мягкости.',
+          el: 'Ψιλόκοψε το σκόρδο και στέγνωσε τις γαρίδες. Ψιλόκοψε το κρεμμύδι και μαλάκωσέ το στο ελαιόλαδο.',
+          en: 'Chop the garlic and pat the shrimp dry. Chop the onion and soften it in the olive oil.',
+          ru: 'Измельчи чеснок и обсуши креветки. Измельчи лук и туши его в оливковом масле до мягкости.',
         },
-        {
-          minutes: 6,
-          b: {
-            el: 'Ψιλόκοψε το σκόρδο και στέγνωσε τις γαρίδες.',
-            en: 'Chop the garlic and pat the shrimp dry.',
-            ru: 'Измельчи чеснок и обсуши креветки.',
-          },
-        },
+        { minutes: 6 },
       ),
       step(
         {
@@ -190,18 +141,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       ),
       step(
         {
-          el: 'Ρίξε τις ντομάτες και σιγόβρασε μέχρι να δέσει η σάλτσα.',
-          en: 'Add the tomatoes and simmer until thick.',
-          ru: 'Добавь помидоры и туши, пока соус не загустеет.',
+          el: 'Ρίξε τις ντομάτες και σιγόβρασε μέχρι να δέσει η σάλτσα. Στο μεταξύ, τρίψε τη φέτα και κόψε ψωμί.',
+          en: 'Add the tomatoes and simmer until thick. Meanwhile, crumble the feta and cut the bread.',
+          ru: 'Добавь помидоры и туши, пока соус не загустеет. Тем временем раскроши фету и нарежь хлеб.',
         },
-        {
-          minutes: 12,
-          b: {
-            el: 'Τρίψε τη φέτα και κόψε ψωμί.',
-            en: 'Crumble the feta and cut the bread.',
-            ru: 'Раскроши фету и нарежь хлеб.',
-          },
-        },
+        { minutes: 12 },
       ),
       step(
         {
@@ -243,18 +187,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Στράγγισε τα μουλιασμένα φασόλια, σκέπασέ τα με καθαρό νερό και βράσε τα δυνατά.',
-          en: 'Drain the soaked beans, cover them with fresh water and boil them hard.',
-          ru: 'Слей замоченную фасоль, залей свежей водой и дай ей сильно покипеть.',
+          el: 'Στράγγισε τα μουλιασμένα φασόλια, σκέπασέ τα με καθαρό νερό και βράσε τα δυνατά. Στο μεταξύ, ψιλόκοψε τα καρότα, το σέλερι και το κρεμμύδι.',
+          en: 'Drain the soaked beans, cover them with fresh water and boil them hard. Meanwhile, chop the carrots, celery and onion.',
+          ru: 'Слей замоченную фасоль, залей свежей водой и дай ей сильно покипеть. Тем временем нарежь морковь, сельдерей и лук.',
         },
-        {
-          minutes: 10,
-          b: {
-            el: 'Ψιλόκοψε τα καρότα, το σέλερι και το κρεμμύδι.',
-            en: 'Chop the carrots, celery and onion.',
-            ru: 'Нарежь морковь, сельдерей и лук.',
-          },
-        },
+        { minutes: 10 },
       ),
       step(
         {
@@ -266,18 +203,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       ),
       step(
         {
-          el: 'Ρίξε τα λαχανικά, τις ντομάτες και το μισό ελαιόλαδο. Σιγόβρασε μέχρι να μαλακώσουν τα φασόλια.',
-          en: 'Add the vegetables, the tomatoes and half the olive oil. Simmer until the beans are soft.',
-          ru: 'Добавь овощи, помидоры и половину масла. Вари, пока фасоль не станет мягкой.',
+          el: 'Ρίξε τα λαχανικά, τις ντομάτες και το μισό ελαιόλαδο. Σιγόβρασε μέχρι να μαλακώσουν τα φασόλια. Στο μεταξύ, κόψε ψωμί.',
+          en: 'Add the vegetables, the tomatoes and half the olive oil. Simmer until the beans are soft. Meanwhile, cut the bread.',
+          ru: 'Добавь овощи, помидоры и половину масла. Вари, пока фасоль не станет мягкой. Тем временем нарежь хлеб.',
         },
-        {
-          minutes: 45,
-          a: {
-            el: 'Κόψε ψωμί και στρώσε το τραπέζι.',
-            en: 'Cut the bread and set the table.',
-            ru: 'Нарежь хлеб и накрой на стол.',
-          },
-        },
+        { minutes: 45 },
       ),
       step({
         el: 'Βάλε αλάτι και το υπόλοιπο ελαιόλαδο και σέρβιρε.',
@@ -304,29 +234,19 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Σκέπασε με νερό το κοτόπουλο, το καρότο και το κρεμμύδι. Σιγόβρασε μέχρι να ψηθεί καλά το κοτόπουλο.',
-          en: 'Cover the chicken, carrot and onion with water. Simmer until the chicken is cooked through.',
-          ru: 'Залей водой курицу, морковь и лук. Вари на слабом огне, пока курица полностью не приготовится.',
+          el: 'Σκέπασε με νερό το κοτόπουλο, το καρότο και το κρεμμύδι. Σιγόβρασε μέχρι να ψηθεί καλά το κοτόπουλο. Στο μεταξύ, στύψε τα λεμόνια.',
+          en: 'Cover the chicken, carrot and onion with water. Simmer until the chicken is cooked through. Meanwhile, squeeze the lemons.',
+          ru: 'Залей водой курицу, морковь и лук. Вари на слабом огне, пока курица полностью не приготовится. Тем временем выжми сок из лимонов.',
         },
-        {
-          minutes: 30,
-          b: { el: 'Στύψε τα λεμόνια.', en: 'Squeeze the lemons.', ru: 'Выжми сок из лимонов.' },
-        },
+        { minutes: 30 },
       ),
       step(
         {
-          el: 'Βγάλε το κοτόπουλο και τα λαχανικά και βράσε το ρύζι στον ζωμό.',
-          en: 'Lift out the chicken and vegetables, then cook the rice in the broth.',
-          ru: 'Вынь курицу и овощи и свари рис в бульоне.',
+          el: 'Βγάλε το κοτόπουλο και τα λαχανικά και βράσε το ρύζι στον ζωμό. Στο μεταξύ, ξεψάχνισε το κοτόπουλο.',
+          en: 'Lift out the chicken and vegetables, then cook the rice in the broth. Meanwhile, shred the chicken.',
+          ru: 'Вынь курицу и овощи и свари рис в бульоне. Тем временем разбери курицу на волокна.',
         },
-        {
-          minutes: 15,
-          b: {
-            el: 'Ξεψάχνισε το κοτόπουλο.',
-            en: 'Shred the chicken.',
-            ru: 'Разбери курицу на волокна.',
-          },
-        },
+        { minutes: 15 },
       ),
       step({
         el: 'Βγάλε την κατσαρόλα από τη φωτιά. Χτύπησε τα αυγά με τον χυμό λεμονιού σε ένα μπολ.',
@@ -377,18 +297,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Κόψε τις μελιτζάνες και τις πατάτες σε φέτες ενός εκατοστού. Λάδωσε και αλάτισέ τες και ψήσε τες στους 200° μέχρι να μαλακώσουν.',
-          en: 'Cut the eggplant and potatoes into slices one centimetre thick. Oil and salt them, then roast at 200° until soft.',
-          ru: 'Нарежь баклажаны и картофель кружками толщиной в сантиметр. Смажь маслом, посоли и запекай при 200° до мягкости.',
+          el: 'Κόψε τις μελιτζάνες και τις πατάτες σε φέτες ενός εκατοστού. Λάδωσε και αλάτισέ τες και ψήσε τες στους 200° μέχρι να μαλακώσουν. Στο μεταξύ, ψιλόκοψε το κρεμμύδι και τρίψε το τυρί.',
+          en: 'Cut the eggplant and potatoes into slices one centimetre thick. Oil and salt them, then roast at 200° until soft. Meanwhile, chop the onion and grate the cheese.',
+          ru: 'Нарежь баклажаны и картофель кружками толщиной в сантиметр. Смажь маслом, посоли и запекай при 200° до мягкости. Тем временем измельчи лук и натри сыр.',
         },
-        {
-          minutes: 30,
-          b: {
-            el: 'Ψιλόκοψε το κρεμμύδι και τρίψε το τυρί.',
-            en: 'Chop the onion and grate the cheese.',
-            ru: 'Измельчи лук и натри сыр.',
-          },
-        },
+        { minutes: 30 },
       ),
       step(
         {
@@ -404,14 +317,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
           en: 'Add the wine, tomatoes and cinnamon. Simmer until almost dry, then salt it.',
           ru: 'Добавь вино, помидоры и корицу. Туши, пока жидкость почти не выпарится, и посоли.',
         },
-        {
-          minutes: 20,
-          a: {
-            el: 'Μέτρησε το γάλα, το βούτυρο και το αλεύρι για την μπεσαμέλ.',
-            en: 'Measure the milk, butter and flour for the white sauce.',
-            ru: 'Отмерь молоко, масло и муку для бешамеля.',
-          },
-        },
+        { minutes: 20 },
       ),
       step(
         {
@@ -432,7 +338,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
           en: 'Layer potatoes, eggplant and beef in a deep dish and pour the sauce on top. Add the rest of the cheese and bake at 180° until golden.',
           ru: 'Выложи в форму слоями картофель, баклажаны и фарш, сверху залей соусом. Посыпь оставшимся сыром и запекай при 180° до золотистой корочки.',
         },
-        { minutes: 45, b: { el: 'Φτιάξε μια σαλάτα.', en: 'Make a salad.', ru: 'Сделай салат.' } },
+        { minutes: 45 },
       ),
       step(
         {
@@ -476,20 +382,13 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
           en: 'Fry the beef with the chopped onion in the olive oil until browned.',
           ru: 'Обжарь фарш с измельчённым луком на оливковом масле до румяного цвета.',
         },
-        {
-          minutes: 10,
-          a: {
-            el: 'Τρίψε το τυρί και βάλε νερό να βράσει για τα μακαρόνια.',
-            en: 'Grate the cheese and put on water for the pasta.',
-            ru: 'Натри сыр и поставь воду для макарон.',
-          },
-        },
+        { minutes: 10 },
       ),
       step(
         {
-          el: 'Ρίξε το κρασί, τις ντομάτες και την κανέλα. Σιγόβρασε μέχρι να φύγουν τα υγρά και αλάτισε.',
-          en: 'Add the wine, tomatoes and cinnamon. Simmer until almost dry, then salt it.',
-          ru: 'Добавь вино, помидоры и корицу. Туши, пока жидкость почти не выпарится, и посоли.',
+          el: 'Ρίξε το κρασί, τις ντομάτες και την κανέλα. Σιγόβρασε μέχρι να φύγουν τα υγρά και αλάτισε. Στο μεταξύ, τρίψε το τυρί και βάλε νερό να βράσει για τα μακαρόνια.',
+          en: 'Add the wine, tomatoes and cinnamon. Simmer until almost dry, then salt it. Meanwhile, grate the cheese and put on water for the pasta.',
+          ru: 'Добавь вино, помидоры и корицу. Туши, пока жидкость почти не выпарится, и посоли. Тем временем натри сыр и поставь воду для макарон.',
         },
         { minutes: 20 },
       ),
@@ -499,14 +398,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
           en: 'Boil the pasta in salted water for two minutes less than the packet says. Drain it.',
           ru: 'Отвари макароны в подсоленной воде на две минуты меньше, чем указано на пачке. Слей воду.',
         },
-        {
-          minutes: 8,
-          b: {
-            el: 'Μέτρησε το γάλα, το βούτυρο και το αλεύρι.',
-            en: 'Measure the milk, butter and flour.',
-            ru: 'Отмерь молоко, масло и муку.',
-          },
-        },
+        { minutes: 8 },
       ),
       step(
         {
@@ -527,7 +419,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
           en: 'Layer the pasta with half the cheese, then the beef and the sauce. Add the rest of the cheese and bake at 180° until golden.',
           ru: 'Выложи в форму макароны с половиной сыра, затем фарш и соус. Посыпь оставшимся сыром и запекай при 180° до золотистой корочки.',
         },
-        { minutes: 45, b: { el: 'Φτιάξε μια σαλάτα.', en: 'Make a salad.', ru: 'Сделай салат.' } },
+        { minutes: 45 },
       ),
       step(
         {
@@ -561,34 +453,18 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       atHome(INGREDIENTS.oliveOil, 3, 'tablespoon'),
     ],
     steps: [
+      step({
+        el: 'Κόψε ένα καπάκι από τις ντομάτες και τις πιπεριές. Άδειασε τις ντομάτες με ένα κουτάλι και κράτησε τη σάρκα. Ψιλόκοψε το κρεμμύδι και τα μυρωδικά.',
+        en: 'Cut the tops off the tomatoes and peppers. Scoop out the tomatoes with a spoon and keep the flesh. Chop the onion and the herbs.',
+        ru: 'Срежь верхушки у помидоров и перцев. Вынь мякоть помидоров ложкой и сохрани её. Измельчи лук и зелень.',
+      }),
       step(
         {
-          el: 'Κόψε ένα καπάκι από τις ντομάτες και τις πιπεριές. Άδειασε τις ντομάτες με ένα κουτάλι και κράτησε τη σάρκα.',
-          en: 'Cut the tops off the tomatoes and peppers. Scoop out the tomatoes with a spoon and keep the flesh.',
-          ru: 'Срежь верхушки у помидоров и перцев. Вынь мякоть помидоров ложкой и сохрани её.',
+          el: 'Ψιλόκοψε τη σάρκα της ντομάτας. Μαλάκωσε το κρεμμύδι στο μισό ελαιόλαδο.',
+          en: 'Chop the tomato flesh. Soften the onion in half of the olive oil.',
+          ru: 'Измельчи мякоть помидоров. Потуши лук в половине оливкового масла до мягкости.',
         },
-        {
-          b: {
-            el: 'Ψιλόκοψε το κρεμμύδι και τα μυρωδικά.',
-            en: 'Chop the onion and the herbs.',
-            ru: 'Измельчи лук и зелень.',
-          },
-        },
-      ),
-      step(
-        {
-          el: 'Μαλάκωσε το κρεμμύδι στο μισό ελαιόλαδο.',
-          en: 'Soften the onion in half of the olive oil.',
-          ru: 'Потуши лук в половине оливкового масла до мягкости.',
-        },
-        {
-          minutes: 6,
-          b: {
-            el: 'Ψιλόκοψε τη σάρκα της ντομάτας.',
-            en: 'Chop the tomato flesh.',
-            ru: 'Измельчи мякоть помидоров.',
-          },
-        },
+        { minutes: 6 },
       ),
       step(
         {
@@ -596,19 +472,12 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
           en: 'Add the rice and half of the tomato flesh and simmer. Take off the heat, stir in the herbs and salt it.',
           ru: 'Добавь рис и половину мякоти и потуши. Сними с огня, вмешай зелень и посоли.',
         },
-        {
-          minutes: 5,
-          b: {
-            el: 'Κόψε τις πατάτες σε κυδωνάτες.',
-            en: 'Cut the potatoes into wedges.',
-            ru: 'Нарежь картофель дольками.',
-          },
-        },
+        { minutes: 5 },
       ),
       step({
-        el: 'Γέμισε τα λαχανικά ως τα τρία τέταρτα, γιατί το ρύζι φουσκώνει, και βάλε τα καπάκια. Στρώσε γύρω τις πατάτες.',
-        en: 'Fill the vegetables three quarters full, because the rice swells, and put the tops back. Tuck the potatoes around them.',
-        ru: 'Наполни овощи на три четверти, потому что рис разбухнет, и накрой верхушками. Разложи вокруг картофель.',
+        el: 'Κόψε τις πατάτες σε κυδωνάτες. Γέμισε τα λαχανικά ως τα τρία τέταρτα, γιατί το ρύζι φουσκώνει, και βάλε τα καπάκια. Στρώσε γύρω τις πατάτες.',
+        en: 'Cut the potatoes into wedges. Fill the vegetables three quarters full, because the rice swells, and put the tops back. Tuck the potatoes around them.',
+        ru: 'Нарежь картофель дольками. Наполни овощи на три четверти, потому что рис разбухнет, и накрой верхушками. Разложи вокруг картофель.',
       }),
       step(
         {
@@ -620,18 +489,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       ),
       step(
         {
-          el: 'Ξεσκέπασε και ψήσε μέχρι να ροδίσουν και να μαλακώσει το ρύζι. Βάλε λίγο νερό αν στεγνώσει το ταψί.',
-          en: 'Uncover and bake until browned and the rice is soft. Add a little water if the tray dries out.',
-          ru: 'Сними крышку и запекай, пока овощи не подрумянятся, а рис не станет мягким. Подлей воды, если противень пересох.',
+          el: 'Ξεσκέπασε και ψήσε μέχρι να ροδίσουν και να μαλακώσει το ρύζι. Βάλε λίγο νερό αν στεγνώσει το ταψί. Στο μεταξύ, κόψε φέτα και ψωμί.',
+          en: 'Uncover and bake until browned and the rice is soft. Add a little water if the tray dries out. Meanwhile, cut some feta and bread.',
+          ru: 'Сними крышку и запекай, пока овощи не подрумянятся, а рис не станет мягким. Подлей воды, если противень пересох. Тем временем нарежь фету и хлеб.',
         },
-        {
-          minutes: 35,
-          a: {
-            el: 'Κόψε φέτα και ψωμί.',
-            en: 'Cut some feta and bread.',
-            ru: 'Нарежь фету и хлеб.',
-          },
-        },
+        { minutes: 35 },
       ),
       step(
         {
@@ -669,43 +531,24 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Κόψε το κοτόπουλο σε κύβους τριών εκατοστών. Ανακάτεψέ το με το λεμόνι, τη ρίγανη, αλάτι και το περισσότερο λάδι και άφησέ το στο ψυγείο.',
-          en: 'Cut the chicken into three-centimetre cubes. Mix with the lemon juice, oregano, salt and most of the oil, and leave in the fridge.',
-          ru: 'Нарежь курицу кубиками по три сантиметра. Смешай с лимонным соком, орегано, солью и большей частью масла и убери в холодильник.',
+          el: 'Μούλιασε τα ξύλινα καλαμάκια σε νερό. Κόψε την ντομάτα και το κρεμμύδι. Κόψε το κοτόπουλο σε κύβους τριών εκατοστών. Ανακάτεψέ το με το λεμόνι, τη ρίγανη, αλάτι και το περισσότερο λάδι και άφησέ το στο ψυγείο.',
+          en: 'Soak wooden skewers in water. Slice the tomato and onion. Cut the chicken into three-centimetre cubes. Mix with the lemon juice, oregano, salt and most of the oil, and leave in the fridge.',
+          ru: 'Замочи деревянные шпажки в воде. Нарежь помидор и лук. Нарежь курицу кубиками по три сантиметра. Смешай с лимонным соком, орегано, солью и большей частью масла и убери в холодильник.',
         },
-        {
-          minutes: 30,
-          b: {
-            el: 'Μούλιασε τα ξύλινα καλαμάκια σε νερό. Κόψε την ντομάτα και το κρεμμύδι.',
-            en: 'Soak wooden skewers in water. Slice the tomato and onion.',
-            ru: 'Замочи деревянные шпажки в воде. Нарежь помидор и лук.',
-          },
-        },
+        { minutes: 30 },
       ),
-      step(
-        {
-          el: 'Τρίψε το αγγούρι, αλάτισέ το και στύψε το καλά. Ανακάτεψέ το με το γιαούρτι, το λιωμένο σκόρδο και το υπόλοιπο λάδι.',
-          en: 'Grate the cucumber, salt it and squeeze it well. Mix with the yogurt, crushed garlic and the rest of the oil.',
-          ru: 'Натри огурец, посоли и хорошо отожми. Смешай с йогуртом, давленым чесноком и оставшимся маслом.',
-        },
-        {
-          b: {
-            el: 'Πέρασε το κοτόπουλο στα καλαμάκια και πλύνε καλά τα χέρια σου.',
-            en: 'Thread the chicken onto the skewers, then wash your hands well.',
-            ru: 'Нанижи курицу на шпажки и хорошо вымой руки.',
-          },
-        },
-      ),
+      step({
+        el: 'Τρίψε το αγγούρι, αλάτισέ το και στύψε το καλά. Ανακάτεψέ το με το γιαούρτι, το λιωμένο σκόρδο και το υπόλοιπο λάδι. Πέρασε το κοτόπουλο στα καλαμάκια και πλύνε καλά τα χέρια σου.',
+        en: 'Grate the cucumber, salt it and squeeze it well. Mix with the yogurt, crushed garlic and the rest of the oil. Thread the chicken onto the skewers, then wash your hands well.',
+        ru: 'Натри огурец, посоли и хорошо отожми. Смешай с йогуртом, давленым чесноком и оставшимся маслом. Нанижи курицу на шпажки и хорошо вымой руки.',
+      }),
       step(
         {
           el: 'Ψήσε τα σουβλάκια σε καυτό γκριλ ή τηγάνι, γυρίζοντάς τα, μέχρι να μην είναι ροζ στη μέση.',
           en: 'Cook the skewers on a hot grill or in a hot pan, turning them, until no longer pink in the middle.',
           ru: 'Жарь шашлычки на горячем гриле или сковороде, переворачивая, пока мясо внутри не перестанет быть розовым.',
         },
-        {
-          minutes: 12,
-          a: { el: 'Στρώσε το τραπέζι.', en: 'Set the table.', ru: 'Накрой на стол.' },
-        },
+        { minutes: 12 },
       ),
       step(
         {
@@ -745,18 +588,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Μάρανε το σπανάκι σε μεγάλη κατσαρόλα. Στράγγισέ το, άφησέ το να κρυώσει και στύψε το πολύ καλά.',
-          en: 'Wilt the spinach in a large pot. Drain it, let it cool and squeeze it very dry.',
-          ru: 'Припусти шпинат в большой кастрюле. Откинь, дай остыть и очень хорошо отожми.',
+          el: 'Μάρανε το σπανάκι σε μεγάλη κατσαρόλα. Στράγγισέ το, άφησέ το να κρυώσει και στύψε το πολύ καλά. Στο μεταξύ, ψιλόκοψε τα κρεμμυδάκια και τον άνηθο.',
+          en: 'Wilt the spinach in a large pot. Drain it, let it cool and squeeze it very dry. Meanwhile, chop the spring onions and the dill.',
+          ru: 'Припусти шпинат в большой кастрюле. Откинь, дай остыть и очень хорошо отожми. Тем временем измельчи зелёный лук и укроп.',
         },
-        {
-          minutes: 5,
-          b: {
-            el: 'Ψιλόκοψε τα κρεμμυδάκια και τον άνηθο.',
-            en: 'Chop the spring onions and the dill.',
-            ru: 'Измельчи зелёный лук и укроп.',
-          },
-        },
+        { minutes: 5 },
       ),
       step(
         {
@@ -764,34 +600,18 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
           en: 'Soften the spring onions in a little of the oil.',
           ru: 'Потуши зелёный лук в небольшом количестве масла.',
         },
-        {
-          minutes: 4,
-          b: {
-            el: 'Θρυμμάτισε τη φέτα και χτύπα τα αυγά.',
-            en: 'Crumble the feta and beat the eggs.',
-            ru: 'Раскроши фету и взбей яйца.',
-          },
-        },
+        { minutes: 4 },
       ),
       step({
-        el: 'Ανακάτεψε σπανάκι, κρεμμυδάκια, άνηθο, φέτα και αυγά. Βάλε πιπέρι και μόνο λίγο αλάτι, γιατί η φέτα είναι αλμυρή.',
-        en: 'Mix the spinach, spring onions, dill, feta and eggs. Add pepper but only a little salt, because feta is salty.',
-        ru: 'Смешай шпинат, лук, укроп, фету и яйца. Поперчи и лишь немного посоли, потому что фета солёная.',
+        el: 'Θρυμμάτισε τη φέτα και χτύπα τα αυγά. Ανακάτεψε σπανάκι, κρεμμυδάκια, άνηθο, φέτα και αυγά. Βάλε πιπέρι και μόνο λίγο αλάτι, γιατί η φέτα είναι αλμυρή.',
+        en: 'Crumble the feta and beat the eggs. Mix the spinach, spring onions, dill, feta and eggs. Add pepper but only a little salt, because feta is salty.',
+        ru: 'Раскроши фету и взбей яйца. Смешай шпинат, лук, укроп, фету и яйца. Поперчи и лишь немного посоли, потому что фета солёная.',
       }),
-      step(
-        {
-          el: 'Στρώσε τα μισά φύλλα σε λαδωμένο ταψί, λαδώνοντας το καθένα. Άπλωσε τη γέμιση και σκέπασε με τα υπόλοιπα λαδωμένα φύλλα.',
-          en: 'Lay half the phyllo in an oiled tin, brushing each sheet with oil. Spread the filling and cover with the rest, oiled too.',
-          ru: 'Выложи половину листов фило в смазанную форму, смазывая каждый маслом. Распредели начинку и накрой остальными листами, тоже смазывая.',
-        },
-        {
-          a: {
-            el: 'Άναψε τον φούρνο στους 180°.',
-            en: 'Heat the oven to 180°.',
-            ru: 'Разогрей духовку до 180°.',
-          },
-        },
-      ),
+      step({
+        el: 'Άναψε τον φούρνο στους 180°. Στρώσε τα μισά φύλλα σε λαδωμένο ταψί, λαδώνοντας το καθένα. Άπλωσε τη γέμιση και σκέπασε με τα υπόλοιπα λαδωμένα φύλλα.',
+        en: 'Heat the oven to 180°. Lay half the phyllo in an oiled tin, brushing each sheet with oil. Spread the filling and cover with the rest, oiled too.',
+        ru: 'Разогрей духовку до 180°. Выложи половину листов фило в смазанную форму, смазывая каждый маслом. Распредели начинку и накрой остальными листами, тоже смазывая.',
+      }),
       step(
         {
           el: 'Χάραξε το πάνω φύλλο σε κομμάτια και ψήσε στους 180° μέχρι να γίνει χρυσαφένια και τραγανή.',
@@ -833,42 +653,24 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       atHome(INGREDIENTS.oliveOil, 2, 'tablespoon'),
     ],
     steps: [
-      step(
-        {
-          el: 'Μούλιασε το ψωμί σε νερό, στύψε το και τρίψε το σε μπολ.',
-          en: 'Soak the bread in water, squeeze it dry and crumble it into a bowl.',
-          ru: 'Замочи хлеб в воде, отожми и раскроши в миску.',
-        },
-        {
-          b: {
-            el: 'Τρίψε το κρεμμύδι και ψιλόκοψε τον δυόσμο.',
-            en: 'Grate the onion and chop the mint.',
-            ru: 'Натри лук и измельчи мяту.',
-          },
-        },
-      ),
+      step({
+        el: 'Μούλιασε το ψωμί σε νερό, στύψε το και τρίψε το σε μπολ. Τρίψε το κρεμμύδι και ψιλόκοψε τον δυόσμο.',
+        en: 'Soak the bread in water, squeeze it dry and crumble it into a bowl. Grate the onion and chop the mint.',
+        ru: 'Замочи хлеб в воде, отожми и раскроши в миску. Натри лук и измельчи мяту.',
+      }),
       step(
         {
           el: 'Ζύμωσε το ψωμί με τον κιμά, το κρεμμύδι, το αυγό, τον δυόσμο, τη ρίγανη, το ξίδι και αλάτι. Βάλε το στο ψυγείο.',
           en: 'Knead the bread with the beef, onion, egg, mint, oregano, vinegar and salt. Put it in the fridge.',
           ru: 'Вымеси хлеб с фаршем, луком, яйцом, мятой, орегано, уксусом и солью. Убери в холодильник.',
         },
-        { minutes: 20, a: { el: 'Φτιάξε μια σαλάτα.', en: 'Make a salad.', ru: 'Сделай салат.' } },
+        { minutes: 20 },
       ),
-      step(
-        {
-          el: 'Πλάσε μπαλάκια σαν καρύδια και αλεύρωσέ τα ελαφρά.',
-          en: 'Shape balls the size of a walnut and dust them with flour.',
-          ru: 'Скатай шарики размером с грецкий орех и слегка обваляй в муке.',
-        },
-        {
-          b: {
-            el: 'Ζέστανε το λάδι σε φαρδύ τηγάνι.',
-            en: 'Heat the oil in a wide pan.',
-            ru: 'Разогрей масло в широкой сковороде.',
-          },
-        },
-      ),
+      step({
+        el: 'Πλάσε μπαλάκια σαν καρύδια και αλεύρωσέ τα ελαφρά. Ζέστανε το λάδι σε φαρδύ τηγάνι.',
+        en: 'Shape balls the size of a walnut and dust them with flour. Heat the oil in a wide pan.',
+        ru: 'Скатай шарики размером с грецкий орех и слегка обваляй в муке. Разогрей масло в широкой сковороде.',
+      }),
       step(
         {
           el: 'Τηγάνισέ τα σε μέτρια φωτιά, γυρίζοντάς τα, μέχρι να ροδίσουν και να μην είναι ροζ μέσα.',
@@ -909,18 +711,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Κόψε το μοσχάρι σε μεγάλους κύβους, αλάτισέ το και ρόδισέ το στο λάδι από όλες τις πλευρές.',
-          en: 'Cut the beef into large cubes, salt it and brown it in the oil on all sides.',
-          ru: 'Нарежь говядину крупными кубиками, посоли и обжарь в масле со всех сторон.',
+          el: 'Ψιλόκοψε το κρεμμύδι και το σκόρδο. Κόψε το μοσχάρι σε μεγάλους κύβους, αλάτισέ το και ρόδισέ το στο λάδι από όλες τις πλευρές.',
+          en: 'Chop the onion and garlic. Cut the beef into large cubes, salt it and brown it in the oil on all sides.',
+          ru: 'Измельчи лук и чеснок. Нарежь говядину крупными кубиками, посоли и обжарь в масле со всех сторон.',
         },
-        {
-          minutes: 8,
-          b: {
-            el: 'Ψιλόκοψε το κρεμμύδι και το σκόρδο.',
-            en: 'Chop the onion and garlic.',
-            ru: 'Измельчи лук и чеснок.',
-          },
-        },
+        { minutes: 8 },
       ),
       step(
         {
@@ -938,24 +733,18 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
         },
         { minutes: 90 },
       ),
-      step(
-        {
-          el: 'Άδειασέ το σε ταψί με το κριθαράκι. Το υγρό πρέπει να το σκεπάζει κατά δύο εκατοστά, αλλιώς βάλε ζεστό νερό.',
-          en: 'Tip it into an oven dish with the orzo. The liquid should cover it by two centimetres, so add hot water if needed.',
-          ru: 'Переложи в форму вместе с орзо. Жидкость должна покрывать пасту на два сантиметра, при необходимости подлей горячей воды.',
-        },
-        { b: { el: 'Τρίψε το τυρί.', en: 'Grate the cheese.', ru: 'Натри сыр.' } },
-      ),
+      step({
+        el: 'Άδειασέ το σε ταψί με το κριθαράκι. Το υγρό πρέπει να το σκεπάζει κατά δύο εκατοστά, αλλιώς βάλε ζεστό νερό. Τρίψε το τυρί.',
+        en: 'Tip it into an oven dish with the orzo. The liquid should cover it by two centimetres, so add hot water if needed. Grate the cheese.',
+        ru: 'Переложи в форму вместе с орзо. Жидкость должна покрывать пасту на два сантиметра, при необходимости подлей горячей воды. Натри сыр.',
+      }),
       step(
         {
           el: 'Ψήσε στους 180°, ανακατεύοντας μία φορά στη μέση, μέχρι να μαλακώσει το κριθαράκι.',
           en: 'Bake at 180°, stirring once halfway, until the orzo is soft.',
           ru: 'Запекай при 180°, один раз перемешав в середине, пока орзо не станет мягкой.',
         },
-        {
-          minutes: 25,
-          a: { el: 'Στρώσε το τραπέζι.', en: 'Set the table.', ru: 'Накрой на стол.' },
-        },
+        { minutes: 25 },
       ),
       step(
         {
@@ -987,20 +776,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       atHome(INGREDIENTS.oregano, 0.5, 'teaspoon'),
     ],
     steps: [
-      step(
-        {
-          el: 'Κόψε τις πατάτες σε λεπτές φέτες και τη μελιτζάνα και το κολοκύθι σε πιο χοντρές. Άναψε τον φούρνο στους 200°.',
-          en: 'Slice the potatoes thinly and the eggplant and zucchini a little thicker. Heat the oven to 200°.',
-          ru: 'Нарежь картофель тонкими кружками, а баклажан и кабачок чуть толще. Разогрей духовку до 200°.',
-        },
-        {
-          b: {
-            el: 'Τρίψε τις ντομάτες και κόψε το κρεμμύδι, το σκόρδο και τον μαϊντανό.',
-            en: 'Grate the tomatoes and chop the onion, garlic and parsley.',
-            ru: 'Натри помидоры и нарежь лук, чеснок и петрушку.',
-          },
-        },
-      ),
+      step({
+        el: 'Κόψε τις πατάτες σε λεπτές φέτες και τη μελιτζάνα και το κολοκύθι σε πιο χοντρές. Άναψε τον φούρνο στους 200°. Τρίψε τις ντομάτες και κόψε το κρεμμύδι, το σκόρδο και τον μαϊντανό.',
+        en: 'Slice the potatoes thinly and the eggplant and zucchini a little thicker. Heat the oven to 200°. Grate the tomatoes and chop the onion, garlic and parsley.',
+        ru: 'Нарежь картофель тонкими кружками, а баклажан и кабачок чуть толще. Разогрей духовку до 200°. Натри помидоры и нарежь лук, чеснок и петрушку.',
+      }),
       step({
         el: 'Ανακάτεψέ τα όλα σε μεγάλο ταψί με το λάδι, τη ρίγανη και αλάτι. Άπλωσέ τα σε λεπτή στρώση.',
         en: 'Mix everything in a large tray with the oil, oregano and salt. Spread it out in a thin layer.',
@@ -1016,18 +796,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       ),
       step(
         {
-          el: 'Ξεσκέπασε, ανακάτεψε και ψήσε μέχρι να ροδίσουν και να μείνουν με το λάδι τους.',
-          en: 'Uncover, stir and bake until browned and the juices are mostly gone.',
-          ru: 'Сними крышку, перемешай и запекай, пока овощи не подрумянятся, а сок почти не выпарится.',
+          el: 'Ξεσκέπασε, ανακάτεψε και ψήσε μέχρι να ροδίσουν και να μείνουν με το λάδι τους. Στο μεταξύ, κόψε φέτα και ψωμί.',
+          en: 'Uncover, stir and bake until browned and the juices are mostly gone. Meanwhile, cut the feta and some bread.',
+          ru: 'Сними крышку, перемешай и запекай, пока овощи не подрумянятся, а сок почти не выпарится. Тем временем нарежь фету и хлеб.',
         },
-        {
-          minutes: 35,
-          a: {
-            el: 'Κόψε φέτα και ψωμί.',
-            en: 'Cut the feta and some bread.',
-            ru: 'Нарежь фету и хлеб.',
-          },
-        },
+        { minutes: 35 },
       ),
       step({
         el: 'Σέρβιρέ το ζεστό ή χλιαρό με τη φέτα.',
@@ -1056,18 +829,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Ξέπλυνε τις φακές, βράσε τες σε νερό και στράγγισέ τες.',
-          en: 'Rinse the lentils, boil them in water and drain them.',
-          ru: 'Промой чечевицу, прокипяти в воде и слей воду.',
+          el: 'Ξέπλυνε τις φακές, βράσε τες σε νερό και στράγγισέ τες. Στο μεταξύ, ψιλόκοψε το κρεμμύδι, το σκόρδο και το καρότο.',
+          en: 'Rinse the lentils, boil them in water and drain them. Meanwhile, chop the onion, garlic and carrot.',
+          ru: 'Промой чечевицу, прокипяти в воде и слей воду. Тем временем измельчи лук, чеснок и морковь.',
         },
-        {
-          minutes: 5,
-          b: {
-            el: 'Ψιλόκοψε το κρεμμύδι, το σκόρδο και το καρότο.',
-            en: 'Chop the onion, garlic and carrot.',
-            ru: 'Измельчи лук, чеснок и морковь.',
-          },
-        },
+        { minutes: 5 },
       ),
       step(
         {
@@ -1079,18 +845,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       ),
       step(
         {
-          el: 'Ρίξε τις φακές, τον πελτέ, τη δάφνη και νερό, τέσσερα εκατοστά πάνω από τις φακές. Σιγόβρασε μέχρι να μαλακώσουν.',
-          en: 'Add the lentils, tomato paste, bay leaf and water to four centimetres above the lentils. Simmer until soft.',
-          ru: 'Добавь чечевицу, томатную пасту, лавровый лист и воду на четыре сантиметра выше чечевицы. Вари до мягкости.',
+          el: 'Ρίξε τις φακές, τον πελτέ, τη δάφνη και νερό, τέσσερα εκατοστά πάνω από τις φακές. Σιγόβρασε μέχρι να μαλακώσουν. Στο μεταξύ, κόψε ψωμί και βγάλε ελιές ή φέτα.',
+          en: 'Add the lentils, tomato paste, bay leaf and water to four centimetres above the lentils. Simmer until soft. Meanwhile, cut some bread and put out olives or feta.',
+          ru: 'Добавь чечевицу, томатную пасту, лавровый лист и воду на четыре сантиметра выше чечевицы. Вари до мягкости. Тем временем нарежь хлеб и достань оливки или фету.',
         },
-        {
-          minutes: 35,
-          a: {
-            el: 'Κόψε ψωμί και βγάλε ελιές ή φέτα.',
-            en: 'Cut some bread and put out olives or feta.',
-            ru: 'Нарежь хлеб и достань оливки или фету.',
-          },
-        },
+        { minutes: 35 },
       ),
       step({
         el: 'Βγάλε τη δάφνη. Αλάτισε και ρίξε το ξίδι και το υπόλοιπο λάδι.',
@@ -1119,20 +878,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       atHome(INGREDIENTS.oliveOil, 2, 'tablespoon'),
     ],
     steps: [
-      step(
-        {
-          el: 'Άναψε τον φούρνο στους 200°. Κόψε τις πατάτες σε κυδωνάτες.',
-          en: 'Heat the oven to 200°. Cut the potatoes into wedges.',
-          ru: 'Разогрей духовку до 200°. Нарежь картофель дольками.',
-        },
-        {
-          b: {
-            el: 'Στύψε το λεμόνι και λιώσε το σκόρδο.',
-            en: 'Squeeze the lemon and crush the garlic.',
-            ru: 'Выжми лимон и раздави чеснок.',
-          },
-        },
-      ),
+      step({
+        el: 'Άναψε τον φούρνο στους 200°. Κόψε τις πατάτες σε κυδωνάτες. Στύψε το λεμόνι και λιώσε το σκόρδο.',
+        en: 'Heat the oven to 200°. Cut the potatoes into wedges. Squeeze the lemon and crush the garlic.',
+        ru: 'Разогрей духовку до 200°. Нарежь картофель дольками. Выжми лимон и раздави чеснок.',
+      }),
       step({
         el: 'Ανακάτεψε στο ταψί πατάτες και κοτόπουλο με λεμόνι, σκόρδο, ρίγανη, λάδι και αλάτι. Ρίξε μισό ποτήρι νερό στις πατάτες.',
         en: 'In a tray, mix the potatoes and chicken with the lemon juice, garlic, oregano, oil and salt. Pour half a glass of water over the potatoes.',
@@ -1152,14 +902,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
           en: 'Turn the potatoes and spoon the juices over. Roast until golden and the chicken reaches 74° next to the bone.',
           ru: 'Переверни картофель и полей соком. Запекай до румяности, пока курица у кости не прогреется до 74°.',
         },
-        {
-          minutes: 30,
-          a: {
-            el: 'Φτιάξε μια πράσινη σαλάτα.',
-            en: 'Make a green salad.',
-            ru: 'Сделай зелёный салат.',
-          },
-        },
+        { minutes: 30 },
       ),
       step(
         {
@@ -1190,27 +933,18 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       atHome(INGREDIENTS.oregano, 0.25, 'teaspoon'),
     ],
     steps: [
+      step({
+        el: 'Τρίψε τις ντομάτες στον τρίφτη και πέτα τη φλούδα. Χτύπα τα αυγά και θρυμμάτισε τη φέτα.',
+        en: 'Grate the tomatoes and throw away the skins. Beat the eggs and crumble the feta.',
+        ru: 'Натри помидоры на тёрке и выбрось кожицу. Взбей яйца и раскроши фету.',
+      }),
       step(
         {
-          el: 'Τρίψε τις ντομάτες στον τρίφτη και πέτα τη φλούδα.',
-          en: 'Grate the tomatoes and throw away the skins.',
-          ru: 'Натри помидоры на тёрке и выбрось кожицу.',
+          el: 'Βράσε την ντομάτα με το λάδι μέχρι να φύγουν τα υγρά της. Στο μεταξύ, φρυγάνισε ψωμί.',
+          en: 'Cook the tomato with the oil until its juice is gone. Meanwhile, toast some bread.',
+          ru: 'Туши помидоры с маслом, пока не выпарится сок. Тем временем поджарь хлеб.',
         },
-        {
-          b: {
-            el: 'Χτύπα τα αυγά και θρυμμάτισε τη φέτα.',
-            en: 'Beat the eggs and crumble the feta.',
-            ru: 'Взбей яйца и раскроши фету.',
-          },
-        },
-      ),
-      step(
-        {
-          el: 'Βράσε την ντομάτα με το λάδι μέχρι να φύγουν τα υγρά της.',
-          en: 'Cook the tomato with the oil until its juice is gone.',
-          ru: 'Туши помидоры с маслом, пока не выпарится сок.',
-        },
-        { minutes: 8, b: { el: 'Φρυγάνισε ψωμί.', en: 'Toast some bread.', ru: 'Поджарь хлеб.' } },
+        { minutes: 8 },
       ),
       step(
         {
@@ -1252,14 +986,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
           en: 'Cut the beef into large cubes, salt it and brown it well in half of the oil.',
           ru: 'Нарежь говядину крупными кубиками, посоли и хорошо обжарь в половине масла.',
         },
-        {
-          minutes: 10,
-          b: {
-            el: 'Βάλε τα κρεμμυδάκια σε βραστό νερό για δύο λεπτά και καθάρισέ τα.',
-            en: 'Leave the shallots in boiling water for two minutes, then peel them.',
-            ru: 'Опусти шалот на две минуты в кипяток, затем очисти.',
-          },
-        },
+        { minutes: 10 },
       ),
       step(
         {
@@ -1271,9 +998,9 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       ),
       step(
         {
-          el: 'Βάλε τις ντομάτες, την κανέλα, τη δάφνη και νερό μέχρι να σκεπαστεί το κρέας. Σκέπασε και σιγόβρασε.',
-          en: 'Add the tomatoes, cinnamon, bay leaf and enough water to cover the meat. Cover and simmer gently.',
-          ru: 'Добавь помидоры, корицу, лавровый лист и воду, чтобы она покрыла мясо. Накрой и туши на слабом огне.',
+          el: 'Βάλε τις ντομάτες, την κανέλα, τη δάφνη και νερό μέχρι να σκεπαστεί το κρέας. Σκέπασε και σιγόβρασε. Στο μεταξύ, βάλε τα κρεμμυδάκια σε βραστό νερό για δύο λεπτά και καθάρισέ τα.',
+          en: 'Add the tomatoes, cinnamon, bay leaf and enough water to cover the meat. Cover and simmer gently. Meanwhile, leave the shallots in boiling water for two minutes, then peel them.',
+          ru: 'Добавь помидоры, корицу, лавровый лист и воду, чтобы она покрыла мясо. Накрой и туши на слабом огне. Тем временем опусти шалот на две минуты в кипяток, затем очисти.',
         },
         { minutes: 75 },
       ),
@@ -1287,18 +1014,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       ),
       step(
         {
-          el: 'Βάλε τα κρεμμυδάκια στην κατσαρόλα και σιγόβρασε μέχρι να λιώνει το κρέας. Κούνα την κατσαρόλα αντί να ανακατεύεις.',
-          en: 'Add them to the pot and simmer until the meat is very tender. Shake the pot instead of stirring.',
-          ru: 'Положи лук в кастрюлю и туши, пока мясо не станет очень мягким. Встряхивай кастрюлю, а не мешай.',
+          el: 'Βάλε τα κρεμμυδάκια στην κατσαρόλα και σιγόβρασε μέχρι να λιώνει το κρέας. Κούνα την κατσαρόλα αντί να ανακατεύεις. Στο μεταξύ, βράσε ρύζι ή κόψε ψωμί.',
+          en: 'Add them to the pot and simmer until the meat is very tender. Shake the pot instead of stirring. Meanwhile, cook some rice or cut some bread.',
+          ru: 'Положи лук в кастрюлю и туши, пока мясо не станет очень мягким. Встряхивай кастрюлю, а не мешай. Тем временем свари рис или нарежь хлеб.',
         },
-        {
-          minutes: 45,
-          a: {
-            el: 'Βράσε ρύζι ή κόψε ψωμί.',
-            en: 'Cook some rice or cut some bread.',
-            ru: 'Свари рис или нарежь хлеб.',
-          },
-        },
+        { minutes: 45 },
       ),
       step({
         el: 'Βγάλε την κανέλα και τη δάφνη και σέρβιρε.',
@@ -1332,18 +1052,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Ξέπλυνε τα αμπελόφυλλα, σκέπασέ τα με βραστό νερό και μετά στράγγισέ τα.',
-          en: 'Rinse the vine leaves, cover them with boiling water, then drain.',
-          ru: 'Промой виноградные листья, залей кипятком, затем откинь.',
+          el: 'Ξέπλυνε τα αμπελόφυλλα, σκέπασέ τα με βραστό νερό και μετά στράγγισέ τα. Στο μεταξύ, ψιλόκοψε το κρεμμύδι, τα φρέσκα κρεμμυδάκια και τα μυρωδικά.',
+          en: 'Rinse the vine leaves, cover them with boiling water, then drain. Meanwhile, chop the onion, spring onions and herbs.',
+          ru: 'Промой виноградные листья, залей кипятком, затем откинь. Тем временем измельчи репчатый и зелёный лук и зелень.',
         },
-        {
-          minutes: 5,
-          b: {
-            el: 'Ψιλόκοψε το κρεμμύδι, τα φρέσκα κρεμμυδάκια και τα μυρωδικά.',
-            en: 'Chop the onion, spring onions and herbs.',
-            ru: 'Измельчи репчатый и зелёный лук и зелень.',
-          },
-        },
+        { minutes: 5 },
       ),
       step(
         {
@@ -1361,20 +1074,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
         },
         { minutes: 3 },
       ),
-      step(
-        {
-          el: 'Βάλε ένα κουταλάκι γέμιση στη θαμπή πλευρά κάθε φύλλου, δίπλωσε τα πλάγια και τύλιξέ το χαλαρά, γιατί το ρύζι φουσκώνει.',
-          en: 'Put a teaspoon of filling on the dull side of each leaf, fold in the sides and roll it loosely, because the rice swells.',
-          ru: 'Клади чайную ложку начинки на матовую сторону листа, подверни края и сверни неплотно, потому что рис разбухает.',
-        },
-        {
-          a: {
-            el: 'Στρώσε την κατσαρόλα με τα σκισμένα φύλλα και βάλε τα ντολμαδάκια σφιχτά, με την ένωση κάτω.',
-            en: 'Line the pot with torn leaves and pack the rolls in snugly, seam down.',
-            ru: 'Выстели кастрюлю порванными листьями и плотно уложи рулетики швом вниз.',
-          },
-        },
-      ),
+      step({
+        el: 'Βάλε ένα κουταλάκι γέμιση στη θαμπή πλευρά κάθε φύλλου, δίπλωσε τα πλάγια και τύλιξέ το χαλαρά, γιατί το ρύζι φουσκώνει. Στρώσε την κατσαρόλα με τα σκισμένα φύλλα και βάλε τα ντολμαδάκια σφιχτά, με την ένωση κάτω.',
+        en: 'Put a teaspoon of filling on the dull side of each leaf, fold in the sides and roll it loosely, because the rice swells. Line the pot with torn leaves and pack the rolls in snugly, seam down.',
+        ru: 'Клади чайную ложку начинки на матовую сторону листа, подверни края и сверни неплотно, потому что рис разбухает. Выстели кастрюлю порванными листьями и плотно уложи рулетики швом вниз.',
+      }),
       step(
         {
           el: 'Ρίξε το υπόλοιπο λάδι, τον χυμό λεμονιού και νερό μέχρι να σκεπαστούν. Βάλε ένα πιάτο από πάνω, σκέπασε και σιγόβρασε.',
@@ -1425,33 +1129,19 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Στράγγισε τους μουλιασμένους γίγαντες και βράσε τους σε καθαρό νερό μέχρι σχεδόν να μαλακώσουν.',
-          en: 'Drain the soaked beans and boil them in fresh water until almost tender.',
-          ru: 'Слей воду с замоченной фасоли и вари в свежей воде почти до мягкости.',
+          el: 'Στράγγισε τους μουλιασμένους γίγαντες και βράσε τους σε καθαρό νερό μέχρι σχεδόν να μαλακώσουν. Στο μεταξύ, ψιλόκοψε το κρεμμύδι, το καρότο, το σέλερι, το σκόρδο και τον μαϊντανό.',
+          en: 'Drain the soaked beans and boil them in fresh water until almost tender. Meanwhile, chop the onion, carrot, celery, garlic and parsley.',
+          ru: 'Слей воду с замоченной фасоли и вари в свежей воде почти до мягкости. Тем временем измельчи лук, морковь, сельдерей, чеснок и петрушку.',
         },
-        {
-          minutes: 50,
-          a: {
-            el: 'Ψιλόκοψε το κρεμμύδι, το καρότο, το σέλερι, το σκόρδο και τον μαϊντανό.',
-            en: 'Chop the onion, carrot, celery, garlic and parsley.',
-            ru: 'Измельчи лук, морковь, сельдерей, чеснок и петрушку.',
-          },
-        },
+        { minutes: 50 },
       ),
       step(
         {
-          el: 'Μαλάκωσε το κρεμμύδι, το καρότο και το σέλερι στο μισό λάδι. Βάλε το σκόρδο στο τέλος.',
-          en: 'Soften the onion, carrot and celery in half of the oil. Add the garlic at the end.',
-          ru: 'Потуши лук, морковь и сельдерей в половине масла. В конце добавь чеснок.',
+          el: 'Άναψε τον φούρνο στους 180°. Μαλάκωσε το κρεμμύδι, το καρότο και το σέλερι στο μισό λάδι. Βάλε το σκόρδο στο τέλος.',
+          en: 'Heat the oven to 180°. Soften the onion, carrot and celery in half of the oil. Add the garlic at the end.',
+          ru: 'Разогрей духовку до 180°. Потуши лук, морковь и сельдерей в половине масла. В конце добавь чеснок.',
         },
-        {
-          minutes: 8,
-          b: {
-            el: 'Άναψε τον φούρνο στους 180°.',
-            en: 'Heat the oven to 180°.',
-            ru: 'Разогрей духовку до 180°.',
-          },
-        },
+        { minutes: 8 },
       ),
       step({
         el: 'Βάλε την ντομάτα, τον πελτέ, το μέλι, τη ρίγανη, αλάτι και πιπέρι και άφησέ τα να πάρουν βράση.',
@@ -1507,34 +1197,22 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Μούλιασε το ψωμί στο μισό κρασί και μετά στύψε το.',
-          en: 'Soak the bread in half of the wine, then squeeze it out.',
-          ru: 'Замочи хлеб в половине вина, затем отожми.',
+          el: 'Μούλιασε το ψωμί στο μισό κρασί και μετά στύψε το. Στο μεταξύ, λιώσε το σκόρδο.',
+          en: 'Soak the bread in half of the wine, then squeeze it out. Meanwhile, crush the garlic.',
+          ru: 'Замочи хлеб в половине вина, затем отожми. Тем временем раздави чеснок.',
         },
-        {
-          minutes: 5,
-          a: { el: 'Λιώσε το σκόρδο.', en: 'Crush the garlic.', ru: 'Раздави чеснок.' },
-        },
+        { minutes: 5 },
       ),
       step({
         el: 'Ζύμωσε τον κιμά με το ψωμί, το αυγό, το μισό σκόρδο, το κύμινο, αλάτι και πιπέρι.',
         en: 'Knead the beef with the bread, egg, half of the garlic, the cumin, salt and pepper.',
         ru: 'Вымеси фарш с хлебом, яйцом, половиной чеснока, кумином, солью и перцем.',
       }),
-      step(
-        {
-          el: 'Πλάσε μακρόστενα σουτζουκάκια με βρεγμένα χέρια.',
-          en: 'Shape long oval meatballs with wet hands.',
-          ru: 'Мокрыми руками слепи продолговатые котлетки.',
-        },
-        {
-          b: {
-            el: 'Ζέστανε το λάδι σε μεγάλο τηγάνι.',
-            en: 'Heat the oil in a wide pan.',
-            ru: 'Разогрей масло в широкой сковороде.',
-          },
-        },
-      ),
+      step({
+        el: 'Πλάσε μακρόστενα σουτζουκάκια με βρεγμένα χέρια. Ζέστανε το λάδι σε μεγάλο τηγάνι.',
+        en: 'Shape long oval meatballs with wet hands. Heat the oil in a wide pan.',
+        ru: 'Мокрыми руками слепи продолговатые котлетки. Разогрей масло в широкой сковороде.',
+      }),
       step(
         {
           el: 'Ρόδισέ τα από όλες τις πλευρές και βγάλε τα σε πιάτο.',
@@ -1553,11 +1231,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       ),
       step(
         {
-          el: 'Βάλε τα σουτζουκάκια στη σάλτσα, σκέπασε και σιγόβρασε μέχρι να ψηθούν και μέσα.',
-          en: 'Return the meatballs to the sauce, cover and simmer until cooked through.',
-          ru: 'Верни котлетки в соус, накрой и туши до полной готовности.',
+          el: 'Βάλε τα σουτζουκάκια στη σάλτσα, σκέπασε και σιγόβρασε μέχρι να ψηθούν και μέσα. Στο μεταξύ, βράσε το ρύζι.',
+          en: 'Return the meatballs to the sauce, cover and simmer until cooked through. Meanwhile, cook the rice.',
+          ru: 'Верни котлетки в соус, накрой и туши до полной готовности. Тем временем отвари рис.',
         },
-        { minutes: 20, b: { el: 'Βράσε το ρύζι.', en: 'Cook the rice.', ru: 'Отвари рис.' } },
+        { minutes: 20 },
       ),
       step({
         el: 'Βγάλε την κανέλα και σέρβιρέ τα με το ρύζι.',
@@ -1583,20 +1261,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       atHome(INGREDIENTS.oliveOil, 2, 'tablespoon'),
     ],
     steps: [
-      step(
-        {
-          el: 'Λιώσε τη φέτα με ένα πιρούνι και ανακάτεψέ τη με το μαλακό τυρί.',
-          en: 'Mash the feta with a fork and mix it with the soft cheese.',
-          ru: 'Разомни фету вилкой и смешай с мягким сыром.',
-        },
-        {
-          b: {
-            el: 'Άναψε τον φούρνο στους 180° και ψιλόκοψε τον δυόσμο.',
-            en: 'Heat the oven to 180° and chop the mint.',
-            ru: 'Разогрей духовку до 180° и измельчи мяту.',
-          },
-        },
-      ),
+      step({
+        el: 'Λιώσε τη φέτα με ένα πιρούνι και ανακάτεψέ τη με το μαλακό τυρί. Άναψε τον φούρνο στους 180° και ψιλόκοψε τον δυόσμο.',
+        en: 'Mash the feta with a fork and mix it with the soft cheese. Heat the oven to 180° and chop the mint.',
+        ru: 'Разомни фету вилкой и смешай с мягким сыром. Разогрей духовку до 180° и измельчи мяту.',
+      }),
       step({
         el: 'Χτύπα τα αυγά με το μισό γάλα και ανακάτεψέ τα με τα τυριά, τον δυόσμο και πιπέρι. Δεν θέλει αλάτι.',
         en: 'Beat the eggs with half of the milk and stir them into the cheeses with the mint and pepper. It needs no salt.',
@@ -1660,38 +1329,22 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Τρίψε το κολοκύθι στον χοντρό τρίφτη, αλάτισέ το και άφησέ το σε σουρωτήρι.',
-          en: 'Grate the zucchini coarsely, salt it and leave it in a colander.',
-          ru: 'Натри кабачок на крупной тёрке, посоли и оставь в дуршлаге.',
+          el: 'Τρίψε το κολοκύθι στον χοντρό τρίφτη, αλάτισέ το και άφησέ το σε σουρωτήρι. Στο μεταξύ, ψιλόκοψε τα κρεμμυδάκια, τον άνηθο και τον δυόσμο και θρυμμάτισε τη φέτα.',
+          en: 'Grate the zucchini coarsely, salt it and leave it in a colander. Meanwhile, chop the spring onions, dill and mint, and crumble the feta.',
+          ru: 'Натри кабачок на крупной тёрке, посоли и оставь в дуршлаге. Тем временем измельчи зелёный лук, укроп и мяту и раскроши фету.',
         },
-        {
-          minutes: 20,
-          a: {
-            el: 'Ψιλόκοψε τα κρεμμυδάκια, τον άνηθο και τον δυόσμο και θρυμμάτισε τη φέτα.',
-            en: 'Chop the spring onions, dill and mint, and crumble the feta.',
-            ru: 'Измельчи зелёный лук, укроп и мяту и раскроши фету.',
-          },
-        },
+        { minutes: 20 },
       ),
       step({
         el: 'Στύψε το κολοκύθι πολύ καλά μέσα σε καθαρή πετσέτα. Αυτό τους κρατάει τραγανούς.',
         en: 'Squeeze the zucchini very dry in a clean towel. This keeps them crisp.',
         ru: 'Очень хорошо отожми кабачок в чистом полотенце. Так оладьи будут хрустящими.',
       }),
-      step(
-        {
-          el: 'Ανακάτεψε το κολοκύθι με τη φέτα, τα μυρωδικά, το αυγό, το αλεύρι και πιπέρι.',
-          en: 'Mix the zucchini with the feta, herbs, egg, flour and pepper.',
-          ru: 'Смешай кабачок с фетой, зеленью, яйцом, мукой и перцем.',
-        },
-        {
-          b: {
-            el: 'Ζέστανε το λάδι σε μεγάλο τηγάνι.',
-            en: 'Heat the oil in a wide pan.',
-            ru: 'Разогрей масло в широкой сковороде.',
-          },
-        },
-      ),
+      step({
+        el: 'Ανακάτεψε το κολοκύθι με τη φέτα, τα μυρωδικά, το αυγό, το αλεύρι και πιπέρι. Ζέστανε το λάδι σε μεγάλο τηγάνι.',
+        en: 'Mix the zucchini with the feta, herbs, egg, flour and pepper. Heat the oil in a wide pan.',
+        ru: 'Смешай кабачок с фетой, зеленью, яйцом, мукой и перцем. Разогрей масло в широкой сковороде.',
+      }),
       step(
         {
           el: 'Ρίξε κουταλιές στο λάδι, πάτησέ τες λίγο και τηγάνισέ τες μέχρι να ροδίσουν, περίπου τέσσερα λεπτά από κάθε πλευρά.',
@@ -1727,20 +1380,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       atHome(INGREDIENTS.oregano, 0.5, 'teaspoon'),
     ],
     steps: [
-      step(
-        {
-          el: 'Κόψε τις πατάτες σε λεπτές φέτες.',
-          en: 'Slice the potatoes thinly.',
-          ru: 'Нарежь картофель тонкими ломтиками.',
-        },
-        {
-          a: {
-            el: 'Κόψε το κρεμμύδι σε φέτες και ψιλόκοψε το σκόρδο και τον μαϊντανό. Άναψε τον φούρνο στους 190°.',
-            en: 'Slice the onion and chop the garlic and parsley. Heat the oven to 190°.',
-            ru: 'Нарежь лук и измельчи чеснок и петрушку. Разогрей духовку до 190°.',
-          },
-        },
-      ),
+      step({
+        el: 'Κόψε τις πατάτες σε λεπτές φέτες. Κόψε το κρεμμύδι σε φέτες και ψιλόκοψε το σκόρδο και τον μαϊντανό. Άναψε τον φούρνο στους 190°.',
+        en: 'Slice the potatoes thinly. Slice the onion and chop the garlic and parsley. Heat the oven to 190°.',
+        ru: 'Нарежь картофель тонкими ломтиками. Нарежь лук и измельчи чеснок и петрушку. Разогрей духовку до 190°.',
+      }),
       step(
         {
           el: 'Μαλάκωσε το κρεμμύδι στο μισό λάδι.',
@@ -1802,18 +1446,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
     steps: [
       step(
         {
-          el: 'Στράγγισε τα μουλιασμένα ρεβίθια, σκέπασέ τα με καθαρό νερό και βράσε τα. Ξάφρισε.',
-          en: 'Drain the soaked chickpeas, cover with fresh water and boil. Skim off the foam.',
-          ru: 'Слей воду с замоченного нута, залей свежей и вари. Снимай пену.',
+          el: 'Στράγγισε τα μουλιασμένα ρεβίθια, σκέπασέ τα με καθαρό νερό και βράσε τα. Ξάφρισε. Στο μεταξύ, κόψε τα κρεμμύδια σε χοντρές φέτες και άναψε τον φούρνο στους 160°.',
+          en: 'Drain the soaked chickpeas, cover with fresh water and boil. Skim off the foam. Meanwhile, slice the onions thickly and heat the oven to 160°.',
+          ru: 'Слей воду с замоченного нута, залей свежей и вари. Снимай пену. Тем временем нарежь лук толстыми кольцами и разогрей духовку до 160°.',
         },
-        {
-          minutes: 10,
-          b: {
-            el: 'Κόψε τα κρεμμύδια σε χοντρές φέτες και άναψε τον φούρνο στους 160°.',
-            en: 'Slice the onions thickly and heat the oven to 160°.',
-            ru: 'Нарежь лук толстыми кольцами и разогрей духовку до 160°.',
-          },
-        },
+        { minutes: 10 },
       ),
       step({
         el: 'Βάλε σε γάστρα τα ρεβίθια με το κρεμμύδι, τη δάφνη, τη ρίγανη, το λάδι και αλάτι. Ρίξε από το ζουμί μέχρι δύο δάχτυλα πάνω από τα ρεβίθια.',
@@ -1866,14 +1503,11 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
       }),
       step(
         {
-          el: 'Σκέπασε τον χυλό και άφησέ τον σε ζεστό μέρος μέχρι να διπλασιαστεί.',
-          en: 'Cover the batter and leave it somewhere warm until doubled.',
-          ru: 'Накрой тесто и оставь в тепле, пока оно не увеличится вдвое.',
+          el: 'Σκέπασε τον χυλό και άφησέ τον σε ζεστό μέρος μέχρι να διπλασιαστεί. Στο μεταξύ, χοντροκόψε τα καρύδια.',
+          en: 'Cover the batter and leave it somewhere warm until doubled. Meanwhile, chop the walnuts.',
+          ru: 'Накрой тесто и оставь в тепле, пока оно не увеличится вдвое. Тем временем поруби грецкие орехи.',
         },
-        {
-          minutes: 60,
-          a: { el: 'Χοντροκόψε τα καρύδια.', en: 'Chop the walnuts.', ru: 'Поруби грецкие орехи.' },
-        },
+        { minutes: 60 },
       ),
       step({
         el: 'Ζέστανε το λάδι στους 170° σε μικρή, βαθιά κατσαρόλα, γεμάτη το πολύ ως τη μέση. Μην το αφήσεις στιγμή μόνο του.',
@@ -1886,19 +1520,12 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
           en: 'Drop in the batter with a wet teaspoon, a few at a time. Turn them until golden all over.',
           ru: 'Опускай тесто мокрой чайной ложкой, по несколько штук. Переворачивай до румяности.',
         },
-        {
-          minutes: 4,
-          b: {
-            el: 'Ζέστανε λίγο το μέλι.',
-            en: 'Warm the honey a little.',
-            ru: 'Слегка подогрей мёд.',
-          },
-        },
+        { minutes: 4 },
       ),
       step({
-        el: 'Στράγγισέ τους σε χαρτί. Περίχυσέ τους με το μέλι και βάλε κανέλα και καρύδια.',
-        en: 'Drain on paper. Pour over the honey and add the cinnamon and walnuts.',
-        ru: 'Обсуши на бумаге. Полей мёдом, посыпь корицей и орехами.',
+        el: 'Στράγγισέ τους σε χαρτί και ζέστανε λίγο το μέλι. Περίχυσέ τους με το μέλι και βάλε κανέλα και καρύδια.',
+        en: 'Drain on paper and warm the honey a little. Pour it over and add the cinnamon and walnuts.',
+        ru: 'Обсуши на бумаге и слегка подогрей мёд. Полей мёдом, посыпь корицей и орехами.',
       }),
     ],
   },
