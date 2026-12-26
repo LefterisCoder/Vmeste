@@ -139,6 +139,14 @@ export const ru: Translations = {
   'cook.finish': 'Готово',
 
   'supermarket.left': 'Осталось: {{ count }}',
+  'supermarket.leftWithPrice': 'Осталось: {{ count }} · Всего ≈ {{ price }}',
+  'supermarket.price': '≈ {{ price }}',
+  'supermarket.priceFor': '≈ {{ price }} / {{ amount }}',
+  'supermarket.samePack': 'В той же упаковке',
+  'supermarket.total': 'Примерно {{ price }} всего',
+  'supermarket.totalNote':
+    'Вместе с отмеченным. Оценка по обычным ценам супермаркетов в Греции ({{ month }}). Зависит от марки и скидок.',
+  'supermarket.withoutPrice': 'Не учтено, потому что мы не знаем цену: {{ names }}.',
   'supermarket.add': 'Добавить продукт',
   'supermarket.addButton': 'Добавить',
   'supermarket.suggestions': 'Подсказки',

@@ -3,7 +3,16 @@
     <h1 class="page-title">{{ i18n.translate('nav.supermarket') }}</h1>
     @if (items.value()) {
       <p class="left" role="status">
-        {{ i18n.translate('supermarket.left', { count: i18n.number(left()) }) }}
+        @if (total(); as total) {
+          {{
+            i18n.translate('supermarket.leftWithPrice', {
+              count: i18n.number(left()),
+              price: total.price,
+            })
+          }}
+        } @else {
+          {{ i18n.translate('supermarket.left', { count: i18n.number(left()) }) }}
+        }
       </p>
     }
   </div>
@@ -112,8 +121,11 @@
                         }}</span>
                       }
                     </span>
-                    @if (item.recipe || item.calories) {
+                    @if (item.price || item.recipe || item.calories) {
                       <span class="details">
+                        @if (item.price) {
+                          <span class="price">{{ item.price }}</span>
+                        }
                         @if (item.recipe) {
                           <span>{{ item.recipe }}</span>
                         }
@@ -151,6 +163,9 @@
       </section>
     } @empty {
       <p class="empty">{{ i18n.translate('supermarket.empty') }}</p>
+    }
+    @if (total(); as total) {
+      <app-list-total [price]="total.price" [withoutPrice]="total.without" />
     }
     @if (tickedIds().length > 0) {
       <button type="button" class="button remove" (click)="removeTicked()">

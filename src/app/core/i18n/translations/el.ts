@@ -142,6 +142,14 @@ export const el: Translations = {
   'cook.finish': 'Τέλος',
 
   'supermarket.left': 'Απομένουν: {{ count }}',
+  'supermarket.leftWithPrice': 'Μένουν {{ count }} · Σύνολο ≈ {{ price }}',
+  'supermarket.price': '≈ {{ price }}',
+  'supermarket.priceFor': '≈ {{ price }} / {{ amount }}',
+  'supermarket.samePack': 'Στην ίδια συσκευασία',
+  'supermarket.total': 'Περίπου {{ price }} συνολικά',
+  'supermarket.totalNote':
+    'Μαζί με όσα τσέκαρες. Εκτίμηση από συνηθισμένες τιμές σούπερ μάρκετ στην Ελλάδα ({{ month }}). Αλλάζει με τη μάρκα και τις προσφορές.',
+  'supermarket.withoutPrice': 'Δεν μετράνε, γιατί δεν ξέρουμε την τιμή: {{ names }}.',
   'supermarket.add': 'Πρόσθεσε κάτι',
   'supermarket.addButton': 'Προσθήκη',
   'supermarket.suggestions': 'Προτάσεις',

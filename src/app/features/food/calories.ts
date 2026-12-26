@@ -35,7 +35,7 @@ export function caloriesIn(
   if (!density) {
     return 0;
   }
-  const quantity = amount.value * sizeOf(amount.unit, name.en, density.per);
+  const quantity = quantityOf(name.en, amount, density.per);
   return (quantity / 100) * density.calories * (eatenShare ?? 1);
 }
 
@@ -43,6 +43,15 @@ export function caloriesIn(
 export function caloriesPerPerson({ ingredients }: Pick<RecipeDetails, 'ingredients'>): number {
   const total = ingredients.reduce((sum, item) => sum + caloriesIn(item, item.perPerson), 0);
   return Math.round(total / 10) * 10;
+}
+
+/** An amount in grams or in millilitres. Not a number when we don't know what one piece or spoon weighs. */
+export function quantityOf(
+  product: string,
+  { value, unit }: Amount,
+  per: CalorieDensity['per'],
+): number {
+  return value * sizeOf(unit, product, per);
 }
 
 /** One unit in grams, or in millilitres for something that is poured. */

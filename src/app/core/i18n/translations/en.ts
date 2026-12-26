@@ -137,6 +137,14 @@ export const en = {
   'cook.finish': 'Finish',
 
   'supermarket.left': '{{ count }} left',
+  'supermarket.leftWithPrice': '{{ count }} left · Total ≈ {{ price }}',
+  'supermarket.price': '≈ {{ price }}',
+  'supermarket.priceFor': '≈ {{ price }} / {{ amount }}',
+  'supermarket.samePack': 'In the same pack',
+  'supermarket.total': 'About {{ price }} in total',
+  'supermarket.totalNote':
+    'With what is ticked. An estimate from ordinary supermarket prices in Greece ({{ month }}). Brands and offers change it.',
+  'supermarket.withoutPrice': 'Not included, because we don’t know the price: {{ names }}.',
   'supermarket.add': 'Add an item',
   'supermarket.addButton': 'Add',
   'supermarket.suggestions': 'Suggestions',

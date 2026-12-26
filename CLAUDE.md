@@ -44,6 +44,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - Days are `LocalDate` strings (YYYY-MM-DD) in the phone's time zone, never `Date` objects.
 - Load data that both phones can change with `liveResource()`. It shows what the phone saved, reloads on changes and keeps the last value when a load fails.
 - To add a recipe, add an entry to a file in `features/food/data/recipes` and its photo to `public/dishes/<id>.webp` (480×360) and `public/dishes/large/<id>.webp` (1170×878), and the photo's maker and licence to `features/photo-credits/photo-credits.ts`. Only CC0, public domain, CC BY and CC BY-SA photos. Every text is needed in all three languages, and amounts must survive rounding to quarters.
+- Every product needs a price in `features/supermarket/data/price-table.ts`: per kilo when it is sold loose, otherwise per pack. They are our own estimates; change `PRICES_CHECKED` when you go through them again.
 - The supermarket page suggests every recipe ingredient and `features/supermarket/data/everyday-products.ts`. A new aisle also needs a migration, applied before the app is deployed: the database refuses aisles it does not know.
 - "Tonight" keeps one vote per person, day and recipe in `dinner_votes`. A recipe that both want is a match, which can be put in the week plan.
 - "Our week" keeps one recipe per day in `planned_meals`. `added` says whether its ingredients are on the list, so that two phones never add them twice. Changing the recipe resets it.

@@ -1,6 +1,6 @@
 import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { form, FormField, FormRoot, maxLength } from '@angular/forms/signals';
-import { Amount } from '../../core/amounts/amount';
+import { Amount, inLargestUnit } from '../../core/amounts/amount';
 import { I18n } from '../../core/i18n/i18n';
 import type { TranslationKey } from '../../core/i18n/translations/en';
 import { People } from '../../core/people/people';
@@ -17,8 +17,10 @@ import { caloriesPer100 } from '../food/calories';
 import { Aisle, BoughtProduct, ShoppingItem } from './data/shopping-item';
 import { SUPERMARKET_REPOSITORY } from './data/supermarket-repository';
 import { buyAgain, productKey } from './buy-again';
+import { estimatePrices, PriceEstimate } from './estimate-prices';
 import { groupByAisle } from './group-by-aisle';
 import { lessOf, moreOf } from './change-amount';
+import { ListTotal } from './list-total';
 import { findProduct, Product, suggestProducts } from './products';
 
 const AISLE_NAMES: Readonly<Record<Aisle, TranslationKey>> = {
@@ -43,6 +45,7 @@ const MAX_NAME_LENGTH = 80;
     FormRoot,
     HapticButton,
     Icon,
+    ListTotal,
     LoadError,
     OfflineNotice,
     PersonMark,
@@ -123,8 +126,26 @@ export class SupermarketPage {
     }));
   });
 
+  readonly #byAisle = computed(() => groupByAisle(this.#shown()));
+  /** In the order of the page, so that a shared pack counts for the item that comes first. */
+  readonly #prices = computed(() => estimatePrices(this.#byAisle().flatMap(({ items }) => items)));
+  /** All that is paid in the end, so also what is in the basket already. */
+  protected readonly total = computed(() => {
+    const prices = this.#prices();
+    if (prices.size === 0) {
+      return null;
+    }
+    const cents = [...prices.values()].reduce((sum, price) => sum + price.cents, 0);
+    return {
+      // Cents would make an estimate look exact.
+      price: this.i18n.euros(Math.max(100, Math.round(cents / 100) * 100)),
+      without: this.#shown()
+        .filter(({ id }) => !prices.has(id))
+        .map(({ name }) => this.i18n.pick(name)),
+    };
+  });
   protected readonly groups = computed(() =>
-    groupByAisle(this.#shown()).map(({ aisle, items }) => ({
+    this.#byAisle().map(({ aisle, items }) => ({
       id: aisle ?? 'justAdded',
       name: this.i18n.translate(aisle ? AISLE_NAMES[aisle] : 'supermarket.justAdded'),
       items: items.map((item) => ({
@@ -137,6 +158,7 @@ export class SupermarketPage {
               recipe: this.i18n.pick(item.recipe.name),
             })
           : null,
+        price: this.#price(this.#prices().get(item.id)),
         calories: this.#calories(item.name),
         amount: item.amount && this.i18n.amount(item.amount),
         // What is in the basket already keeps its amount.
@@ -189,6 +211,26 @@ export class SupermarketPage {
     const ids = this.tickedIds();
     const count = this.i18n.number(ids.length);
     this.removal.start(ids, this.i18n.translate('supermarket.removedTicked', { count }));
+  }
+
+  #price(estimate: PriceEstimate | undefined): string | null {
+    if (!estimate) {
+      return null;
+    }
+    const { cents, bought } = estimate;
+    if (cents === 0) {
+      return this.i18n.translate('supermarket.samePack');
+    }
+    const price = this.i18n.euros(cents);
+    return bought
+      ? this.i18n.translate('supermarket.priceFor', { price, amount: this.#packs(bought) })
+      : this.i18n.translate('supermarket.price', { price });
+  }
+
+  /** Such as "1 kg" or "2 × 500 g", which stays on one line. */
+  #packs({ packs, size }: NonNullable<PriceEstimate['bought']>): string {
+    const text = this.i18n.amount(inLargestUnit(size));
+    return (packs === 1 ? text : `${this.i18n.number(packs)} × ${text}`).replaceAll(' ', '\u00a0');
   }
 
   /** As on a label, so that products are easy to compare. Null when we don't know the product. */

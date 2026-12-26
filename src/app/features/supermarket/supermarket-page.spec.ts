@@ -51,17 +51,47 @@ describe('SupermarketPage', () => {
       'Dairy and eggs',
       'Cupboard',
       'Drinks',
+      'About €15 in total',
     ]);
     expect(page.text).toContain('6 left');
-    expect(page.text).toContain('Village sausage For Spetzofai 300 kcal / 100 g 300 g');
+    expect(page.text).toContain('Village sausage ≈ €2.90 For Spetzofai 300 kcal / 100 g 300 g');
     expect(page.element.querySelector('[aria-label="Added by Olena"]')).not.toBeNull();
   });
 
   it('shows items, units and recipes in the chosen language', async () => {
     await TestBed.inject(I18n).use('el');
     const page = await PageDriver.open(SupermarketPage);
-    expect(page.text).toContain('Χωριάτικο λουκάνικο Για Σπετσοφάι 300 kcal / 100 γρ. 300 γρ.');
-    expect(page.text).toContain('Γιαούρτι 61 kcal / 100 γρ. 1 κιλό');
+    expect(page.text).toContain(
+      'Χωριάτικο λουκάνικο ≈ 2,90 € Για Σπετσοφάι 300 kcal / 100 γρ. 300 γρ.',
+    );
+    expect(page.text).toContain('Γιαούρτι ≈ 2,80 € 61 kcal / 100 γρ. 1 κιλό');
+  });
+
+  it('adds up what the list will cost, with what is in the basket', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    expect(page.text).toContain('6 left · Total ≈ €15');
+    expect(page.text).toContain('Coffee ≈ €4.50 / 200 g');
+    expect(page.text).toContain('supermarket prices in Greece (December 2026)');
+    // A product we don't know is named, so that the total doesn't look complete.
+    expect(page.text).toContain('we don’t know the price: Lemons.');
+  });
+
+  it('shows no total without any price', async () => {
+    const [item] = SAMPLE_SHOPPING_ITEMS;
+    repository.items = [{ ...item, name: 'Birthday card', recipe: null }];
+    const page = await PageDriver.open(SupermarketPage);
+    expect(page.text).toContain('1 left');
+    expect(page.text).not.toContain('€');
+  });
+
+  it('counts a pack once for two recipes', async () => {
+    const tomatoes = SAMPLE_SHOPPING_ITEMS.find(({ id }) => id === 'tomatoes')!;
+    const half = { ...tomatoes, amount: { value: 200, unit: 'gram' } as const };
+    repository.items = [half, { ...half, id: 'more-tomatoes' }];
+    const page = await PageDriver.open(SupermarketPage);
+    expect(page.text).toContain('Chopped tomatoes ≈ €0.90 / 400 g');
+    expect(page.text).toContain('Chopped tomatoes In the same pack');
+    expect(page.text).toContain('About €1 in total');
   });
 
   it('adds what was typed, without spaces around it, and clears the field', async () => {

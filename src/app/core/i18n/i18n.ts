@@ -40,6 +40,11 @@ export class I18n {
       }),
       euros: new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }),
       dayAndMonth: new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }),
+      monthAndYear: new Intl.DateTimeFormat(locale, {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }),
       weekdayShort: new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' }),
       weekdayLong: new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }),
       time: new Intl.DateTimeFormat(locale, {
@@ -152,6 +157,11 @@ export class I18n {
 
   dayAndMonth(isoDateTime: string): string {
     return this.#formats().dayAndMonth.format(new Date(isoDateTime));
+  }
+
+  /** For a month such as "2026-12". */
+  monthAndYear(isoMonth: string): string {
+    return this.#formats().monthAndYear.format(new Date(isoMonth));
   }
 
   time(isoDateTime: string): string {
