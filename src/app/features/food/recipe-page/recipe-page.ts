@@ -12,7 +12,7 @@ import { Recipe } from '../data/recipe';
 import { RECIPES_REPOSITORY } from '../data/recipes-repository';
 import { caloriesIn, caloriesPerPerson } from '../calories';
 import { MAX_SERVINGS, MIN_SERVINGS, scaleAmount } from '../scale-amount';
-import { RecipeSessions } from '../session/recipe-sessions';
+import { hasAtHome, RecipeSessions } from '../session/recipe-sessions';
 
 @Component({
   selector: 'app-recipe-page',
@@ -49,16 +49,16 @@ export class RecipePage {
   protected readonly saveFailed = signal(false);
 
   protected readonly ingredients = computed(() => {
-    const { servings, have } = this.session();
+    const session = this.session();
     return (this.recipe()?.ingredients ?? []).map((ingredient) => {
-      const amount = scaleAmount(ingredient.perPerson, servings);
+      const amount = scaleAmount(ingredient.perPerson, session.servings);
       return {
         ...ingredient,
         amount,
         label: this.i18n.pick(ingredient.name),
         amountLabel: this.i18n.amount(amount),
         calories: this.#calories(Math.round(caloriesIn(ingredient, amount))),
-        have: have?.includes(ingredient.id) ?? ingredient.usuallyAtHome,
+        have: hasAtHome(session, ingredient),
       };
     });
   });

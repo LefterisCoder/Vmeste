@@ -1,0 +1,52 @@
+<dialog
+  appBottomSheet
+  [attr.aria-label]="i18n.translate('week.chooseFor', { day: day() })"
+  [focusSheet]="true"
+  (closed)="closed.emit()"
+>
+  <div class="top">
+    <div class="heading">
+      <h2>{{ i18n.translate('week.chooseFor', { day: day() }) }}</h2>
+      <button type="button" class="button button--text" (click)="sheet().close()">
+        {{ i18n.translate('week.close') }}
+      </button>
+    </div>
+    <input
+      type="search"
+      autocomplete="off"
+      enterkeyhint="search"
+      [attr.aria-label]="i18n.translate('food.search')"
+      [placeholder]="i18n.translate('food.search')"
+      [formField]="form.query"
+    />
+    <p class="field-error" role="alert">{{ error() }}</p>
+  </div>
+  @if (current()) {
+    <button type="button" class="button clear" [disabled]="saving()" (click)="cleared.emit()">
+      {{ i18n.translate('week.clear') }}
+    </button>
+  }
+  <ul>
+    @for (card of cards(); track card.id) {
+      <li>
+        <button
+          type="button"
+          [attr.aria-current]="card.id === current() ? 'true' : null"
+          [disabled]="saving()"
+          (click)="choose(card.id)"
+        >
+          <img [src]="card.image" alt="" width="56" height="56" loading="lazy" />
+          <span class="name">{{ card.name }}</span>
+          <span class="details">
+            <span>{{ card.time }}</span> · <span>{{ card.calories }}</span>
+            @if (card.bothLike) {
+              · {{ i18n.translate('food.bothLike') }}
+            }
+          </span>
+        </button>
+      </li>
+    } @empty {
+      <li class="none">{{ i18n.translate('food.none') }}</li>
+    }
+  </ul>
+</dialog>

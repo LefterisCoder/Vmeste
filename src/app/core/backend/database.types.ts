@@ -46,6 +46,25 @@ export type Database = {
           },
         ];
       };
+      planned_meals: {
+        Row: {
+          added: boolean;
+          date: string;
+          recipe_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          added?: boolean;
+          date: string;
+          recipe_id: string;
+        };
+        Update: {
+          added?: boolean;
+          date?: string;
+          recipe_id?: string;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           display_name: string;

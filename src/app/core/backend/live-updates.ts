@@ -4,7 +4,7 @@ import { Listeners } from '../listeners/listeners';
 import type { PersonId } from '../people/people';
 import type { BackendClient } from './backend';
 
-const LISTS = ['daily_steps', 'shopping_items', 'wishes', 'recipe_likes'] as const;
+const LISTS = ['daily_steps', 'shopping_items', 'wishes', 'recipe_likes', 'planned_meals'] as const;
 
 export type LiveList = (typeof LISTS)[number];
 

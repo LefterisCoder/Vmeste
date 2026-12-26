@@ -4,17 +4,7 @@ import { titleKey } from './core/i18n/translated-title-strategy';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'steps' },
-  {
-    path: 'food/:recipeId',
-    title: titleKey('recipe.title'),
-    loadComponent: () =>
-      import('./features/food/recipe-page/recipe-page').then((m) => m.RecipePage),
-  },
-  {
-    path: 'food/:recipeId/cook',
-    title: titleKey('cook.title'),
-    loadComponent: () => import('./features/food/cook-page/cook-page').then((m) => m.CookPage),
-  },
+  // Before the recipes, so that food/week is not taken for one.
   {
     path: '',
     component: TabLayout,
@@ -29,6 +19,11 @@ export const routes: Routes = [
         path: 'food',
         title: titleKey('nav.food'),
         loadComponent: () => import('./features/food/food-page/food-page').then((m) => m.FoodPage),
+      },
+      {
+        path: 'food/week',
+        title: titleKey('week.title'),
+        loadComponent: () => import('./features/food/week-page/week-page').then((m) => m.WeekPage),
       },
       {
         path: 'supermarket',
@@ -49,6 +44,17 @@ export const routes: Routes = [
           import('./features/settings/settings-page').then((m) => m.SettingsPage),
       },
     ],
+  },
+  {
+    path: 'food/:recipeId',
+    title: titleKey('recipe.title'),
+    loadComponent: () =>
+      import('./features/food/recipe-page/recipe-page').then((m) => m.RecipePage),
+  },
+  {
+    path: 'food/:recipeId/cook',
+    title: titleKey('cook.title'),
+    loadComponent: () => import('./features/food/cook-page/cook-page').then((m) => m.CookPage),
   },
   { path: '**', redirectTo: 'steps' },
 ];

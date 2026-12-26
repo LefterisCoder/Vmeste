@@ -49,6 +49,7 @@ export const el: Translations = {
   'amount.teaspoon': '{{ count }} κ.γ.',
 
   'food.title': 'Τι θα φάμε;',
+  'food.week': 'Η εβδομάδα μας',
   'food.search': 'Ψάξε φαγητό',
   'food.filter': 'Εμφάνιση',
   'food.all': 'Όλα',
@@ -64,6 +65,27 @@ export const el: Translations = {
   'food.loading': 'Φορτώνουν οι συνταγές',
   'food.error': 'Δεν φορτώθηκαν οι συνταγές.',
   'food.stale': 'Δεν ήρθαν οι νέες συνταγές. Βλέπεις τις τελευταίες που έχουμε.',
+
+  'week.title': 'Η εβδομάδα μας',
+  'week.today': 'Σήμερα',
+  'week.choose': 'Διάλεξε συνταγή',
+  'week.chooseFor': '{{ day }}: τι θα φάμε;',
+  'week.change': 'Αλλαγή',
+  'week.changeFor': 'Αλλαγή: {{ day }}',
+  'week.clear': 'Τίποτα στο πρόγραμμα',
+  'week.close': 'Κλείσιμο',
+  'week.added': 'Τα υλικά προστέθηκαν',
+  'week.add.one': 'Προσθήκη υλικών για {{ count }} ημέρα',
+  'week.add.few': 'Προσθήκη υλικών για {{ count }} ημέρες',
+  'week.add.many': 'Προσθήκη υλικών για {{ count }} ημέρες',
+  'week.add.other': 'Προσθήκη υλικών για {{ count }} ημέρες',
+  'week.allAdded': 'Όλα τα υλικά προστέθηκαν',
+  'week.note':
+    'Για δύο άτομα, ή για όσα διάλεξες στη συνταγή. Χωρίς όσα έχετε συνήθως στο σπίτι, όπως ελαιόλαδο.',
+  'week.error': 'Δεν μπορέσαμε να φορτώσουμε το πρόγραμμα.',
+  'week.stale':
+    'Δεν μπορέσαμε να φέρουμε το πιο πρόσφατο πρόγραμμα. Αυτό είναι το τελευταίο που έχουμε.',
+  'week.loading': 'Φόρτωση του προγράμματος',
 
   'recipe.title': 'Συνταγή',
   'recipe.caloriesEach': 'Περίπου {{ calories }} το άτομο',

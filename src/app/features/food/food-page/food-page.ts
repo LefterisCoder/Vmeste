@@ -7,9 +7,9 @@ import { liveResource } from '../../../shared/live-resource/live-resource';
 import { LoadError } from '../../../shared/load-error/load-error';
 import { OfflineNotice } from '../../../shared/offline-notice/offline-notice';
 import { Recipe } from '../data/recipe';
-import { caloriesPerPerson } from '../calories';
 import { RECIPES_REPOSITORY } from '../data/recipes-repository';
 import { filterRecipes, RecipeFilter } from '../filter-recipes';
+import { recipeCard } from '../recipe-card';
 
 @Component({
   selector: 'app-food-page',
@@ -40,27 +40,8 @@ export class FoodPage {
   ];
 
   protected readonly cards = computed(() =>
-    filterRecipes(this.recipes.value() ?? [], this.#model().query, this.filter()).map(
-      ({ id, name, image, minutes, ingredients }) => ({
-        id,
-        image,
-        name: this.i18n.pick(name),
-        time: this.#shortTime(minutes),
-        calories: this.i18n.translate('food.calories', {
-          count: this.i18n.number(caloriesPerPerson({ ingredients })),
-        }),
-      }),
+    filterRecipes(this.recipes.value() ?? [], this.#model().query, this.filter()).map((recipe) =>
+      recipeCard(this.i18n, recipe),
     ),
   );
-
-  #shortTime(minutes: number): string {
-    const hours = Math.floor(minutes / 60);
-    const rest = minutes % 60;
-    return [
-      hours > 0 && this.i18n.translate('food.hours', { count: this.i18n.number(hours) }),
-      rest > 0 && this.i18n.translate('food.minutes', { count: this.i18n.number(rest) }),
-    ]
-      .filter(Boolean)
-      .join(' ');
-  }
 }

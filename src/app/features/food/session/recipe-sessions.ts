@@ -1,4 +1,5 @@
 import { Service, signal } from '@angular/core';
+import type { Ingredient } from '../data/recipe';
 import { TimerState } from './timer-state';
 
 /** What this phone remembers while someone prepares or cooks a recipe. */
@@ -10,6 +11,14 @@ export interface RecipeSession {
   readonly step: number | null;
   readonly timers: Readonly<Record<number, TimerState>>;
   readonly changedAt: number;
+}
+
+/** Whether an ingredient is at home: as ticked in the recipe, or else as usual. */
+export function hasAtHome(
+  { have }: RecipeSession,
+  { id, usuallyAtHome }: Pick<Ingredient, 'id' | 'usuallyAtHome'>,
+): boolean {
+  return have?.includes(id) ?? usuallyAtHome;
 }
 
 const STORAGE_KEY = 'vmeste.recipes';
