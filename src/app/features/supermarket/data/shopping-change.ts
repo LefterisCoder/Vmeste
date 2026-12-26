@@ -1,9 +1,15 @@
 import type { PersonId } from '../../../core/people/people';
-import { RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
+import { Aisle, RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
 
 /** A change to the list that can wait on the phone and be sent later. */
 export type ShoppingChange =
-  | { readonly kind: 'add'; readonly id: string; readonly name: string; readonly by: PersonId }
+  | {
+      readonly kind: 'add';
+      readonly id: string;
+      readonly name: ShoppingItem['name'];
+      readonly aisle?: Aisle;
+      readonly by: PersonId;
+    }
   | {
       readonly kind: 'addForRecipe';
       readonly recipe: Pick<RecipeSource, 'recipeId' | 'name'>;
@@ -36,7 +42,7 @@ export function applyChange(
               id: change.id,
               name: change.name,
               amount: null,
-              aisle: null,
+              aisle: change.aisle ?? null,
               addedBy: change.by,
               recipe: null,
               ticked: false,

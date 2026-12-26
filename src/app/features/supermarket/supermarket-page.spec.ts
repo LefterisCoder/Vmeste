@@ -59,6 +59,28 @@ describe('SupermarketPage', () => {
     expect(page.input('Add an item').value).toBe('');
   });
 
+  it('suggests products and adds one with its aisle, ready for the next', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    document.body.append(page.element);
+    await page.type('Add an item', 'mu');
+    expect(page.text).toContain('Suggestions: 1');
+    await page.click(page.button('Mushrooms'));
+    expect(repository.add).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ en: 'Mushrooms', el: 'Μανιτάρια' }),
+      'vegetables',
+    );
+    expect(page.input('Add an item').value).toBe('');
+    expect(document.activeElement).toBe(page.input('Add an item'));
+    expect(page.element.querySelector('.suggestions')).toBeNull();
+  });
+
+  it('does not add a suggestion that is already on the list', async () => {
+    const page = await PageDriver.open(SupermarketPage);
+    await page.type('Add an item', 'village');
+    expect(page.button('Village sausage').disabled).toBe(true);
+    expect(page.button('Village sausage').textContent).toContain('On the list');
+  });
+
   it('ignores an empty item', async () => {
     const page = await PageDriver.open(SupermarketPage);
     await page.type('Add an item', '   ');

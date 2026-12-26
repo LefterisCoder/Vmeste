@@ -2,7 +2,7 @@ import { inject, InjectionToken, Signal } from '@angular/core';
 import { Backend } from '../../../core/backend/backend';
 import { MockSupermarketRepository } from './mock-supermarket-repository';
 import { SupabaseSupermarketRepository } from './supabase-supermarket-repository';
-import { RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
+import { Aisle, RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
 
 /**
  * Changes resolve as soon as they are stored on the phone. Sending them to the other phone is
@@ -14,8 +14,8 @@ export interface SupermarketRepository {
   saved(): readonly ShoppingItem[] | undefined;
   /** How many changes still have to be sent. */
   readonly waiting: Signal<number>;
-  /** Adds something typed by the signed-in person. */
-  add(name: string): Promise<void>;
+  /** Adds something that the signed-in person typed, or a product that we know the aisle of. */
+  add(name: ShoppingItem['name'], aisle?: Aisle): Promise<void>;
   /**
    * Adds what is missing for a recipe. Doing it again, for example for more people, updates the
    * amounts that are still to buy instead of adding them twice.

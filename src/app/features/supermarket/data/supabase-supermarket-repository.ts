@@ -69,8 +69,8 @@ export class SupabaseSupermarketRepository implements SupermarketRepository {
     return (this.#nextLoad ??= this.#sendAndLoad());
   }
 
-  async add(name: string): Promise<void> {
-    this.#change({ kind: 'add', id: newId(), name, by: this.#person() });
+  async add(name: ShoppingItem['name'], aisle?: Aisle): Promise<void> {
+    this.#change({ kind: 'add', id: newId(), name, aisle, by: this.#person() });
   }
 
   async addForRecipe(
@@ -158,7 +158,14 @@ export class SupabaseSupermarketRepository implements SupermarketRepository {
     switch (change.kind) {
       case 'add':
         await table
-          .upsert({ id: change.id, name: change.name }, { ignoreDuplicates: true })
+          .upsert(
+            {
+              id: change.id,
+              name: typeof change.name === 'string' ? change.name : { ...change.name },
+              aisle: change.aisle ?? null,
+            },
+            { ignoreDuplicates: true },
+          )
           .throwOnError();
         return;
       case 'addForRecipe':

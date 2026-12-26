@@ -9,6 +9,7 @@
   </div>
   <form [formRoot]="form">
     <input
+      #nameField
       type="text"
       autocomplete="off"
       autocapitalize="sentences"
@@ -21,6 +22,33 @@
       {{ i18n.translate('supermarket.addButton') }}
     </button>
   </form>
+  <p class="visually-hidden" role="status">
+    @if (suggestions().length > 0) {
+      {{
+        i18n.translate('supermarket.suggestionCount', { count: i18n.number(suggestions().length) })
+      }}
+    }
+  </p>
+  @if (suggestions().length > 0) {
+    <ul class="suggestions" [attr.aria-label]="i18n.translate('supermarket.suggestions')">
+      @for (suggestion of suggestions(); track suggestion.product.id) {
+        <li>
+          <!-- Keeps the keyboard open while tapping. -->
+          <button
+            type="button"
+            [disabled]="suggestion.onList"
+            (mousedown)="$event.preventDefault()"
+            (click)="addProduct(suggestion.product)"
+          >
+            <span>{{ suggestion.name }}</span>
+            <span class="where">
+              {{ suggestion.onList ? i18n.translate('supermarket.onList') : suggestion.aisle }}
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
 </header>
 
 <app-offline-notice />

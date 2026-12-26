@@ -21,6 +21,11 @@ describe('applyChange', () => {
     expect(apply(milk, milk)).toMatchObject([{ id: 'milk', addedBy: 'b', ticked: false }]);
   });
 
+  it('puts a product that we know in its aisle', () => {
+    const add = { kind: 'add', id: '1', name: SOUP.name, aisle: 'cupboard', by: 'a' } as const;
+    expect(apply(add)).toMatchObject([{ name: SOUP.name, aisle: 'cupboard', recipe: null }]);
+  });
+
   it('does not bring back an item that is gone', () => {
     expect(apply({ kind: 'tick', id: 'gone', ticked: true })).toEqual([]);
   });

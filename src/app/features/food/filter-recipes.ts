@@ -1,4 +1,5 @@
 import { LANGUAGES } from '../../core/i18n/language';
+import { simplifyText } from '../../core/i18n/simplify-text';
 import { Recipe } from './data/recipe';
 
 export type RecipeFilter = 'all' | 'greek' | 'ukrainian' | 'quick' | 'bothLike' | 'meat';
@@ -11,11 +12,11 @@ export function filterRecipes(
   query: string,
   filter: RecipeFilter,
 ): readonly Recipe[] {
-  const wanted = simplify(query);
+  const wanted = simplifyText(query);
   return recipes.filter(
     (recipe) =>
       matches(recipe, filter) &&
-      LANGUAGES.some((language) => simplify(recipe.name[language]).includes(wanted)),
+      LANGUAGES.some((language) => simplifyText(recipe.name[language]).includes(wanted)),
   );
 }
 
@@ -33,14 +34,4 @@ function matches(recipe: Recipe, filter: RecipeFilter): boolean {
     case 'meat':
       return recipe.meat;
   }
-}
-
-/** "Σπετσοφάι" and "σπετσοφαι" become the same, and so do both forms of the Greek sigma. */
-function simplify(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .replaceAll('ς', 'σ')
-    .trim();
 }

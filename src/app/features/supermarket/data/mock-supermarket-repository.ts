@@ -5,7 +5,7 @@ import { mockLatency } from '../../../core/mock/mock-support';
 import { People } from '../../../core/people/people';
 import { SAMPLE_SHOPPING_ITEMS } from './sample-shopping-items';
 import { applyChange, ShoppingChange } from './shopping-change';
-import { RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
+import { Aisle, RecipeIngredient, RecipeSource, ShoppingItem } from './shopping-item';
 import type { SupermarketRepository } from './supermarket-repository';
 
 /** Keeps the sample list in memory. Changes are lost when the page is reloaded. */
@@ -27,8 +27,8 @@ export class MockSupermarketRepository implements SupermarketRepository {
     return undefined;
   }
 
-  async add(name: string): Promise<void> {
-    this.#change({ kind: 'add', id: newId(), name, by: this.#person() });
+  async add(name: ShoppingItem['name'], aisle?: Aisle): Promise<void> {
+    this.#change({ kind: 'add', id: newId(), name, aisle, by: this.#person() });
   }
 
   async addForRecipe(

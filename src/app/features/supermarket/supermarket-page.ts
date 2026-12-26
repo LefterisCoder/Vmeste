@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { form, FormField, FormRoot, maxLength } from '@angular/forms/signals';
 import { I18n } from '../../core/i18n/i18n';
 import type { TranslationKey } from '../../core/i18n/translations/en';
@@ -11,6 +11,7 @@ import { PersonMark } from '../../shared/person-mark/person-mark';
 import { Aisle, ShoppingItem } from './data/shopping-item';
 import { SUPERMARKET_REPOSITORY } from './data/supermarket-repository';
 import { groupByAisle } from './group-by-aisle';
+import { Product, suggestProducts } from './suggest-products';
 
 const AISLE_NAMES: Readonly<Record<Aisle, TranslationKey>> = {
   vegetables: 'supermarket.vegetables',
@@ -58,6 +59,17 @@ export class SupermarketPage {
     },
   });
 
+  protected readonly nameField = viewChild.required<ElementRef<HTMLInputElement>>('nameField');
+  protected readonly suggestions = computed(() => {
+    const toBuy = (this.items.value() ?? []).filter(({ ticked }) => !ticked);
+    return suggestProducts(this.#model().name, this.i18n.language()).map((product) => ({
+      product,
+      name: this.i18n.pick(product.name),
+      aisle: this.i18n.translate(AISLE_NAMES[product.aisle]),
+      onList: toBuy.some(({ name }) => this.i18n.pick(name) === this.i18n.pick(product.name)),
+    }));
+  });
+
   protected readonly groups = computed(() =>
     groupByAisle(this.items.value() ?? []).map(({ aisle, items }) => ({
       id: aisle ?? 'justAdded',
@@ -86,6 +98,14 @@ export class SupermarketPage {
   protected readonly tickedIds = computed(() =>
     (this.items.value() ?? []).filter(({ ticked }) => ticked).map(({ id }) => id),
   );
+
+  protected async addProduct({ name, aisle }: Product): Promise<void> {
+    // The tapped button disappears, so go back to the field for the next item.
+    this.nameField().nativeElement.focus();
+    if (await this.#save(() => this.#repository.add(name, aisle))) {
+      this.form().reset({ name: '' });
+    }
+  }
 
   protected async tick(id: string, checkbox: HTMLInputElement): Promise<void> {
     const ticked = checkbox.checked;

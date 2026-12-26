@@ -44,6 +44,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - Days are `LocalDate` strings (YYYY-MM-DD) in the phone's time zone, never `Date` objects.
 - Load data that both phones can change with `liveResource()`. It shows what the phone saved, reloads on changes and keeps the last value when a load fails.
 - To add a recipe, add an entry to a file in `features/food/data/recipes` and a drawing to `public/dishes`. Every text is needed in all three languages, and amounts must survive rounding to quarters.
+- The supermarket page suggests everything in `features/food/data/ingredients.ts`.
 - Recipe amounts are for one person. Format them with `I18n.amount()` after `scaleAmount()`.
 - Texts with a count use `I18n.plural()` with keys ending in `.one`, `.few`, `.many` and `.other`.
 - `RecipeSessions` keeps ticks, the cooking step and timers on the phone. Timers store their end time, never a countdown.
