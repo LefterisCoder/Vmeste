@@ -1,7 +1,7 @@
 import { LANGUAGES } from '../../core/i18n/language';
 import { Recipe } from './data/recipe';
 
-export type RecipeFilter = 'all' | 'quick' | 'bothLike' | 'meat';
+export type RecipeFilter = 'all' | 'greek' | 'ukrainian' | 'quick' | 'bothLike' | 'meat';
 
 const QUICK_MINUTES = 30;
 
@@ -23,6 +23,9 @@ function matches(recipe: Recipe, filter: RecipeFilter): boolean {
   switch (filter) {
     case 'all':
       return true;
+    case 'greek':
+    case 'ukrainian':
+      return recipe.cuisine === filter;
     case 'quick':
       return recipe.minutes <= QUICK_MINUTES;
     case 'bothLike':

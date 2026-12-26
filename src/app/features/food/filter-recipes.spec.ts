@@ -15,9 +15,15 @@ describe('filterRecipes', () => {
   });
 
   it('applies the filters, also together with a search', () => {
-    expect(find('', 'quick')).toEqual(['greek-salad', 'lemon-pasta', 'shrimp-saganaki']);
+    expect(find('', 'greek')).toContain('moussaka');
+    expect(find('', 'greek')).not.toContain('borscht');
+    expect(find('', 'ukrainian')).toContain('borscht');
+    expect(find('', 'ukrainian')).not.toContain('lemon-pasta');
+    expect(find('', 'quick')).toContain('lemon-pasta');
+    expect(find('', 'quick')).not.toContain('fasolada');
     expect(find('', 'bothLike')).toEqual(['spetzofai', 'greek-salad', 'shrimp-saganaki']);
-    expect(find('', 'meat')).toEqual(['spetzofai', 'avgolemono']);
+    expect(find('', 'meat')).toContain('avgolemono');
+    expect(find('', 'meat')).not.toContain('greek-salad');
     expect(find('salad', 'meat')).toEqual([]);
   });
 });

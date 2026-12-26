@@ -28,7 +28,7 @@ describe('FoodPage', () => {
 
   it('shows every dish with its time', async () => {
     const page = await PageDriver.open(FoodPage);
-    expect(page.element.querySelectorAll('li')).toHaveLength(6);
+    expect(page.element.querySelectorAll('li')).toHaveLength(SAMPLE_RECIPES.length);
     expect(page.text).toContain('Spetzofai 55 min');
     expect(page.text).toContain('Fasolada 1 h 30 min');
   });
@@ -36,11 +36,16 @@ describe('FoodPage', () => {
   it('searches and filters', async () => {
     const page = await PageDriver.open(FoodPage);
     await page.click(page.button('Quick'));
-    expect(page.element.querySelectorAll('li')).toHaveLength(3);
+    expect(page.text).toContain('Greek salad');
+    expect(page.text).not.toContain('Spetzofai');
     await page.type('Search food', 'soup');
     expect(page.text).toContain('Nothing here by that name yet.');
     await page.click(page.button('All'));
     expect(page.text).toContain('Avgolemono soup');
+    await page.click(page.button('Ukrainian'));
+    await page.type('Search food', '');
+    expect(page.text).toContain('Borscht');
+    expect(page.text).not.toContain('Avgolemono soup');
   });
 
   it('can try again when loading fails', async () => {

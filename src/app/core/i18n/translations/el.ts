@@ -50,6 +50,8 @@ export const el: Translations = {
   'food.search': 'Ψάξε φαγητό',
   'food.filter': 'Εμφάνιση',
   'food.all': 'Όλα',
+  'food.greek': 'Ελληνικά',
+  'food.ukrainian': 'Ουκρανικά',
   'food.quick': 'Γρήγορα',
   'food.bothLike': 'Αρέσουν και στους δύο',
   'food.meat': 'Με κρέας',

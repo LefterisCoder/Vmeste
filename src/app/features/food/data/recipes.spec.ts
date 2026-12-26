@@ -1,6 +1,11 @@
+import { scaleAmount } from '../scale-amount';
 import { RECIPES } from './recipes';
 
 describe('RECIPES', () => {
+  it('has an id of its own for every recipe', () => {
+    expect(new Set(RECIPES.map(({ id }) => id)).size).toBe(RECIPES.length);
+  });
+
   it.each(RECIPES)('$id is complete', (recipe) => {
     const texts = [
       recipe.name,
@@ -13,6 +18,10 @@ describe('RECIPES', () => {
       expect(el).toMatch(/^[\p{Script=Greek}\P{L}]+$/u);
       expect(en).toMatch(/^[\p{Script=Latin}\P{L}]+$/u);
       expect(ru).toMatch(/^[\p{Script=Cyrillic}\P{L}]+$/u);
+    }
+    for (const { perPerson } of recipe.ingredients) {
+      expect(scaleAmount(perPerson, 1)).toEqual(perPerson);
+      expect(perPerson.value).toBeGreaterThan(0);
     }
     const ids = recipe.ingredients.map(({ id }) => id);
     expect(new Set(ids).size).toBe(ids.length);

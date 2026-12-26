@@ -20,15 +20,23 @@ export interface CookingStep {
   readonly meanwhile: { readonly person: PersonId; readonly task: LocalizedText } | null;
 }
 
-export interface Recipe {
+export type Cuisine = 'greek' | 'ukrainian' | 'other';
+
+/** The part of a recipe that comes with the app. */
+export interface RecipeDetails {
   readonly id: string;
+  readonly cuisine: Cuisine;
   readonly name: LocalizedText;
   readonly image: string;
   readonly minutes: number;
   /** Follows the time, such as "one pan". */
   readonly note: LocalizedText;
   readonly meat: boolean;
-  readonly likedBy: readonly PersonId[];
   readonly ingredients: readonly Ingredient[];
   readonly steps: readonly CookingStep[];
+}
+
+export interface Recipe extends RecipeDetails {
+  /** Stored in the database. */
+  readonly likedBy: readonly PersonId[];
 }

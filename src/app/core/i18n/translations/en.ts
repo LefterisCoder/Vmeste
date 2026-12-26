@@ -49,6 +49,8 @@ export const en = {
   'food.search': 'Search food',
   'food.filter': 'Show',
   'food.all': 'All',
+  'food.greek': 'Greek',
+  'food.ukrainian': 'Ukrainian',
   'food.quick': 'Quick',
   'food.bothLike': 'We both like',
   'food.meat': 'Meat',

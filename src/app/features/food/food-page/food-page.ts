@@ -31,6 +31,8 @@ export class FoodPage {
   protected readonly filter = signal<RecipeFilter>('all');
   protected readonly filters: readonly { id: RecipeFilter; label: TranslationKey }[] = [
     { id: 'all', label: 'food.all' },
+    { id: 'greek', label: 'food.greek' },
+    { id: 'ukrainian', label: 'food.ukrainian' },
     { id: 'quick', label: 'food.quick' },
     { id: 'bothLike', label: 'food.bothLike' },
     { id: 'meat', label: 'food.meat' },
