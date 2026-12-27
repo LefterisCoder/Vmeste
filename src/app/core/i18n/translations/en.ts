@@ -139,6 +139,7 @@ export const en = {
   'food.quick': 'Quick',
   'food.bothLike': 'We both like',
   'food.meat': 'Meat',
+  'food.sweet': 'Sweet',
   'food.hours': '{{ count }} h',
   'food.minutes': '{{ count }} min',
   'food.calories': '{{ count }} kcal',
@@ -147,10 +148,7 @@ export const en = {
   'food.error': 'We couldn’t load the recipes.',
   'food.stale': 'We couldn’t get the latest recipes. These are the last ones we have.',
 
-  'credits.title': 'Photos and maps',
-  'credits.maps': 'Maps',
-  'credits.photos': 'Photos',
-  'credits.photosNote': 'Free photos from Wikimedia Commons, cropped and made smaller.',
+  'credits.title': 'Map credits',
 
   'dinner.title': 'Tonight',
   'dinner.yes': 'Yes please',

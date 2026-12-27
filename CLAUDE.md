@@ -43,7 +43,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - Numbers, dates and times go through `I18n`, which uses `Intl`.
 - Days are `LocalDate` strings (YYYY-MM-DD) in the phone's time zone, never `Date` objects.
 - Load data that both phones can change with `liveResource()`. It shows what the phone saved, reloads on changes and keeps the last value when a load fails.
-- To add a recipe, add an entry to a file in `features/food/data/recipes` and its photo to `public/dishes/<id>.webp` (480×360) and `public/dishes/large/<id>.webp` (1170×878), and the photo's maker and licence to `features/photo-credits/photo-credits.ts`. Only CC0, public domain, CC BY and CC BY-SA photos. Every text is needed in all three languages, and amounts must survive rounding to quarters.
+- To add a recipe, add an entry to a file in `features/food/data/recipes`. Every text is needed in all three languages, and amounts must survive rounding to quarters. A new product also needs its price and calories. `sweet` keeps a dish out of "Tonight". Dishes have no pictures on purpose.
 - The bar with our logo (`core/shell/brand-bar.ts`) is above every signed-in screen and already leaves room for the notch, so those screens don't add `safe-area-inset-top` themselves.
 - "Today" is the first screen. It only shows what other features load, and each card opens its own screen. Settings opens from there.
 - The to-do list (`features/tasks`, at `/today/tasks`) keeps a day and a time without a time zone, so each phone reminds at that time where it is.
@@ -61,7 +61,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - Money is whole cents. New ids come from `newId()`, which also works without HTTPS.
 - The other person's surprises must never reach the phone. The database rules on `wishes` enforce it, never the app.
 - The step goal is set only in `core/config/goal.ts`.
-- To add a walking route, add an entry to `features/steps/data/walk-routes.ts` and its map to `public/maps/<id>.webp` (1170×1260, drawn for x 0–390 and y −100–320 of the route's points). `testing/pictures.spec.ts` checks that no photo, credit or map is missing.
+- To add a walking route, add an entry to `features/steps/data/walk-routes.ts` and its map to `public/maps/<id>.webp` (1170×1260, drawn for x 0–390 and y −100–320 of the route's points). `testing/pictures.spec.ts` checks that no map is missing.
 - The opening screen is `#splash` in `index.html`, so that it shows before any script. `Splash` takes it away once the first page is there. The pictures in `public/splash` are the same screen for iOS, one per iPhone size.
 - Person A is always blue and person B always amber. Use `.person-mark`, which gives amber its contrast outline.
 

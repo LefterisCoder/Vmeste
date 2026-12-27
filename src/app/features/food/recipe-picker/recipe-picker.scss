@@ -63,14 +63,9 @@ ul {
 
 li button {
   display: grid;
-  grid-template-areas:
-    'image name'
-    'image details';
-  grid-template-columns: auto 1fr;
   align-content: center;
-  column-gap: 0.875rem;
   width: 100%;
-  min-height: 4.5rem;
+  min-height: 4rem;
   padding: 0.5rem 0;
   border: 0;
   border-bottom: 1px solid var(--color-line);
@@ -84,19 +79,7 @@ li button {
   }
 }
 
-img {
-  grid-area: image;
-  align-self: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  object-fit: cover;
-  border-radius: 0.75rem;
-  background: var(--color-selected);
-}
-
 .name {
-  grid-area: name;
-  align-self: end;
   overflow-wrap: anywhere;
   font-size: 1.0625rem;
   font-weight: 600;
@@ -104,8 +87,6 @@ img {
 }
 
 .details {
-  grid-area: details;
-  align-self: start;
   color: var(--color-muted);
   font-size: 0.875rem;
   line-height: 1.4;

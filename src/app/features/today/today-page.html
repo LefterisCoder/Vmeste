@@ -33,7 +33,6 @@
         <p class="details">
           <span>{{ recipe.time }}</span> · <span>{{ recipe.calories }}</span>
         </p>
-        <img appQuietPhoto [src]="recipe.image" alt="" width="480" height="360" />
       </a>
     } @else {
       <a class="card dinner" routerLink="/food/tonight">

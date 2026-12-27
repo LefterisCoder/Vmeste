@@ -2,7 +2,7 @@ import { LANGUAGES } from '../../core/i18n/language';
 import { simplifyText } from '../../core/i18n/simplify-text';
 import { Recipe } from './data/recipe';
 
-export type RecipeFilter = 'all' | 'greek' | 'ukrainian' | 'quick' | 'bothLike' | 'meat';
+export type RecipeFilter = 'all' | 'greek' | 'ukrainian' | 'quick' | 'bothLike' | 'meat' | 'sweet';
 
 const QUICK_MINUTES = 30;
 
@@ -33,5 +33,7 @@ function matches(recipe: Recipe, filter: RecipeFilter): boolean {
       return recipe.likedBy.length === 2;
     case 'meat':
       return recipe.meat;
+    case 'sweet':
+      return recipe.sweet === true;
   }
 }

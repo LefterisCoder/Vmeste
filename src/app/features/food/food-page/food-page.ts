@@ -10,11 +10,10 @@ import { Recipe } from '../data/recipe';
 import { RECIPES_REPOSITORY } from '../data/recipes-repository';
 import { filterRecipes, RecipeFilter } from '../filter-recipes';
 import { recipeCard } from '../recipe-card';
-import { QuietPhoto } from '../../../shared/quiet-photo/quiet-photo';
 
 @Component({
   selector: 'app-food-page',
-  imports: [QuietPhoto, FormField, LoadError, OfflineNotice, RouterLink],
+  imports: [FormField, LoadError, OfflineNotice, RouterLink],
   templateUrl: './food-page.html',
   styleUrl: './food-page.scss',
 })
@@ -38,6 +37,7 @@ export class FoodPage {
     { id: 'quick', label: 'food.quick' },
     { id: 'bothLike', label: 'food.bothLike' },
     { id: 'meat', label: 'food.meat' },
+    { id: 'sweet', label: 'food.sweet' },
   ];
 
   protected readonly cards = computed(() =>

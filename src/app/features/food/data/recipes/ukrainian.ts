@@ -1053,6 +1053,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
     minutes: 80,
     note: { el: 'ένα κέικ για οκτώ', en: 'one loaf for eight', ru: 'один кекс на восьмерых' },
     meat: false,
+    sweet: true,
     ingredients: [
       toBuy(INGREDIENTS.sourCream, 15, 'gram'),
       toBuy(INGREDIENTS.eggs, 0.25),
@@ -1096,6 +1097,617 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
         },
         { minutes: 15 },
       ),
+    ],
+  },
+  {
+    id: 'chicken-noodle-soup',
+    cuisine: 'ukrainian',
+    name: { el: 'Κοτόσουπα με φιδέ', en: 'Chicken noodle soup', ru: 'Куриный бульон с вермишелью' },
+    minutes: 75,
+    note: { el: 'ελαφριά και ζεστή', en: 'light and warming', ru: 'лёгкий и согревающий' },
+    meat: true,
+    ingredients: [
+      toBuy(INGREDIENTS.chicken, 200, 'gram'),
+      toBuy(INGREDIENTS.vermicelli, 30, 'gram'),
+      toBuy(INGREDIENTS.carrot, 0.5),
+      toBuy(INGREDIENTS.onion, 0.25),
+      toBuy(INGREDIENTS.celery, 0.5),
+      toBuy(INGREDIENTS.dill, 0.25),
+      atHome(INGREDIENTS.bayLeaf, 0.5),
+    ],
+    steps: [
+      step({
+        el: 'Βάλε το κοτόπουλο σε κρύο νερό και άφησέ το να πάρει βράση. Ξάφρισέ το.',
+        en: 'Put the chicken in cold water and bring it to the boil. Skim off the foam.',
+        ru: 'Залей курицу холодной водой и доведи до кипения. Сними пену.',
+      }),
+      step(
+        {
+          el: 'Ρίξε το κρεμμύδι ολόκληρο, το σέλερι, τη δάφνη και αλάτι. Σιγόβρασε χωρίς να κοχλάζει, για να μείνει διάφανος ο ζωμός.',
+          en: 'Add the whole onion, celery, bay leaf and salt. Simmer very gently so that the broth stays clear.',
+          ru: 'Добавь целую луковицу, сельдерей, лавровый лист и соль. Вари на самом слабом огне, чтобы бульон остался прозрачным.',
+        },
+        { minutes: 45 },
+      ),
+      step({
+        el: 'Βγάλε το κοτόπουλο και τα λαχανικά. Ξεψάχνισε το κρέας και κόψε το καρότο σε λεπτές ροδέλες.',
+        en: 'Take out the chicken and vegetables. Pull the meat off the bones and slice the carrot thinly.',
+        ru: 'Вынь курицу и овощи. Сними мясо с костей и тонко нарежь морковь.',
+      }),
+      step(
+        {
+          el: 'Βράσε το καρότο στον ζωμό.',
+          en: 'Cook the carrot in the broth.',
+          ru: 'Отвари морковь в бульоне.',
+        },
+        { minutes: 8 },
+      ),
+      step(
+        {
+          el: 'Ρίξε τον φιδέ και το κρέας και βράσε μέχρι να μαλακώσει ο φιδές.',
+          en: 'Add the noodles and chicken and cook until the noodles are soft.',
+          ru: 'Добавь вермишель и мясо и вари, пока вермишель не станет мягкой.',
+        },
+        { minutes: 4 },
+      ),
+      step({
+        el: 'Σέρβιρέ τη με ψιλοκομμένο άνηθο και πιπέρι.',
+        en: 'Serve with chopped dill and pepper.',
+        ru: 'Подавай с измельчённым укропом и перцем.',
+      }),
+    ],
+  },
+  {
+    id: 'okroshka',
+    cuisine: 'ukrainian',
+    name: { el: 'Οκρόσκα (κρύα σούπα)', en: 'Okroshka (cold soup)', ru: 'Окрошка на кефире' },
+    minutes: 40,
+    note: { el: 'για ζεστές μέρες', en: 'for hot days', ru: 'для жарких дней' },
+    meat: true,
+    ingredients: [
+      toBuy(INGREDIENTS.kefir, 250, 'milliliter'),
+      toBuy(INGREDIENTS.potatoes, 120, 'gram'),
+      toBuy(INGREDIENTS.ham, 60, 'gram'),
+      toBuy(INGREDIENTS.eggs, 1),
+      toBuy(INGREDIENTS.cucumber, 0.5),
+      toBuy(INGREDIENTS.radishes, 0.25),
+      toBuy(INGREDIENTS.springOnions, 1),
+      toBuy(INGREDIENTS.dill, 0.25),
+      toBuy(INGREDIENTS.sourCream, 20, 'gram'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Βράσε τις πατάτες με τη φλούδα μέχρι να μαλακώσουν.',
+          en: 'Boil the potatoes in their skins until soft.',
+          ru: 'Отвари картофель в мундире до мягкости.',
+        },
+        { minutes: 20 },
+      ),
+      step(
+        {
+          el: 'Βράσε τα αυγά σφιχτά. Κρύωσε τα αυγά και τις πατάτες σε κρύο νερό και καθάρισέ τα.',
+          en: 'Boil the eggs hard. Cool the eggs and potatoes in cold water and peel them.',
+          ru: 'Свари яйца вкрутую. Охлади яйца и картофель в холодной воде и почисти.',
+        },
+        { minutes: 9 },
+      ),
+      step({
+        el: 'Κόψε τις πατάτες, τα αυγά, το ζαμπόν, το αγγούρι και τα ραπανάκια σε μικρά κυβάκια. Ψιλόκοψε τα κρεμμυδάκια και τον άνηθο.',
+        en: 'Dice the potatoes, eggs, ham, cucumber and radishes small. Chop the spring onions and dill.',
+        ru: 'Нарежь мелкими кубиками картофель, яйца, ветчину, огурец и редис. Измельчи зелёный лук и укроп.',
+      }),
+      step({
+        el: 'Χτύπα το κεφίρ με την ξινή κρέμα και λίγο παγωμένο νερό. Αλάτισε.',
+        en: 'Whisk the kefir with the sour cream and a little ice-cold water. Add salt.',
+        ru: 'Взбей кефир со сметаной и небольшим количеством ледяной воды. Посоли.',
+      }),
+      step({
+        el: 'Ανακάτεψέ τα όλα και σέρβιρε πολύ κρύα.',
+        en: 'Mix everything and serve very cold.',
+        ru: 'Всё смешай и подавай очень холодной.',
+      }),
+    ],
+  },
+  {
+    id: 'sichenyky',
+    cuisine: 'ukrainian',
+    name: {
+      el: 'Κεφτέδες κοτόπουλου με πουρέ',
+      en: 'Chicken cutlets with mash',
+      ru: 'Куриные котлеты с пюре',
+    },
+    minutes: 50,
+    note: { el: 'σπιτικό φαγητό', en: 'home cooking', ru: 'по-домашнему' },
+    meat: true,
+    ingredients: [
+      toBuy(INGREDIENTS.groundChicken, 150, 'gram'),
+      toBuy(INGREDIENTS.potatoes, 250, 'gram'),
+      toBuy(INGREDIENTS.milk, 60, 'milliliter'),
+      toBuy(INGREDIENTS.bread, 20, 'gram'),
+      toBuy(INGREDIENTS.onion, 0.25),
+      toBuy(INGREDIENTS.butter, 10, 'gram'),
+      atHome(INGREDIENTS.breadcrumbs, 12, 'gram'),
+      atHome(INGREDIENTS.vegetableOil, 1, 'tablespoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Καθάρισε τις πατάτες, κόψε τες σε κομμάτια και βράσε τες σε αλατισμένο νερό μέχρι να μαλακώσουν.',
+          en: 'Peel the potatoes, cut them into chunks and boil in salted water until soft.',
+          ru: 'Почисти картофель, нарежь кусками и отвари в подсоленной воде до мягкости.',
+        },
+        { minutes: 20 },
+      ),
+      step({
+        el: 'Μούλιασε το ψωμί στο μισό γάλα και τρίψε το κρεμμύδι. Ζύμωσέ τα με τον κιμά, αλάτι και πιπέρι.',
+        en: 'Soak the bread in half of the milk and grate the onion. Knead both into the chicken with salt and pepper.',
+        ru: 'Замочи хлеб в половине молока и натри лук. Вымеси их с фаршем, солью и перцем.',
+      }),
+      step({
+        el: 'Πλάσε οβάλ μπιφτέκια με βρεγμένα χέρια και πέρασέ τα από τη φρυγανιά.',
+        en: 'Shape oval patties with wet hands and coat them in the breadcrumbs.',
+        ru: 'Мокрыми руками сформируй овальные котлеты и обваляй в сухарях.',
+      }),
+      step(
+        {
+          el: 'Τηγάνισέ τα στο λάδι σε μέτρια φωτιά, γυρίζοντάς τα, μέχρι να ροδίσουν και να μην είναι ροζ στη μέση.',
+          en: 'Fry in the oil over medium heat, turning them, until golden and no longer pink inside.',
+          ru: 'Жарь в масле на среднем огне, переворачивая, до румяности, пока внутри не останется розового.',
+        },
+        { minutes: 12 },
+      ),
+      step({
+        el: 'Στράγγισε και λιώσε τις πατάτες με το βούτυρο και το υπόλοιπο γάλα ζεστό. Σέρβιρε μαζί.',
+        en: 'Drain the potatoes and mash them with the butter and the rest of the milk, warmed. Serve together.',
+        ru: 'Слей воду и разомни картофель с маслом и оставшимся тёплым молоком. Подавай вместе.',
+      }),
+    ],
+  },
+  {
+    id: 'mushroom-barley-soup',
+    cuisine: 'ukrainian',
+    name: {
+      el: 'Μανιταρόσουπα με κριθάρι',
+      en: 'Mushroom and barley soup',
+      ru: 'Грибной суп с перловкой',
+    },
+    minutes: 65,
+    note: { el: 'μία κατσαρόλα', en: 'one pot', ru: 'одна кастрюля' },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.mushrooms, 120, 'gram'),
+      toBuy(INGREDIENTS.pearlBarley, 30, 'gram'),
+      toBuy(INGREDIENTS.potatoes, 120, 'gram'),
+      toBuy(INGREDIENTS.carrot, 0.5),
+      toBuy(INGREDIENTS.onion, 0.5),
+      toBuy(INGREDIENTS.sourCream, 25, 'gram'),
+      toBuy(INGREDIENTS.dill, 0.25),
+      atHome(INGREDIENTS.bayLeaf, 0.5),
+      atHome(INGREDIENTS.vegetableOil, 1, 'tablespoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Ξέπλυνε το κριθάρι και βράσε το σε αλατισμένο νερό με τη δάφνη. Στο μεταξύ, κόψε τα μανιτάρια, τις πατάτες, το καρότο και το κρεμμύδι.',
+          en: 'Rinse the barley and boil it in salted water with the bay leaf. Meanwhile, cut up the mushrooms, potatoes, carrot and onion.',
+          ru: 'Промой перловку и вари в подсоленной воде с лавровым листом. Тем временем нарежь грибы, картофель, морковь и лук.',
+        },
+        { minutes: 30 },
+      ),
+      step(
+        {
+          el: 'Τηγάνισε τα μανιτάρια στο λάδι σε δυνατή φωτιά μέχρι να ροδίσουν. Ρίξε το κρεμμύδι και το καρότο και μαλάκωσέ τα.',
+          en: 'Fry the mushrooms in the oil over high heat until browned. Add the onion and carrot and soften them.',
+          ru: 'Обжарь грибы в масле на сильном огне до румяности. Добавь лук и морковь и потуши до мягкости.',
+        },
+        { minutes: 10 },
+      ),
+      step(
+        {
+          el: 'Ρίξε τα λαχανικά και τις πατάτες στο κριθάρι και σιγόβρασε μέχρι να μαλακώσουν όλα.',
+          en: 'Add the vegetables and potatoes to the barley and simmer until everything is soft.',
+          ru: 'Добавь овощи и картофель к перловке и вари на слабом огне до мягкости.',
+        },
+        { minutes: 18 },
+      ),
+      step({
+        el: 'Βγάλε τη δάφνη. Σέρβιρέ τη με την ξινή κρέμα και ψιλοκομμένο άνηθο.',
+        en: 'Take out the bay leaf. Serve with the sour cream and chopped dill.',
+        ru: 'Вынь лавровый лист. Подавай со сметаной и измельчённым укропом.',
+      }),
+    ],
+  },
+  {
+    id: 'goulash-buckwheat',
+    cuisine: 'ukrainian',
+    name: { el: 'Γκούλας με φαγόπυρο', en: 'Goulash with buckwheat', ru: 'Гуляш с гречкой' },
+    minutes: 115,
+    note: { el: 'σιγοβράζει μόνο του', en: 'simmers by itself', ru: 'готовится само' },
+    meat: true,
+    ingredients: [
+      toBuy(INGREDIENTS.beef, 180, 'gram'),
+      toBuy(INGREDIENTS.buckwheat, 70, 'gram'),
+      toBuy(INGREDIENTS.onion, 0.5),
+      toBuy(INGREDIENTS.carrot, 0.5),
+      toBuy(INGREDIENTS.sourCream, 25, 'gram'),
+      atHome(INGREDIENTS.tomatoPaste, 1, 'tablespoon'),
+      atHome(INGREDIENTS.flour, 0.5, 'tablespoon'),
+      atHome(INGREDIENTS.paprika, 1, 'teaspoon'),
+      atHome(INGREDIENTS.bayLeaf, 0.5),
+      atHome(INGREDIENTS.vegetableOil, 1, 'tablespoon'),
+    ],
+    steps: [
+      step({
+        el: 'Κόψε το μοσχάρι σε μικρά κομμάτια και σκούπισέ το. Ψιλόκοψε το κρεμμύδι και τρίψε το καρότο.',
+        en: 'Cut the beef into small pieces and pat dry. Chop the onion and grate the carrot.',
+        ru: 'Нарежь говядину небольшими кусочками и обсуши. Измельчи лук и натри морковь.',
+      }),
+      step(
+        {
+          el: 'Ρόδισε το κρέας στο λάδι σε δυνατή φωτιά, λίγο κάθε φορά.',
+          en: 'Brown the beef in the oil over high heat, a little at a time.',
+          ru: 'Обжарь мясо в масле на сильном огне небольшими порциями до румяности.',
+        },
+        { minutes: 8 },
+      ),
+      step(
+        {
+          el: 'Ρίξε το κρεμμύδι και το καρότο και μαλάκωσέ τα. Ανακάτεψε μέσα το αλεύρι, την πάπρικα και τον πελτέ.',
+          en: 'Add the onion and carrot and soften them. Stir in the flour, paprika and tomato paste.',
+          ru: 'Добавь лук и морковь и потуши до мягкости. Вмешай муку, паприку и томатную пасту.',
+        },
+        { minutes: 6 },
+      ),
+      step(
+        {
+          el: 'Ρίξε ζεστό νερό μέχρι να σκεπαστεί το κρέας, αλάτι και τη δάφνη. Σκέπασε και σιγόβρασε μέχρι να μαλακώσει.',
+          en: 'Add hot water to cover the beef, salt and the bay leaf. Cover and simmer until tender.',
+          ru: 'Залей мясо горячей водой, посоли и добавь лавровый лист. Накрой и туши до мягкости.',
+        },
+        { minutes: 75 },
+      ),
+      step(
+        {
+          el: 'Βράσε το φαγόπυρο σκεπασμένο σε διπλάσιο όγκο αλατισμένου νερού μέχρι να το πιει.',
+          en: 'Cook the buckwheat, covered, in twice its volume of salted water until absorbed.',
+          ru: 'Свари гречку под крышкой в двойном объёме подсоленной воды, пока вода не впитается.',
+        },
+        { minutes: 15 },
+      ),
+      step({
+        el: 'Βγάλε τη δάφνη και ανακάτεψε την ξινή κρέμα στη σάλτσα. Σέρβιρε πάνω στο φαγόπυρο.',
+        en: 'Take out the bay leaf and stir the sour cream into the sauce. Serve over the buckwheat.',
+        ru: 'Вынь лавровый лист и вмешай сметану в соус. Подавай с гречкой.',
+      }),
+    ],
+  },
+  {
+    id: 'braised-cabbage',
+    cuisine: 'ukrainian',
+    name: {
+      el: 'Λάχανο με λουκάνικο',
+      en: 'Braised cabbage with sausage',
+      ru: 'Тушёная капуста с колбасой',
+    },
+    minutes: 60,
+    note: { el: 'μία κατσαρόλα', en: 'one pot', ru: 'одна кастрюля' },
+    meat: true,
+    ingredients: [
+      toBuy(INGREDIENTS.cabbage, 300, 'gram'),
+      toBuy(INGREDIENTS.sausage, 120, 'gram'),
+      toBuy(INGREDIENTS.onion, 0.5),
+      toBuy(INGREDIENTS.carrot, 0.5),
+      toBuy(INGREDIENTS.dill, 0.25),
+      atHome(INGREDIENTS.tomatoPaste, 1, 'tablespoon'),
+      atHome(INGREDIENTS.bayLeaf, 0.5),
+      atHome(INGREDIENTS.vegetableOil, 0.5, 'tablespoon'),
+    ],
+    steps: [
+      step({
+        el: 'Κόψε το λάχανο σε λεπτές λωρίδες, το λουκάνικο σε ροδέλες και το κρεμμύδι σε φέτες. Τρίψε το καρότο.',
+        en: 'Shred the cabbage, and slice the sausage and onion. Grate the carrot.',
+        ru: 'Тонко нашинкуй капусту, нарежь колбасу кружками, а лук полукольцами. Натри морковь.',
+      }),
+      step(
+        {
+          el: 'Ρόδισε το λουκάνικο στο λάδι και βγάλε το σε ένα πιάτο.',
+          en: 'Brown the sausage in the oil and set it aside.',
+          ru: 'Обжарь колбасу в масле до румяности и отложи.',
+        },
+        { minutes: 6 },
+      ),
+      step(
+        {
+          el: 'Μαλάκωσε το κρεμμύδι και το καρότο στο ίδιο λάδι. Ρίξε τον πελτέ και ανακάτεψε.',
+          en: 'Soften the onion and carrot in the same oil. Stir in the tomato paste.',
+          ru: 'В том же масле потуши лук и морковь до мягкости. Вмешай томатную пасту.',
+        },
+        { minutes: 8 },
+      ),
+      step(
+        {
+          el: 'Ρίξε το λάχανο, τη δάφνη, αλάτι και λίγο νερό. Σκέπασε και σιγόβρασε μέχρι να μαλακώσει.',
+          en: 'Add the cabbage, bay leaf, salt and a splash of water. Cover and cook gently until soft.',
+          ru: 'Добавь капусту, лавровый лист, соль и немного воды. Накрой и туши до мягкости.',
+        },
+        { minutes: 30 },
+      ),
+      step(
+        {
+          el: 'Βάλε πίσω το λουκάνικο να ζεσταθεί. Βγάλε τη δάφνη και σέρβιρε με ψιλοκομμένο άνηθο.',
+          en: 'Return the sausage to heat through. Take out the bay leaf and serve with chopped dill.',
+          ru: 'Верни колбасу и прогрей. Вынь лавровый лист и подавай с измельчённым укропом.',
+        },
+        { minutes: 5 },
+      ),
+    ],
+  },
+  {
+    id: 'eggplant-spread',
+    cuisine: 'ukrainian',
+    name: {
+      el: 'Μελιτζάνα σε άλειμμα',
+      en: 'Eggplant spread on bread',
+      ru: 'Баклажанная икра с хлебом',
+    },
+    minutes: 75,
+    note: { el: 'και κρύο', en: 'also good cold', ru: 'вкусна и холодной' },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.eggplant, 300, 'gram'),
+      toBuy(INGREDIENTS.redPepper, 0.5),
+      toBuy(INGREDIENTS.freshTomatoes, 1),
+      toBuy(INGREDIENTS.onion, 0.5),
+      toBuy(INGREDIENTS.freshBread, 80, 'gram'),
+      atHome(INGREDIENTS.garlic, 1, 'clove'),
+      atHome(INGREDIENTS.vegetableOil, 1.5, 'tablespoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Τρύπησε τις μελιτζάνες με ένα πιρούνι. Ψήσε τες ολόκληρες μαζί με την πιπεριά στους 200° μέχρι να μαλακώσουν πολύ.',
+          en: 'Prick the eggplants with a fork. Roast them whole with the pepper at 200° until very soft.',
+          ru: 'Наколи баклажаны вилкой. Запеки их целиком вместе с перцем при 200° до полной мягкости.',
+        },
+        { minutes: 40 },
+      ),
+      step({
+        el: 'Άφησέ τες να κρυώσουν λίγο, ξεφλούδισέ τες και ψιλόκοψε τη σάρκα. Ψιλόκοψε και το κρεμμύδι, τις ντομάτες και το σκόρδο.',
+        en: 'Let them cool a little, peel them and chop the flesh finely. Chop the onion, tomatoes and garlic too.',
+        ru: 'Дай немного остыть, сними кожицу и мелко поруби мякоть. Измельчи также лук, помидоры и чеснок.',
+      }),
+      step(
+        {
+          el: 'Μαλάκωσε το κρεμμύδι στο λάδι μέχρι να ροδίσει ελαφρά.',
+          en: 'Soften the onion in the oil until lightly golden.',
+          ru: 'Потуши лук в масле до лёгкой золотистости.',
+        },
+        { minutes: 8 },
+      ),
+      step(
+        {
+          el: 'Ρίξε την ντομάτα και τα ψητά λαχανικά με αλάτι. Μαγείρεψε χωρίς καπάκι μέχρι να πήξει.',
+          en: 'Add the tomatoes and roasted vegetables with salt. Cook without a lid until thick.',
+          ru: 'Добавь помидоры и запечённые овощи, посоли. Туши без крышки до загустения.',
+        },
+        { minutes: 15 },
+      ),
+      step({
+        el: 'Ανακάτεψε μέσα το σκόρδο και άφησέ το να κρυώσει. Σέρβιρέ το πάνω σε ψωμί.',
+        en: 'Stir in the garlic and let it cool. Serve on the bread.',
+        ru: 'Вмешай чеснок и дай остыть. Подавай на хлебе.',
+      }),
+    ],
+  },
+  {
+    id: 'beetroot-prune-salad',
+    cuisine: 'ukrainian',
+    name: {
+      el: 'Παντζάρια με δαμάσκηνα και καρύδια',
+      en: 'Beetroot salad with prunes',
+      ru: 'Салат из свёклы с черносливом',
+    },
+    minutes: 70,
+    note: { el: 'για γιορτινό τραπέζι', en: 'for a festive table', ru: 'на праздничный стол' },
+    meat: false,
+    ingredients: [
+      toBuy(INGREDIENTS.beetroot, 200, 'gram'),
+      toBuy(INGREDIENTS.prunes, 30, 'gram'),
+      toBuy(INGREDIENTS.walnuts, 20, 'gram'),
+      toBuy(INGREDIENTS.sourCream, 25, 'gram'),
+      atHome(INGREDIENTS.mayonnaise, 1, 'tablespoon'),
+      atHome(INGREDIENTS.garlic, 0.5, 'clove'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Βράσε τα παντζάρια ολόκληρα με τη φλούδα μέχρι να τρυπιούνται εύκολα.',
+          en: 'Boil the beetroot whole in the skin until a knife goes in easily.',
+          ru: 'Отвари свёклу целиком в кожуре, пока нож не будет входить легко.',
+        },
+        { minutes: 50 },
+      ),
+      step({
+        el: 'Κρύωσέ τα σε κρύο νερό. Στο μεταξύ, μούλιασε τα δαμάσκηνα σε ζεστό νερό και χοντροκόψε τα καρύδια.',
+        en: 'Cool them in cold water. Meanwhile, soak the prunes in hot water and chop the walnuts.',
+        ru: 'Охлади в холодной воде. Тем временем замочи чернослив в горячей воде и поруби орехи.',
+      }),
+      step({
+        el: 'Ξεφλούδισε και τρίψε τα παντζάρια στον χοντρό τρίφτη. Στράγγισε και κόψε τα δαμάσκηνα σε λωρίδες.',
+        en: 'Peel the beetroot and grate it coarsely. Drain the prunes and cut them into strips.',
+        ru: 'Почисти свёклу и натри на крупной тёрке. Слей воду с чернослива и нарежь его полосками.',
+      }),
+      step({
+        el: 'Ανακάτεψε την ξινή κρέμα, τη μαγιονέζα, το λιωμένο σκόρδο και αλάτι. Ρίξε τα υπόλοιπα και ανακάτεψε.',
+        en: 'Mix the sour cream, mayonnaise, crushed garlic and salt. Stir in the rest.',
+        ru: 'Смешай сметану, майонез, толчёный чеснок и соль. Добавь остальное и перемешай.',
+      }),
+    ],
+  },
+  {
+    id: 'cheese-bake',
+    cuisine: 'ukrainian',
+    name: {
+      el: 'Ζαπεκάνκα (γλυκό με τυρί)',
+      en: 'Zapikanka (sweet cheese bake)',
+      ru: 'Творожная запеканка',
+    },
+    minutes: 60,
+    note: { el: 'και για πρωινό', en: 'for breakfast too', ru: 'и на завтрак' },
+    meat: false,
+    sweet: true,
+    ingredients: [
+      toBuy(INGREDIENTS.farmerCheese, 200, 'gram'),
+      toBuy(INGREDIENTS.eggs, 0.5),
+      toBuy(INGREDIENTS.sourCream, 30, 'gram'),
+      toBuy(INGREDIENTS.raisins, 15, 'gram'),
+      toBuy(INGREDIENTS.semolina, 15, 'gram'),
+      atHome(INGREDIENTS.sugar, 1.5, 'tablespoon'),
+      atHome(INGREDIENTS.vanilla, 0.25, 'teaspoon'),
+      atHome(INGREDIENTS.butter, 5, 'gram'),
+    ],
+    steps: [
+      step({
+        el: 'Μούλιασε τις σταφίδες σε ζεστό νερό. Προθέρμανε τον φούρνο στους 180° και βουτύρωσε ένα μικρό ταψί.',
+        en: 'Soak the raisins in hot water. Heat the oven to 180° and butter a small baking dish.',
+        ru: 'Замочи изюм в горячей воде. Разогрей духовку до 180° и смажь маслом небольшую форму.',
+      }),
+      step({
+        el: 'Λιώσε το τυρί με ένα πιρούνι. Ανακάτεψε τα αυγά, τη ζάχαρη, τη βανίλια, λίγο αλάτι και το σιμιγδάλι.',
+        en: 'Mash the cheese with a fork. Mix in the eggs, sugar, vanilla, a little salt and the semolina.',
+        ru: 'Разомни творог вилкой. Вмешай яйца, сахар, ваниль, щепотку соли и манку.',
+      }),
+      step(
+        {
+          el: 'Στράγγισε τις σταφίδες και ρίξε τες στο μείγμα. Άφησέ το να σταθεί για να φουσκώσει το σιμιγδάλι.',
+          en: 'Drain the raisins and add them. Let the mixture stand so that the semolina swells.',
+          ru: 'Слей воду с изюма и добавь его. Дай смеси постоять, чтобы манка набухла.',
+        },
+        { minutes: 10 },
+      ),
+      step(
+        {
+          el: 'Στρώσε το στο ταψί, άλειψε λίγη ξινή κρέμα από πάνω και ψήσε μέχρι να ροδίσει.',
+          en: 'Spread it in the dish, brush with a little of the sour cream and bake until golden.',
+          ru: 'Выложи в форму, смажь небольшим количеством сметаны и запекай до золотистой корочки.',
+        },
+        { minutes: 35 },
+      ),
+      step({
+        el: 'Άφησέ το να κρυώσει λίγο πριν το κόψεις. Σέρβιρε με την υπόλοιπη ξινή κρέμα.',
+        en: 'Let it cool a little before cutting. Serve with the rest of the sour cream.',
+        ru: 'Дай немного остыть, прежде чем резать. Подавай с оставшейся сметаной.',
+      }),
+    ],
+  },
+  {
+    id: 'sharlotka',
+    cuisine: 'ukrainian',
+    name: { el: 'Σαρλότκα (μηλόπιτα)', en: 'Sharlotka (apple cake)', ru: 'Шарлотка с яблоками' },
+    minutes: 65,
+    note: {
+      el: 'για τέσσερις ή περισσότερους',
+      en: 'best for four or more',
+      ru: 'лучше на четверых и больше',
+    },
+    meat: false,
+    sweet: true,
+    ingredients: [
+      toBuy(INGREDIENTS.apples, 1),
+      toBuy(INGREDIENTS.eggs, 0.75),
+      atHome(INGREDIENTS.sugar, 30, 'gram'),
+      atHome(INGREDIENTS.flour, 30, 'gram'),
+      atHome(INGREDIENTS.bakingPowder, 0.25, 'teaspoon'),
+      atHome(INGREDIENTS.cinnamon, 0.25, 'teaspoon'),
+      atHome(INGREDIENTS.butter, 5, 'gram'),
+    ],
+    steps: [
+      step({
+        el: 'Προθέρμανε τον φούρνο στους 180° και βουτύρωσε μια φόρμα. Κόψε τα μήλα σε λεπτές φέτες και ανακάτεψέ τα με την κανέλα.',
+        en: 'Heat the oven to 180° and butter a cake tin. Slice the apples thinly and toss them with the cinnamon.',
+        ru: 'Разогрей духовку до 180° и смажь форму маслом. Тонко нарежь яблоки и смешай с корицей.',
+      }),
+      step(
+        {
+          el: 'Χτύπα τα αυγά με τη ζάχαρη στο μίξερ μέχρι να ασπρίσουν και να αφρατέψουν πολύ.',
+          en: 'Beat the eggs and sugar with a mixer until pale and very fluffy.',
+          ru: 'Взбей яйца с сахаром миксером до светлой пышной массы.',
+        },
+        { minutes: 6 },
+      ),
+      step({
+        el: 'Κοσκίνισε το αλεύρι με το μπέικιν πάουντερ και ανακάτεψέ το απαλά με μια σπάτουλα.',
+        en: 'Sift in the flour and baking powder and fold gently with a spatula.',
+        ru: 'Просей муку с разрыхлителем и осторожно вмешай лопаткой.',
+      }),
+      step({
+        el: 'Βάλε τα μήλα στη φόρμα και περίχυσέ τα με το μείγμα.',
+        en: 'Put the apples in the tin and pour the batter over them.',
+        ru: 'Выложи яблоки в форму и залей тестом.',
+      }),
+      step(
+        {
+          el: 'Ψήσε μέχρι να βγαίνει στεγνή μια οδοντογλυφίδα. Μην ανοίξεις τον φούρνο την πρώτη μισή ώρα.',
+          en: 'Bake until a toothpick comes out dry. Don’t open the oven for the first half hour.',
+          ru: 'Выпекай, пока зубочистка не будет выходить сухой. Не открывай духовку первые полчаса.',
+        },
+        { minutes: 40 },
+      ),
+    ],
+  },
+  {
+    id: 'kutia',
+    cuisine: 'ukrainian',
+    name: {
+      el: 'Κούτια (γλυκό των Χριστουγέννων)',
+      en: 'Kutia (Christmas wheat pudding)',
+      ru: 'Кутья',
+    },
+    minutes: 90,
+    note: {
+      el: 'μούλιασε το σιτάρι από το βράδυ',
+      en: 'soak the wheat overnight',
+      ru: 'пшеницу замочи с вечера',
+    },
+    meat: false,
+    sweet: true,
+    ingredients: [
+      toBuy(INGREDIENTS.wheatBerries, 50, 'gram'),
+      toBuy(INGREDIENTS.poppySeeds, 15, 'gram'),
+      toBuy(INGREDIENTS.walnuts, 15, 'gram'),
+      toBuy(INGREDIENTS.raisins, 15, 'gram'),
+      atHome(INGREDIENTS.honey, 1.5, 'tablespoon'),
+    ],
+    steps: [
+      step(
+        {
+          el: 'Στράγγισε το μουλιασμένο σιτάρι και βράσε το σε φρέσκο νερό με λίγο αλάτι μέχρι να μαλακώσει.',
+          en: 'Drain the soaked wheat and boil it in fresh water with a little salt until soft.',
+          ru: 'Слей воду с замоченной пшеницы и вари её в свежей воде с щепоткой соли до мягкости.',
+        },
+        { minutes: 70 },
+      ),
+      step({
+        el: 'Στο μεταξύ, σκέπασε τον παπαρουνόσπορο με βραστό νερό. Κάνε το ίδιο με τις σταφίδες σε άλλο μπολ.',
+        en: 'Meanwhile, cover the poppy seeds with boiling water. Do the same with the raisins in another bowl.',
+        ru: 'Тем временем залей мак кипятком. В другой миске так же залей изюм.',
+      }),
+      step({
+        el: 'Στράγγισε καλά τον παπαρουνόσπορο σε ψιλό σουρωτήρι και άλεσέ τον στο γουδί ή στο μπλέντερ μέχρι να γίνει σαν πάστα.',
+        en: 'Drain the poppy seeds well in a fine sieve and grind them in a mortar or blender to a paste.',
+        ru: 'Хорошо откинь мак на мелкое сито и разотри в ступке или блендере в пасту.',
+      }),
+      step({
+        el: 'Στράγγισε το σιτάρι και τις σταφίδες και χοντροκόψε τα καρύδια.',
+        en: 'Drain the wheat and raisins and chop the walnuts.',
+        ru: 'Слей воду с пшеницы и изюма, поруби орехи.',
+      }),
+      step({
+        el: 'Διάλυσε το μέλι σε λίγο ζεστό νερό. Ανακάτεψέ τα όλα και σέρβιρε χλιαρή ή κρύα.',
+        en: 'Loosen the honey with a little warm water. Mix everything and serve lukewarm or cold.',
+        ru: 'Разведи мёд небольшим количеством тёплой воды. Всё смешай и подавай тёплой или холодной.',
+      }),
     ],
   },
 ];

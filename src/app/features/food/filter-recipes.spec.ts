@@ -24,6 +24,8 @@ describe('filterRecipes', () => {
     expect(find('', 'bothLike')).toEqual(['spetzofai', 'greek-salad', 'shrimp-saganaki']);
     expect(find('', 'meat')).toContain('avgolemono');
     expect(find('', 'meat')).not.toContain('greek-salad');
-    expect(find('salad', 'meat')).toEqual(['olivier']);
+    expect(find('salad', 'meat')).toEqual(['olivier', 'caesar-salad']);
+    expect(find('', 'sweet')).toContain('portokalopita');
+    expect(find('', 'sweet')).not.toContain('greek-salad');
   });
 });

@@ -287,6 +287,11 @@ export const INGREDIENTS = {
     name: { el: 'Μπαγιάτικο ψωμί', en: 'Day-old bread', ru: 'Вчерашний хлеб' },
     aisle: 'bakery',
   },
+  freshBread: {
+    id: 'fresh-bread',
+    name: { el: 'Ψωμί', en: 'Bread', ru: 'Хлеб' },
+    aisle: 'bakery',
+  },
   breadcrumbs: {
     id: 'breadcrumbs',
     name: { el: 'Τριμμένη φρυγανιά', en: 'Breadcrumbs', ru: 'Панировочные сухари' },
@@ -546,4 +551,171 @@ export const INGREDIENTS = {
     aisle: 'cupboard',
   },
   capers: { id: 'capers', name: { el: 'Κάπαρη', en: 'Capers', ru: 'Каперсы' }, aisle: 'cupboard' },
+  greenBeans: {
+    id: 'green-beans',
+    name: { el: 'Φασολάκια', en: 'Green beans', ru: 'Стручковая фасоль' },
+    aisle: 'vegetables',
+  },
+  splitPeas: {
+    id: 'yellow-split-peas',
+    name: { el: 'Φάβα', en: 'Yellow split peas', ru: 'Колотый жёлтый горох' },
+    aisle: 'cupboard',
+  },
+  barleyRusks: {
+    id: 'barley-rusks',
+    name: { el: 'Παξιμάδια', en: 'Barley rusks', ru: 'Ячменные сухари' },
+    aisle: 'bakery',
+  },
+  freshSardines: {
+    id: 'fresh-sardines',
+    name: { el: 'Σαρδέλες', en: 'Fresh sardines', ru: 'Свежие сардины' },
+    aisle: 'meatAndFish',
+  },
+  cornstarch: {
+    id: 'cornstarch',
+    name: { el: 'Κορν φλάουρ', en: 'Cornstarch', ru: 'Кукурузный крахмал' },
+    aisle: 'cupboard',
+  },
+  vanilla: {
+    id: 'vanilla',
+    name: { el: 'Βανίλια', en: 'Vanilla', ru: 'Ваниль' },
+    aisle: 'cupboard',
+  },
+  oranges: {
+    id: 'oranges',
+    name: { el: 'Πορτοκάλια', en: 'Oranges', ru: 'Апельсины' },
+    aisle: 'vegetables',
+  },
+  semolina: {
+    id: 'semolina',
+    name: { el: 'Σιμιγδάλι', en: 'Semolina', ru: 'Манная крупа' },
+    aisle: 'cupboard',
+  },
+  vermicelli: {
+    id: 'vermicelli',
+    name: { el: 'Φιδές', en: 'Vermicelli', ru: 'Вермишель' },
+    aisle: 'cupboard',
+  },
+  kefir: { id: 'kefir', name: { el: 'Κεφίρ', en: 'Kefir', ru: 'Кефир' }, aisle: 'dairy' },
+  radishes: {
+    id: 'radishes',
+    name: { el: 'Ραπανάκια', en: 'Radishes', ru: 'Редис' },
+    aisle: 'vegetables',
+  },
+  groundChicken: {
+    id: 'ground-chicken',
+    name: { el: 'Κιμάς κοτόπουλου', en: 'Ground chicken', ru: 'Куриный фарш' },
+    aisle: 'meatAndFish',
+  },
+  pearlBarley: {
+    id: 'pearl-barley',
+    name: { el: 'Μαργαριταρένιο κριθάρι', en: 'Pearl barley', ru: 'Перловка' },
+    aisle: 'cupboard',
+  },
+  prunes: {
+    id: 'prunes',
+    name: { el: 'Αποξηραμένα δαμάσκηνα', en: 'Prunes', ru: 'Чернослив' },
+    aisle: 'cupboard',
+  },
+  raisins: {
+    id: 'raisins',
+    name: { el: 'Σταφίδες', en: 'Raisins', ru: 'Изюм' },
+    aisle: 'cupboard',
+  },
+  apples: { id: 'apples', name: { el: 'Μήλα', en: 'Apples', ru: 'Яблоки' }, aisle: 'vegetables' },
+  pizzaDough: {
+    id: 'pizza-dough',
+    name: { el: 'Φρέσκια ζύμη πίτσας', en: 'Pizza dough', ru: 'Тесто для пиццы' },
+    aisle: 'dairy',
+  },
+  tomatoPuree: {
+    id: 'tomato-puree',
+    name: { el: 'Χυμός ντομάτας για μαγείρεμα', en: 'Tomato purée', ru: 'Протёртые помидоры' },
+    aisle: 'cupboard',
+  },
+  freshBasil: {
+    id: 'fresh-basil',
+    name: { el: 'Φρέσκος βασιλικός', en: 'Fresh basil', ru: 'Свежий базилик' },
+    aisle: 'vegetables',
+  },
+  anchovies: {
+    id: 'anchovy-fillets',
+    name: { el: 'Αντσούγιες', en: 'Anchovy fillets', ru: 'Филе анчоусов' },
+    aisle: 'cupboard',
+  },
+  redLentils: {
+    id: 'red-lentils',
+    name: { el: 'Κόκκινες φακές', en: 'Red lentils', ru: 'Красная чечевица' },
+    aisle: 'cupboard',
+  },
+  pumpkin: {
+    id: 'pumpkin',
+    name: { el: 'Κολοκύθα', en: 'Pumpkin', ru: 'Тыква' },
+    aisle: 'vegetables',
+  },
+  heavyCream: {
+    id: 'heavy-cream',
+    name: { el: 'Κρέμα γάλακτος', en: 'Heavy cream', ru: 'Сливки' },
+    aisle: 'dairy',
+  },
+  penne: { id: 'penne', name: { el: 'Πένες', en: 'Penne', ru: 'Пенне' }, aisle: 'cupboard' },
+  pesto: { id: 'pesto', name: { el: 'Πέστο', en: 'Pesto', ru: 'Песто' }, aisle: 'cupboard' },
+  cherryTomatoes: {
+    id: 'cherry-tomatoes',
+    name: { el: 'Ντοματίνια', en: 'Cherry tomatoes', ru: 'Помидоры черри' },
+    aisle: 'vegetables',
+  },
+  sesameSeeds: {
+    id: 'sesame-seeds',
+    name: { el: 'Σουσάμι', en: 'Sesame seeds', ru: 'Кунжут' },
+    aisle: 'cupboard',
+  },
+  beefSteaks: {
+    id: 'beef-steaks',
+    name: { el: 'Μοσχαρίσιες μπριζόλες', en: 'Beef steaks', ru: 'Говяжьи стейки' },
+    aisle: 'meatAndFish',
+  },
+  turmeric: {
+    id: 'turmeric',
+    name: { el: 'Κουρκουμάς', en: 'Turmeric', ru: 'Куркума' },
+    aisle: 'cupboard',
+  },
+  macaroni: {
+    id: 'short-macaroni',
+    name: { el: 'Κοφτό μακαρονάκι', en: 'Short macaroni', ru: 'Короткие макароны' },
+    aisle: 'cupboard',
+  },
+  porkTenderloin: {
+    id: 'pork-tenderloin',
+    name: { el: 'Ψαρονέφρι', en: 'Pork tenderloin', ru: 'Свиная вырезка' },
+    aisle: 'meatAndFish',
+  },
+  oats: { id: 'oats', name: { el: 'Βρώμη', en: 'Oats', ru: 'Овсяные хлопья' }, aisle: 'cupboard' },
+  darkChocolate: {
+    id: 'dark-chocolate',
+    name: { el: 'Μαύρη σοκολάτα', en: 'Dark chocolate', ru: 'Тёмный шоколад' },
+    aisle: 'snacks',
+  },
+  cocoa: { id: 'cocoa', name: { el: 'Κακάο', en: 'Cocoa', ru: 'Какао' }, aisle: 'cupboard' },
+  mascarpone: {
+    id: 'mascarpone',
+    name: { el: 'Μασκαρπόνε', en: 'Mascarpone', ru: 'Маскарпоне' },
+    aisle: 'dairy',
+  },
+  coffee: { id: 'coffee', name: { el: 'Καφές', en: 'Coffee', ru: 'Кофе' }, aisle: 'drinks' },
+  wheatBerries: {
+    id: 'wheat-berries',
+    name: { el: 'Σιτάρι για βράσιμο', en: 'Wheat berries', ru: 'Пшеница для кутьи' },
+    aisle: 'cupboard',
+  },
+  poppySeeds: {
+    id: 'poppy-seeds',
+    name: { el: 'Παπαρουνόσπορος', en: 'Poppy seeds', ru: 'Мак' },
+    aisle: 'cupboard',
+  },
+  ladyfingers: {
+    id: 'ladyfingers',
+    name: { el: 'Σαβαγιάρ', en: 'Ladyfingers', ru: 'Печенье савоярди' },
+    aisle: 'snacks',
+  },
 } as const satisfies Readonly<Record<string, Pick<Ingredient, 'id' | 'name' | 'aisle'>>>;

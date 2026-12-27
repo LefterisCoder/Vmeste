@@ -140,6 +140,7 @@ export const el: Translations = {
   'food.quick': 'Γρήγορα',
   'food.bothLike': 'Αρέσουν και στους δύο',
   'food.meat': 'Με κρέας',
+  'food.sweet': 'Γλυκά',
   'food.hours': '{{ count }} ώ.',
   'food.minutes': '{{ count }} λεπτά',
   'food.calories': '{{ count }} kcal',
@@ -148,11 +149,7 @@ export const el: Translations = {
   'food.error': 'Δεν φορτώθηκαν οι συνταγές.',
   'food.stale': 'Δεν ήρθαν οι νέες συνταγές. Βλέπεις τις τελευταίες που έχουμε.',
 
-  'credits.title': 'Φωτογραφίες και χάρτες',
-  'credits.maps': 'Χάρτες',
-  'credits.photos': 'Φωτογραφίες',
-  'credits.photosNote':
-    'Ελεύθερες φωτογραφίες από τα Wikimedia Commons, κομμένες και σε μικρότερο μέγεθος.',
+  'credits.title': 'Πηγές των χαρτών',
 
   'dinner.title': 'Απόψε',
   'dinner.yes': 'Ναι, το θέλω',

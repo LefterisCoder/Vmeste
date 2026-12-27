@@ -23,7 +23,7 @@
       "name": "rarely-used",
       "installMode": "lazy",
       "updateMode": "prefetch",
-      "resources": { "files": ["/dishes/**", "/icons/**", "/media/**"] }
+      "resources": { "files": ["/icons/**", "/media/**"] }
     }
   ]
 }

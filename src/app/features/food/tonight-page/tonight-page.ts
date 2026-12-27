@@ -19,12 +19,15 @@ import { RECIPES } from '../data/recipes';
 import { WEEK_PLAN_REPOSITORY } from '../data/week-plan-repository';
 import { dinnerDeck, dinnerMatches } from '../dinner-deck';
 import { recipeCard } from '../recipe-card';
-import { QuietPhoto } from '../../../shared/quiet-photo/quiet-photo';
+
+const DINNERS = RECIPES.filter(({ sweet }) => !sweet);
+/** How many ingredients give an idea of the dish. */
+const INGREDIENTS_ON_CARD = 4;
 
 /** Both people swipe through the same dishes. What both want tonight is a match. */
 @Component({
   selector: 'app-tonight-page',
-  imports: [QuietPhoto, HapticButton, Icon, LoadError, OfflineNotice, RouterLink, SwipeCard],
+  imports: [HapticButton, Icon, LoadError, OfflineNotice, RouterLink, SwipeCard],
   templateUrl: './tonight-page.html',
   styleUrl: './tonight-page.scss',
 })
@@ -75,7 +78,7 @@ export class TonightPage {
     source: () => ({
       date: this.#today(),
       votes: this.#allVotes(),
-      deck: dinnerDeck(RECIPES, this.#allVotes(), this.#person(), this.#today()),
+      deck: dinnerDeck(DINNERS, this.#allVotes(), this.#person(), this.#today()),
     }),
     computation: ({ date, deck, votes }, previous) => {
       const shown = previous?.source.date === date ? previous.value : undefined;
@@ -88,7 +91,19 @@ export class TonightPage {
   /** A list of at most one, so that every recipe gets a new card. */
   protected readonly cards = computed(() => {
     const recipe = this.votes.value() && this.#current();
-    return recipe ? [{ ...recipeCard(this.i18n, recipe), note: this.i18n.pick(recipe.note) }] : [];
+    return recipe
+      ? [
+          {
+            ...recipeCard(this.i18n, recipe),
+            note: this.i18n.pick(recipe.note),
+            ingredients: recipe.ingredients
+              .filter(({ usuallyAtHome }) => !usuallyAtHome)
+              .slice(0, INGREDIENTS_ON_CARD)
+              .map(({ name }) => this.i18n.pick(name))
+              .join(' · '),
+          },
+        ]
+      : [];
   });
 
   protected readonly swipeCard = viewChild(SwipeCard);

@@ -35,7 +35,6 @@
           [disabled]="saving()"
           (click)="choose(card.id)"
         >
-          <img appQuietPhoto [src]="card.image" alt="" width="56" height="56" loading="lazy" />
           <span class="name">{{ card.name }}</span>
           <span class="details">
             <span>{{ card.time }}</span> · <span>{{ card.calories }}</span>

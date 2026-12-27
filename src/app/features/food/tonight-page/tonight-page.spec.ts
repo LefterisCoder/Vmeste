@@ -138,4 +138,17 @@ describe('TonightPage', () => {
     const page = await PageDriver.open(TonightPage);
     expect(page.text).toContain('That was everything for today.');
   });
+
+  it('shows what is in a dish', async () => {
+    const page = await PageDriver.open(TonightPage);
+    const ingredients = page.element.querySelector('.ingredients')?.textContent.split(' · ');
+    expect(ingredients).toHaveLength(4);
+    expect(ingredients).toContain('Beetroot');
+  });
+
+  it('never offers something sweet for dinner', async () => {
+    votes = RECIPES.filter(({ sweet }) => !sweet).map(({ id }) => by('a', id, false));
+    const page = await PageDriver.open(TonightPage);
+    expect(page.text).toContain('That was everything for today.');
+  });
 });

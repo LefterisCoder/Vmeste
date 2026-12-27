@@ -140,6 +140,7 @@ export const ru: Translations = {
   'food.quick': 'Быстрые',
   'food.bothLike': 'Нравятся нам обоим',
   'food.meat': 'С мясом',
+  'food.sweet': 'Сладкое',
   'food.hours': '{{ count }} ч',
   'food.minutes': '{{ count }} мин',
   'food.calories': '{{ count }} ккал',
@@ -148,10 +149,7 @@ export const ru: Translations = {
   'food.error': 'Не удалось загрузить рецепты.',
   'food.stale': 'Не удалось получить новые рецепты. Показаны последние сохранённые.',
 
-  'credits.title': 'Фото и карты',
-  'credits.maps': 'Карты',
-  'credits.photos': 'Фотографии',
-  'credits.photosNote': 'Свободные фотографии с Викисклада, обрезанные и уменьшенные.',
+  'credits.title': 'Источники карт',
 
   'dinner.title': 'Ужин сегодня',
   'dinner.yes': 'Да, хочу',

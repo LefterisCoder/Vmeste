@@ -9,7 +9,6 @@ import { Icon } from '../../shared/icon/icon';
 import { liveResource } from '../../shared/live-resource/live-resource';
 import { LoadError } from '../../shared/load-error/load-error';
 import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
-import { QuietPhoto } from '../../shared/quiet-photo/quiet-photo';
 import { SharedBar } from '../../shared/shared-bar/shared-bar';
 import { PlannedMeal } from '../food/data/planned-meal';
 import { Recipe } from '../food/data/recipe';
@@ -37,7 +36,7 @@ const NAMED_ITEMS = 3;
 /** What matters today, from all the other screens. Each part opens its own screen. */
 @Component({
   selector: 'app-today-page',
-  imports: [Icon, LoadError, OfflineNotice, QuietPhoto, RouterLink, SharedBar],
+  imports: [Icon, LoadError, OfflineNotice, RouterLink, SharedBar],
   templateUrl: './today-page.html',
   styleUrl: './today-page.scss',
 })

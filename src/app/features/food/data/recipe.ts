@@ -31,6 +31,8 @@ export interface RecipeDetails {
   /** Follows the time, such as "one pan". */
   readonly note: LocalizedText;
   readonly meat: boolean;
+  /** Cakes, desserts and sweet breakfasts. We never vote on these for dinner. */
+  readonly sweet?: boolean;
   readonly ingredients: readonly Ingredient[];
   readonly steps: readonly CookingStep[];
 }

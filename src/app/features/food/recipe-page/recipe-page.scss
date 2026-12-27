@@ -6,36 +6,28 @@ main {
 }
 
 header {
-  position: relative;
-  height: 14.5rem;
+  padding: 0.75rem var(--space-page) 1rem;
   background: var(--color-food);
 }
 
-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.top {
+  display: flex;
+  justify-content: space-between;
 }
 
 .round {
-  position: absolute;
-  top: 1rem;
   display: grid;
   place-items: center;
   width: 3rem;
   height: 3rem;
+  padding: 0;
   border: 0;
   border-radius: 50%;
   background: var(--color-surface);
-}
-
-.back {
-  left: 1rem;
   color: var(--color-ink);
 }
 
 .like {
-  right: 1rem;
   color: var(--color-accent);
 
   &[aria-pressed='true'] app-icon {
@@ -49,7 +41,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 0.75rem;
-  padding: 1rem var(--space-page) 0;
+  margin-top: 0.75rem;
 }
 
 .summary {
@@ -58,7 +50,7 @@ img {
 
   p {
     margin-top: 0.25rem;
-    color: var(--color-muted);
+    color: var(--color-on-food-muted);
     font-size: 0.9375rem;
     line-height: 1.35;
   }
@@ -83,7 +75,7 @@ h1 {
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: var(--color-selected);
+    background: var(--color-surface);
     font-size: 1.375rem;
     font-weight: 600;
 

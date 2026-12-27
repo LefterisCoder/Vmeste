@@ -12,7 +12,7 @@ type SoldInPacks = readonly [euros: number, size: number];
 // prettier-ignore
 export const PRICES_PER_KILO: Readonly<Record<string, SoldByWeight>> = {
   // Fruit and vegetables
-  Apples: [1.9, 1000], Apricots: [3, 1000], Artichokes: [3, 1000], Asparagus: [12, 250],
+  Apples: [1.9, 1000, 180], Apricots: [3, 1000], Artichokes: [3, 1000], Asparagus: [12, 250],
   'Baby potatoes': [1.8, 1000], Bananas: [1.8, 1000, 180], Beetroot: [1.6, 1000, 150],
   Broccoli: [2.2, 500], 'Brussels sprouts': [4, 500], Carrot: [1.2, 500, 80],
   Cauliflower: [1.7, 1000], Cherries: [6, 500], 'Chinese cabbage': [1.8, 1000],
@@ -22,7 +22,7 @@ export const PRICES_PER_KILO: Readonly<Record<string, SoldByWeight>> = {
   'Hot pepper': [4, 200], 'Juicing oranges': [1.1, 2000], Kiwis: [2.8, 500], Leek: [2, 1000],
   Lemon: [1.9, 500, 120], Lime: [5, 200, 70], Mandarins: [1.5, 1000], Melon: [1.5, 2000],
   Mushrooms: [5, 250], Nectarines: [2.4, 1000], Okra: [5, 500], Onion: [1.2, 1000, 120],
-  Oranges: [1.4, 1000], Peaches: [2.2, 1000], Pears: [2.4, 1000], Persimmon: [2.4, 1000],
+  Oranges: [1.4, 1000, 220], Peaches: [2.2, 1000], Pears: [2.4, 1000], Persimmon: [2.4, 1000],
   Plums: [2.6, 500], Pomegranate: [2.5, 500], Potatoes: [1.5, 2000, 200], Pumpkin: [1.6, 1000],
   'Red cabbage': [1.6, 1000], 'Red onion': [1.7, 500], 'Red pepper': [3.6, 500, 180],
   Shallots: [4, 250], Sorrel: [6, 250], 'Sour cherries': [5, 500], Spinach: [2.8, 1000],
@@ -97,7 +97,7 @@ export const PACKS_IN_GRAMS: Readonly<Record<string, SoldInPacks>> = {
   Oats: [1.6, 500], 'Packet soup': [1.3, 80], 'Pasta sauce': [2.4, 400], 'Peanut butter': [3.6, 350],
   Peanuts: [1.8, 200], 'Pearl barley': [1.6, 500], Orzo: [1.1, 500], Penne: [1, 500],
   Pesto: [2.8, 190], 'Pickled cucumbers': [2.2, 350], 'Pickled peppers': [2, 350],
-  'Pine nuts': [5, 70], 'Powdered sugar': [1.3, 400], Prunes: [2.6, 200], Quinoa: [3.4, 400],
+  'Pine nuts': [5, 70], 'Poppy seeds': [2, 100], 'Powdered sugar': [1.3, 400], Prunes: [2.6, 200], Quinoa: [3.4, 400],
   Raisins: [1.8, 200], 'Red lentils': [2.2, 500], Rice: [1.9, 500], 'Rice noodles': [2.4, 250],
   'Risotto rice': [2.4, 500], Salt: [0.6, 500], Sauerkraut: [2, 500],
   'Self-rising flour': [1.6, 500], Semolina: [1.1, 500], 'Sesame seeds': [1.6, 200],
@@ -105,12 +105,12 @@ export const PACKS_IN_GRAMS: Readonly<Record<string, SoldInPacks>> = {
   'Sun-dried tomatoes': [3, 200], Tagliatelle: [1.8, 500], Tahini: [3.6, 300],
   'Tamarind paste': [3.2, 200], 'Thick pasta tubes': [1.1, 500], 'Tomato paste': [1.1, 200],
   'Tomato purée': [1.1, 500], Vermicelli: [1.1, 500], 'Vine leaves in brine': [3.4, 250],
-  Walnuts: [3.4, 200], 'Whole wheat flour': [1.7, 1000], 'Yellow split peas': [2.6, 500],
+  Walnuts: [3.4, 200], 'Wheat berries': [1.8, 500], 'Whole wheat flour': [1.7, 1000], 'Yellow split peas': [2.6, 500],
 
   // Snacks
   Cake: [3, 400], Chocolate: [2, 100], Chocolates: [6, 200], Cookies: [1.9, 200],
   'Corn puffs': [1.3, 85], Crackers: [1.5, 100], 'Dark chocolate': [2.2, 100],
-  'Gummy candy': [1.6, 100], Halva: [3.6, 400], 'Hard candy': [1.6, 150], 'Mixed nuts': [3.6, 200],
+  'Gummy candy': [1.6, 100], Halva: [3.6, 400], 'Hard candy': [1.6, 150], Ladyfingers: [2.2, 200], 'Mixed nuts': [3.6, 200],
   Pistachios: [4.5, 200], Popcorn: [1.4, 90], 'Potato chips': [1.9, 140], Pretzels: [1.4, 150],
   'Pumpkin seeds': [2, 150], 'Sandwich cookies': [1.6, 200], 'Sunflower seeds': [1.3, 150],
   'Tortilla chips': [2.2, 200], 'Turkish delight': [3, 300], Wafers: [2.6, 250],

@@ -66,18 +66,18 @@ export const CALORIES_PER_100_GRAMS: Readonly<Record<string, number>> = {
   'Kalamata olives': 230, Ketchup: 105, 'Lasagne sheets': 355, 'Maple syrup': 260,
   Mayonnaise: 680, Millet: 378, Muesli: 365, Mustard: 66, Oats: 379, 'Packet soup': 330,
   'Pasta sauce': 60, 'Peanut butter': 588, Peanuts: 567, 'Pearl barley': 352, Orzo: 371, Penne: 371,
-  Pesto: 450, 'Pickled cucumbers': 14, 'Pickled peppers': 25, 'Pine nuts': 673,
+  Pesto: 450, 'Pickled cucumbers': 14, 'Pickled peppers': 25, 'Pine nuts': 673, 'Poppy seeds': 525,
   'Powdered sugar': 389, Prunes: 240, Quinoa: 368, Raisins: 299, 'Red lentils': 358, Rice: 365,
   'Rice noodles': 364, 'Risotto rice': 350, Sauerkraut: 19, 'Self-rising flour': 354,
   Semolina: 360, 'Sesame seeds': 573, 'Short macaroni': 371, Spaghetti: 371, Sugar: 387,
   'Sun-dried tomatoes': 215, Tagliatelle: 371, Tahini: 595, 'Tamarind paste': 239,
   'Thick pasta tubes': 371, 'Tomato paste': 82, 'Tomato purée': 35, Vermicelli: 371,
-  'Vine leaves in brine': 69, Walnuts: 654, 'Whole wheat flour': 340, 'Yellow split peas': 348,
+  'Vine leaves in brine': 69, Walnuts: 654, 'Wheat berries': 340, 'Whole wheat flour': 340, 'Yellow split peas': 348,
 
   // Snacks
   Cake: 380, 'Cereal bars': 400, Chocolate: 535, 'Chocolate croissants': 420, Chocolates: 510,
   Cookies: 480, 'Corn puffs': 530, Crackers: 450, 'Dark chocolate': 580, 'Gummy candy': 340,
-  Halva: 520, 'Hard candy': 390, 'Mixed nuts': 600, Pistachios: 560, Popcorn: 390,
+  Halva: 520, 'Hard candy': 390, Ladyfingers: 390, 'Mixed nuts': 600, Pistachios: 560, Popcorn: 390,
   'Potato chips': 536, Pretzels: 380, 'Protein bars': 370, 'Pumpkin seeds': 559,
   'Sandwich cookies': 480, 'Sesame honey bars': 520, 'Sunflower seeds': 584,
   'Tortilla chips': 490, 'Turkish delight': 350, Wafers: 520,
@@ -120,17 +120,17 @@ export const WITHOUT_CALORIES: readonly string[] = [
 /** What can be eaten of one piece or one bunch, in grams. */
 // prettier-ignore
 export const GRAMS_PER_PIECE: Readonly<Record<string, number>> = {
-  Avocado: 150, Bananas: 120, 'Bunch of coriander': 40, 'Bunch of dill': 40, 'Bunch of mint': 30,
+  Apples: 150, Avocado: 150, Bananas: 120, 'Bunch of coriander': 40, 'Bunch of dill': 40, 'Bunch of mint': 30,
   'Bunch of parsley': 50, 'Burger buns': 65, Carrot: 70, 'Celery stalk': 40, Cucumber: 250,
-  Eggs: 50, 'Green pepper': 130, 'Horn peppers': 70, 'Kalamata olives': 5, Lemon: 60,
-  Lettuce: 300, Lime: 45, Onion: 110, 'Pickled cucumbers': 60, 'Pita breads': 85,
-  'Red pepper': 150, 'Small tortillas': 28, 'Spring onions': 15, Tomatoes: 125,
+  Eggs: 50, 'Fresh basil': 20, 'Green pepper': 130, 'Horn peppers': 70, 'Kalamata olives': 5, Lemon: 60,
+  Lettuce: 300, Lime: 45, Onion: 110, Oranges: 130, 'Pickled cucumbers': 60, 'Pita breads': 85,
+  Radishes: 150, 'Red pepper': 150, 'Small tortillas': 28, 'Spring onions': 15, Tomatoes: 125,
   'Vine leaves in brine': 4, Zucchini: 200,
 };
 
 /** A level tablespoon in grams. Liquids don't need one. */
 // prettier-ignore
 export const GRAMS_PER_TABLESPOON: Readonly<Record<string, number>> = {
-  Capers: 9, Flour: 8, Honey: 21, Mayonnaise: 14, Mustard: 15, Sugar: 12.5, 'Tamarind paste': 18,
+  Capers: 9, Cocoa: 6, Cornstarch: 8, Flour: 8, Honey: 21, Mayonnaise: 14, Mustard: 15, 'Sesame seeds': 9, Sugar: 12.5, 'Tamarind paste': 18,
   'Tomato paste': 16,
 };

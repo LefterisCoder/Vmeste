@@ -16,7 +16,6 @@
       <li>
         @if (day.recipe; as recipe) {
           <a [routerLink]="['/food', recipe.id]">
-            <img appQuietPhoto [src]="recipe.image" alt="" width="64" height="64" />
             <span class="day">
               {{ day.name }}
               @if (day.match) {
@@ -41,7 +40,6 @@
           </button>
         } @else {
           <button type="button" class="empty" (click)="open(day.date)">
-            <span class="plate"><app-icon name="add" /></span>
             <span class="day">
               {{ day.name }}
               @if (day.match) {

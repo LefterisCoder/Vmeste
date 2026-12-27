@@ -1,55 +1,57 @@
 <main>
   <header>
-    <a class="round back" routerLink="/food" [attr.aria-label]="i18n.translate('recipe.back')">
-      <app-icon name="back" />
-    </a>
+    <div class="top">
+      <a class="round" routerLink="/food" [attr.aria-label]="i18n.translate('recipe.back')">
+        <app-icon name="back" />
+      </a>
+      @if (recipe()) {
+        <button
+          type="button"
+          class="round like"
+          [attr.aria-label]="i18n.translate('recipe.like')"
+          [attr.aria-pressed]="liked()"
+          (click)="toggleLiked()"
+        >
+          <app-icon name="heart" />
+        </button>
+      }
+    </div>
     @if (recipe(); as recipe) {
-      <img appQuietPhoto [src]="photo()" alt="" width="1170" height="878" />
-      <button
-        type="button"
-        class="round like"
-        [attr.aria-label]="i18n.translate('recipe.like')"
-        [attr.aria-pressed]="liked()"
-        (click)="toggleLiked()"
-      >
-        <app-icon name="heart" />
-      </button>
+      <div class="intro">
+        <div class="summary">
+          <h1>{{ i18n.pick(recipe.name) }}</h1>
+          <p>{{ i18n.duration(recipe.minutes) }}, {{ i18n.pick(recipe.note) }}</p>
+          <p>{{ i18n.translate('recipe.caloriesEach', { calories: caloriesEach() ?? '' }) }}</p>
+        </div>
+        <div class="servings">
+          <button
+            type="button"
+            [attr.aria-label]="i18n.translate('recipe.fewer')"
+            [disabled]="session().servings === minServings"
+            (click)="changeServings(-1)"
+          >
+            −
+          </button>
+          <p role="status">
+            <strong>{{ i18n.number(session().servings) }}</strong>
+            {{ i18n.plural('recipe.eat', session().servings) }}
+          </p>
+          <button
+            type="button"
+            [attr.aria-label]="i18n.translate('recipe.more')"
+            [disabled]="session().servings === maxServings"
+            (click)="changeServings(1)"
+          >
+            +
+          </button>
+        </div>
+      </div>
     }
   </header>
 
   <app-offline-notice />
 
   @if (recipe(); as recipe) {
-    <div class="intro">
-      <div class="summary">
-        <h1>{{ i18n.pick(recipe.name) }}</h1>
-        <p>{{ i18n.duration(recipe.minutes) }}, {{ i18n.pick(recipe.note) }}</p>
-        <p>{{ i18n.translate('recipe.caloriesEach', { calories: caloriesEach() ?? '' }) }}</p>
-      </div>
-      <div class="servings">
-        <button
-          type="button"
-          [attr.aria-label]="i18n.translate('recipe.fewer')"
-          [disabled]="session().servings === minServings"
-          (click)="changeServings(-1)"
-        >
-          −
-        </button>
-        <p role="status">
-          <strong>{{ i18n.number(session().servings) }}</strong>
-          {{ i18n.plural('recipe.eat', session().servings) }}
-        </p>
-        <button
-          type="button"
-          [attr.aria-label]="i18n.translate('recipe.more')"
-          [disabled]="session().servings === maxServings"
-          (click)="changeServings(1)"
-        >
-          +
-        </button>
-      </div>
-    </div>
-
     <section aria-labelledby="ingredients-title">
       <h2 id="ingredients-title">{{ i18n.translate('recipe.tick') }}</h2>
       <ul>
