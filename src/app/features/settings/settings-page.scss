@@ -49,6 +49,11 @@ ul {
   font-size: 1.0625rem;
 }
 
+.reminders {
+  display: grid;
+  gap: 1rem;
+}
+
 .language {
   cursor: pointer;
 }

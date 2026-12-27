@@ -181,6 +181,7 @@ export type Database = {
           language: string;
           p256dh: string;
           person: string;
+          shopping: boolean;
           time_zone: string;
         };
         ComputedFields: never;
@@ -190,6 +191,7 @@ export type Database = {
           language: string;
           p256dh: string;
           person?: string;
+          shopping?: boolean;
           time_zone: string;
         };
         Update: {
@@ -198,6 +200,7 @@ export type Database = {
           language?: string;
           p256dh?: string;
           person?: string;
+          shopping?: boolean;
           time_zone?: string;
         };
         Relationships: [

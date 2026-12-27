@@ -10,11 +10,13 @@ import { liveResource } from '../../shared/live-resource/live-resource';
 import { LoadError } from '../../shared/load-error/load-error';
 import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
 import { PersonMark } from '../../shared/person-mark/person-mark';
+import { RemindersSetting } from '../../shared/reminders-setting/reminders-setting';
 import { SUPERMARKET_REPOSITORY } from '../supermarket/data/supermarket-repository';
 import { FaceIdSetting } from './face-id-setting/face-id-setting';
 import { STEPS_CONNECTION_REPOSITORY, StepsConnection } from './data/steps-connection';
 import { lastSent } from './last-sent';
 import { SetUpSheet } from './set-up-sheet/set-up-sheet';
+import { ShoppingAlertsSetting } from './shopping-alerts-setting/shopping-alerts-setting';
 import { Haptic } from '../../shared/haptics/haptic';
 
 @Component({
@@ -28,6 +30,8 @@ import { Haptic } from '../../shared/haptics/haptic';
     PersonMark,
     RouterLink,
     SetUpSheet,
+    RemindersSetting,
+    ShoppingAlertsSetting,
   ],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.scss',

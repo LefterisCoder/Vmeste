@@ -61,6 +61,15 @@
     }
   </section>
 
+  @if (account.required) {
+    <section class="reminders">
+      <app-reminders-setting #reminders about="settings.reminders" />
+      @if (reminders.on()) {
+        <app-shopping-alerts-setting />
+      }
+    </section>
+  }
+
   <div>
     <a class="row link" routerLink="/matches">{{ i18n.translate('matches.title') }}</a>
     <a class="row link" routerLink="/credits">{{ i18n.translate('credits.title') }}</a>

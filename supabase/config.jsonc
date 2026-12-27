@@ -4,11 +4,12 @@
   "project_id": "vmeste",
   "db": { "major_version": 17 },
   // The Shortcut has a code of its own instead of a Supabase session. The function checks it.
-  // The other two check the secret of the schedule themselves.
+  // The others check the secret of the schedule themselves.
   "functions": {
     "steps": { "verify_jwt": false },
     "matches": { "verify_jwt": false },
     "task-reminders": { "verify_jwt": false },
+    "shopping-alerts": { "verify_jwt": false },
   },
   "auth": {
     "enable_signup": false,

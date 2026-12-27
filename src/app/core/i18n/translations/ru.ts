@@ -392,6 +392,10 @@ export const ru: Translations = {
   'settings.notConnected': 'Ещё не подключено',
   'settings.statusLoading': 'Проверяем оба iPhone',
   'settings.statusError': 'Не удалось проверить iPhone.',
+  'settings.reminders': 'Дела в своё время, матчи «Арсенала» и новое в списке покупок.',
+  'settings.shoppingAlerts': 'Новое в списке покупок',
+  'settings.shoppingAlertsNote':
+    'Одно сообщение обо всём сразу, примерно через минуту. От: {{ name }}.',
   'settings.setUp': 'Настроить на этом iPhone',
 
   'setUp.intro':

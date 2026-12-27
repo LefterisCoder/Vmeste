@@ -51,6 +51,34 @@ export class Reminders {
     return data.length > 0;
   }
 
+  /** Whether this phone also hears about new items on the shopping list. Throws like `isOn()`. */
+  async hearsShopping(): Promise<boolean> {
+    const subscription = await this.#subscription();
+    if (!subscription) {
+      return false;
+    }
+    const { data } = await this.#backend.client
+      .from('push_subscriptions')
+      .select('shopping')
+      .eq('endpoint', subscription.endpoint)
+      .throwOnError();
+    return data[0]?.shopping ?? false;
+  }
+
+  /** Throws when it did not work. */
+  async hearShopping(shopping: boolean): Promise<void> {
+    const subscription = await this.#subscription();
+    const { data } = await this.#backend.client
+      .from('push_subscriptions')
+      .update({ shopping })
+      .eq('endpoint', subscription?.endpoint ?? '')
+      .select('endpoint')
+      .throwOnError();
+    if (data.length === 0) {
+      throw new Error('The server does not know this phone');
+    }
+  }
+
   /** Call it straight from a tap. */
   async turnOn(language: Language): Promise<TurnOnResult> {
     try {

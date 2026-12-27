@@ -81,7 +81,7 @@ export class RemindersSetting {
     loader: () => (this.support === 'ready' ? this.#reminders.isOn() : Promise.resolve(false)),
   });
   /** Undefined while loading. When it cannot be checked, turning on again does no harm. */
-  protected readonly on = computed(() => {
+  readonly on = computed(() => {
     if (this.#state.error()) {
       return false;
     }

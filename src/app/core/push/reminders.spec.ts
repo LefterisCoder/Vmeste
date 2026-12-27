@@ -24,7 +24,9 @@ describe('Reminders', () => {
       if (path.includes('/functions/')) {
         return { body: { publicKey: 'server-key' } };
       }
-      return { body: method === 'GET' && options.saved ? [{ endpoint: ENDPOINT }] : [] };
+      return {
+        body: method !== 'POST' && options.saved ? [{ endpoint: ENDPOINT, shopping: true }] : [],
+      };
     });
     const subscription = new BehaviorSubject(options.subscribed ? SUBSCRIPTION : null);
     const push = {
@@ -90,6 +92,16 @@ describe('Reminders', () => {
     const off = await setup();
     await off.reminders.refresh('ru');
     expect(off.requests).toEqual([]);
+  });
+
+  it('turns the news about the shopping list off by itself', async () => {
+    const { reminders, requests } = await setup({ subscribed: true, saved: true });
+    expect(await reminders.hearsShopping()).toBe(true);
+    await reminders.hearShopping(false);
+    expect(requests.at(-1)).toMatchObject({ method: 'PATCH', body: { shopping: false } });
+    TestBed.resetTestingModule();
+    const unknown = await setup({ subscribed: true });
+    await expect(unknown.reminders.hearShopping(true)).rejects.toThrow();
   });
 
   it('does not wait forever for a service worker that never starts', async () => {

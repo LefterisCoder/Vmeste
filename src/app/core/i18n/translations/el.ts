@@ -398,6 +398,11 @@ export const el: Translations = {
   'settings.notConnected': 'Δεν έχει συνδεθεί ακόμα',
   'settings.statusLoading': 'Ελέγχουμε τα δύο iPhone',
   'settings.statusError': 'Δεν μπορέσαμε να ελέγξουμε τα iPhone.',
+  'settings.reminders':
+    'Δουλειές στην ώρα τους, αγώνες της Άρσεναλ και νέα προϊόντα στη λίστα για ψώνια.',
+  'settings.shoppingAlerts': 'Νέα προϊόντα στη λίστα για ψώνια',
+  'settings.shoppingAlertsNote':
+    'Ένα μήνυμα για όλα μαζί, περίπου ένα λεπτό μετά. Από: {{ name }}.',
   'settings.setUp': 'Ρύθμιση σε αυτό το iPhone',
 
   'setUp.intro':
