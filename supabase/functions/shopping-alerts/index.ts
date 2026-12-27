@@ -1,6 +1,6 @@
-// Tells people what the other one added to the shopping list or the wishlist. Only the schedule in
-// the database can ask for that. The rules are in `claim_new_items` and `claim_new_wishes`, where
-// they are tested.
+// Tells people what the other one added to the shopping list, the wishlist or the to-do list. Only
+// the database can ask for that. The rules are in `claim_new_items`, `claim_new_wishes` and
+// `claim_new_tasks`, where they are tested.
 import { callDatabase, isSchedule } from '../_shared/database.ts';
 import { type Push, sendAll } from '../_shared/send-push.ts';
 import { type List, type NewItems, notificationFor } from './items-text.ts';
@@ -11,6 +11,7 @@ const LONGEST_WAIT_SECONDS = 3 * 60 * 60;
 const FUNCTIONS: Readonly<Record<List, { claim: string; giveBack: string }>> = {
   shopping: { claim: 'claim_new_items', giveBack: 'return_new_items' },
   wishlist: { claim: 'claim_new_wishes', giveBack: 'return_new_wishes' },
+  tasks: { claim: 'claim_new_tasks', giveBack: 'return_new_tasks' },
 };
 
 Deno.serve(async (request) => {
@@ -18,10 +19,11 @@ Deno.serve(async (request) => {
     if (request.method !== 'POST' || !(await isSchedule(request))) {
       return Response.json({ message: 'Only for the schedule' }, { status: 403 });
     }
-    // One after the other: when the second list fails, the first one is already on its way.
+    // One after the other: when a list fails, the ones before it are already on their way.
     const shopping = await sendAll(await pushesFor('shopping'));
     const wishlist = await sendAll(await pushesFor('wishlist'));
-    return Response.json({ shopping, wishlist });
+    const tasks = await sendAll(await pushesFor('tasks'));
+    return Response.json({ shopping, wishlist, tasks });
   } catch (error) {
     console.error(error);
     return Response.json({ message: 'Something went wrong' }, { status: 500 });

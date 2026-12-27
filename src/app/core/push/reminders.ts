@@ -8,7 +8,7 @@ import { Installation } from '../pwa/installation';
 
 export type RemindersSupport = 'ready' | 'needsInstall' | 'unsupported';
 export type TurnOnResult = 'on' | 'denied' | 'failed';
-export type AlertList = 'shopping' | 'wishlist';
+export type AlertList = 'shopping' | 'wishlist' | 'tasks';
 export type ListAlerts = Readonly<Record<AlertList, boolean>>;
 
 /** A cooking timer that runs on this phone. */
@@ -68,10 +68,10 @@ export class Reminders {
     const subscription = await this.#subscription();
     const { data } = await this.#backend.client
       .from('push_subscriptions')
-      .select('shopping, wishlist')
+      .select('shopping, wishlist, tasks')
       .eq('endpoint', subscription?.endpoint ?? '')
       .throwOnError();
-    return data[0] ?? { shopping: false, wishlist: false };
+    return data[0] ?? { shopping: false, wishlist: false, tasks: false };
   }
 
   /** Throws when it did not work. */

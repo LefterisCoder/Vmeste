@@ -405,10 +405,12 @@ export const en = {
   'settings.statusLoading': 'Checking both iPhones',
   'settings.statusError': 'We couldn’t check the iPhones.',
   'settings.reminders':
-    'To-dos at their time, cooking timers, Arsenal matches and what is new on the shopping list and the wishlist.',
+    'To-dos at their time, cooking timers, Arsenal matches and what is new on your lists.',
   'settings.shoppingAlerts': 'New items on the shopping list',
   'settings.shoppingAlertsNote':
     'One message for everything {{ name }} adds, about a minute later.',
+  'settings.taskAlerts': 'New to-dos',
+  'settings.taskAlertsNote': 'A message for each to-do, straight away.',
   'settings.wishlistAlerts': 'New wishes',
   'settings.wishlistAlertsNote': 'A message for each wish, straight away. Surprises stay secret.',
   'settings.setUp': 'Set up on this iPhone',

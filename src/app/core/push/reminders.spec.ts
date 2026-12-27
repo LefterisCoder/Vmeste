@@ -27,7 +27,7 @@ describe('Reminders', () => {
       return {
         body:
           method !== 'POST' && options.saved
-            ? [{ endpoint: ENDPOINT, shopping: true, wishlist: false }]
+            ? [{ endpoint: ENDPOINT, shopping: true, wishlist: false, tasks: true }]
             : [],
       };
     });

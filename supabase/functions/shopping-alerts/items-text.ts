@@ -1,11 +1,11 @@
 type Language = 'el' | 'en' | 'ru';
 
-export type List = 'shopping' | 'wishlist';
+export type List = 'shopping' | 'wishlist' | 'tasks';
 
 /** Typed text is a plain string. Text from a recipe or our product list has every language. */
 type ItemName = string | Readonly<Record<Language, string>>;
 
-/** A row of the database functions `claim_new_items` and `claim_new_wishes`. */
+/** A row of `claim_new_items`, `claim_new_wishes` and `claim_new_tasks` in the database. */
 export interface NewItems {
   readonly endpoint: string;
   readonly p256dh: string;
@@ -28,16 +28,19 @@ const TEXTS: Readonly<
   el: {
     shopping: (name) => `Νέα στη λίστα από: ${name}`,
     wishlist: (name) => `Νέα στις επιθυμίες από: ${name}`,
+    tasks: (name) => `Νέα στις δουλειές από: ${name}`,
     more: (count) => `και άλλα ${count}`,
   },
   en: {
     shopping: (name) => `${name} added to the list`,
     wishlist: (name) => `${name} added to the wishlist`,
+    tasks: (name) => `${name} added to the to-do list`,
     more: (count) => `and ${count} more`,
   },
   ru: {
     shopping: (name) => `Новое в списке от: ${name}`,
     wishlist: (name) => `Новое в желаниях от: ${name}`,
+    tasks: (name) => `Новое в делах от: ${name}`,
     more: (count) => `и ещё ${count}`,
   },
 };
@@ -45,6 +48,7 @@ const TEXTS: Readonly<
 const PAGES: Readonly<Record<List, string>> = {
   shopping: '/supermarket',
   wishlist: '/wishlist',
+  tasks: '/today/tasks',
 };
 
 /** The message in the shape that the service worker of Angular shows. */

@@ -6,7 +6,7 @@ import { Reminders } from '../../../core/push/reminders';
 import { ListAlertsSetting } from './list-alerts-setting';
 
 describe('ListAlertsSetting', () => {
-  const alerts = async () => ({ shopping: true, wishlist: false });
+  const alerts = async () => ({ shopping: true, wishlist: false, tasks: true });
 
   const setup = async (reminders: Partial<Reminders>) => {
     TestBed.configureTestingModule({

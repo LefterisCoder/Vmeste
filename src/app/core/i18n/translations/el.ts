@@ -413,10 +413,12 @@ export const el: Translations = {
   'settings.statusLoading': 'Ελέγχουμε τα δύο iPhone',
   'settings.statusError': 'Δεν μπορέσαμε να ελέγξουμε τα iPhone.',
   'settings.reminders':
-    'Δουλειές στην ώρα τους, χρονόμετρα μαγειρικής, αγώνες της Άρσεναλ και τα νέα στη λίστα για ψώνια και στις επιθυμίες.',
+    'Δουλειές στην ώρα τους, χρονόμετρα μαγειρικής, αγώνες της Άρσεναλ και τα νέα στις λίστες σας.',
   'settings.shoppingAlerts': 'Νέα προϊόντα στη λίστα για ψώνια',
   'settings.shoppingAlertsNote':
     'Ένα μήνυμα για όλα μαζί, περίπου ένα λεπτό μετά. Από: {{ name }}.',
+  'settings.taskAlerts': 'Νέες δουλειές',
+  'settings.taskAlertsNote': 'Ένα μήνυμα για κάθε δουλειά, αμέσως.',
   'settings.wishlistAlerts': 'Νέες επιθυμίες',
   'settings.wishlistAlertsNote':
     'Ένα μήνυμα για κάθε επιθυμία, αμέσως. Οι εκπλήξεις μένουν μυστικές.',

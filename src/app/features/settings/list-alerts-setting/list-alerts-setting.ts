@@ -6,6 +6,7 @@ import { type AlertList, type ListAlerts, Reminders } from '../../../core/push/r
 const LISTS = [
   { id: 'shopping', label: 'settings.shoppingAlerts', note: 'settings.shoppingAlertsNote' },
   { id: 'wishlist', label: 'settings.wishlistAlerts', note: 'settings.wishlistAlertsNote' },
+  { id: 'tasks', label: 'settings.taskAlerts', note: 'settings.taskAlertsNote' },
 ] as const;
 
 /** For each list, whether this phone hears what the other person adds. Needs reminders to be on. */

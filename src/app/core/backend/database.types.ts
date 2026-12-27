@@ -182,6 +182,7 @@ export type Database = {
           p256dh: string;
           person: string;
           shopping: boolean;
+          tasks: boolean;
           time_zone: string;
           wishlist: boolean;
         };
@@ -193,6 +194,7 @@ export type Database = {
           p256dh: string;
           person?: string;
           shopping?: boolean;
+          tasks?: boolean;
           time_zone: string;
           wishlist?: boolean;
         };
@@ -203,6 +205,7 @@ export type Database = {
           p256dh?: string;
           person?: string;
           shopping?: boolean;
+          tasks?: boolean;
           time_zone?: string;
           wishlist?: boolean;
         };
@@ -315,6 +318,7 @@ export type Database = {
       tasks: {
         Row: {
           created_at: string;
+          created_by: string | null;
           day: string | null;
           done: boolean;
           id: string;
@@ -326,6 +330,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           created_at?: string;
+          created_by?: string | null;
           day?: string | null;
           done?: boolean;
           id?: string;
@@ -336,6 +341,7 @@ export type Database = {
         };
         Update: {
           created_at?: string;
+          created_by?: string | null;
           day?: string | null;
           done?: boolean;
           id?: string;

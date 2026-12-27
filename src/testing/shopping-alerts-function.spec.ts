@@ -41,6 +41,18 @@ describe('the shopping-alerts function', () => {
     expect(pageOf('wishlist')).toBe('/wishlist');
   });
 
+  it('does the same for the to-do list', () => {
+    const task = { names: ['Pay the rent'] };
+    expect(textOf(task, 'tasks')).toBe('Ada added to the to-do list | Pay the rent');
+    expect(textOf({ ...task, language: 'el' }, 'tasks')).toBe(
+      'Νέα στις δουλειές από: Ada | Pay the rent',
+    );
+    expect(textOf({ ...task, language: 'ru' }, 'tasks')).toBe(
+      'Новое в делах от: Ada | Pay the rent',
+    );
+    expect(pageOf('tasks')).toBe('/today/tasks');
+  });
+
   it('names a product once and does not become too long', () => {
     expect(textOf({ names: [milk, milk] })).toBe('Ada added to the list | Milk');
     const letters = (count: number) => [...'ABCDEFGHIJ'].slice(0, count);

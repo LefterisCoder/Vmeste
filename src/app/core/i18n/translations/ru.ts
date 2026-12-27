@@ -407,10 +407,12 @@ export const ru: Translations = {
   'settings.statusLoading': 'Проверяем оба iPhone',
   'settings.statusError': 'Не удалось проверить iPhone.',
   'settings.reminders':
-    'Дела в своё время, таймеры готовки, матчи «Арсенала» и новое в списке покупок и желаниях.',
+    'Дела в своё время, таймеры готовки, матчи «Арсенала» и новое в ваших списках.',
   'settings.shoppingAlerts': 'Новое в списке покупок',
   'settings.shoppingAlertsNote':
     'Одно сообщение обо всём сразу, примерно через минуту. От: {{ name }}.',
+  'settings.taskAlerts': 'Новые дела',
+  'settings.taskAlertsNote': 'Сообщение о каждом деле, сразу.',
   'settings.wishlistAlerts': 'Новые желания',
   'settings.wishlistAlertsNote': 'Сообщение о каждом желании, сразу. Сюрпризы остаются в секрете.',
   'settings.setUp': 'Настроить на этом iPhone',
