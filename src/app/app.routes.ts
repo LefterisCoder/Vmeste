@@ -20,6 +20,17 @@ export const routes: Routes = [
         loadComponent: () => import('./features/tasks/tasks-page').then((m) => m.TasksPage),
       },
       {
+        path: 'today/trips',
+        title: titleKey('trips.title'),
+        loadComponent: () =>
+          import('./features/trips/trips-page/trips-page').then((m) => m.TripsPage),
+      },
+      {
+        path: 'today/trips/:tripId',
+        title: titleKey('trips.title'),
+        loadComponent: () => import('./features/trips/trip-page/trip-page').then((m) => m.TripPage),
+      },
+      {
         path: 'steps',
         title: titleKey('steps.title'),
         loadComponent: () =>

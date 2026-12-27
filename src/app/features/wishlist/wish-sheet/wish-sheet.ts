@@ -20,7 +20,7 @@ import { BottomSheet } from '../../../shared/bottom-sheet/bottom-sheet';
 import { NewWish, Wish, WishChanges, WishOwner } from '../data/wish';
 import { WISHLIST_REPOSITORY } from '../data/wishlist-repository';
 import { parseLink } from '../parse-link';
-import { parsePrice } from '../parse-price';
+import { parsePrice } from '../../../shared/money/parse-price';
 
 interface WishForm {
   readonly name: string;

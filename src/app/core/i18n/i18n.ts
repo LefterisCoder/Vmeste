@@ -40,6 +40,12 @@ export class I18n {
       }),
       euros: new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' }),
       dayAndMonth: new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }),
+      dayRange: new Intl.DateTimeFormat(locale, {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }),
       monthAndYear: new Intl.DateTimeFormat(locale, {
         month: 'long',
         year: 'numeric',
@@ -157,6 +163,11 @@ export class I18n {
 
   dayAndMonth(isoDateTime: string): string {
     return this.#formats().dayAndMonth.format(new Date(isoDateTime));
+  }
+
+  /** Such as "1–8 May 2027", or one day without an end. */
+  dayRange(start: LocalDate, end: LocalDate | null): string {
+    return this.#formats().dayRange.formatRange(new Date(start), new Date(end ?? start));
   }
 
   /** For a month such as "2026-12". */

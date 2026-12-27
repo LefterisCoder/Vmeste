@@ -20,6 +20,16 @@
   }
 }
 
+/* iPhones draw these wider than their column and centre the text. */
+.field input:is([type='date'], [type='time']) {
+  min-width: 0;
+  appearance: none;
+
+  &::-webkit-date-and-time-value {
+    text-align: start;
+  }
+}
+
 .field-hint {
   color: var(--color-muted);
   font-weight: 400;

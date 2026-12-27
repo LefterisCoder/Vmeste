@@ -15,6 +15,8 @@ import { ShoppingItem } from '../supermarket/data/shopping-item';
 import { SUPERMARKET_REPOSITORY } from '../supermarket/data/supermarket-repository';
 import { Task } from '../tasks/data/task';
 import { TASKS_REPOSITORY } from '../tasks/data/tasks-repository';
+import { Trip } from '../trips/data/trip';
+import { TRIPS_REPOSITORY } from '../trips/data/trips-repository';
 import { TodayPage } from './today-page';
 
 describe('TodayPage', () => {
@@ -24,6 +26,7 @@ describe('TodayPage', () => {
   let tasks: readonly Task[];
   let entries: readonly DailySteps[];
   let matches: readonly Match[];
+  let trips: readonly Trip[];
   let loadItems: () => Promise<readonly ShoppingItem[]>;
 
   const onChange = () => () => undefined;
@@ -62,6 +65,7 @@ describe('TodayPage', () => {
     tasks = [];
     entries = [walked('a', 6000), walked('b', 4000)];
     matches = [];
+    trips = [];
     loadItems = async () => items;
     TestBed.configureTestingModule({
       providers: [
@@ -74,6 +78,7 @@ describe('TodayPage', () => {
           useValue: { loadRange: async () => entries, savedRange: saved, onChange },
         },
         { provide: TASKS_REPOSITORY, useValue: { load: async () => tasks, saved, onChange } },
+        { provide: TRIPS_REPOSITORY, useValue: { load: async () => trips, saved, onChange } },
         { provide: MATCHES_REPOSITORY, useValue: { load: async () => matches, saved } },
       ],
     });
@@ -94,7 +99,7 @@ describe('TodayPage', () => {
     expect(link(page, '/supermarket')).not.toBeNull();
     expect(page.text).toContain('10,000 of 20,000 steps together');
     expect(link(page, '/steps')).not.toBeNull();
-    const widths = [...page.element.querySelectorAll<HTMLElement>('.bar span')];
+    const widths = [...page.element.querySelectorAll<HTMLElement>('.steps app-shared-bar span')];
     expect(widths.map(({ style }) => style.width)).toEqual(['30%', '20%']);
     expect(link(page, '/matches')).toBeNull();
   });
@@ -132,8 +137,27 @@ describe('TodayPage', () => {
   it('keeps the bar within its width beyond the goal', async () => {
     entries = [walked('a', 30_000), walked('b', 10_000)];
     const page = await open();
-    const widths = [...page.element.querySelectorAll<HTMLElement>('.bar span')];
+    const widths = [...page.element.querySelectorAll<HTMLElement>('.steps app-shared-bar span')];
     expect(widths.map(({ style }) => style.width)).toEqual(['75%', '25%']);
+  });
+
+  it('shows the next trip, or offers to plan one', async () => {
+    const trip = (name: string, days: number): Trip => ({
+      id: name,
+      name,
+      goalCents: 900_00,
+      startsOn: addDays(today, days),
+      endsOn: null,
+      savings: [{ id: 's', person: 'a', cents: 90_00, createdAt: new Date().toISOString() }],
+    });
+    trips = [trip('Paris', -30), trip('Japan', 200), trip('Lviv', 100)];
+    const card = (page: PageDriver) => link(page, '/today/trips')?.textContent;
+    const page = await open();
+    expect(card(page)).toContain('Lviv');
+    expect(card(page)).toContain('In 100 days');
+    expect(card(page)).toContain('€90 of €900');
+    trips = [trip('Paris', -30)];
+    expect(card(await open())).toContain('No trip planned');
   });
 
   it.each([

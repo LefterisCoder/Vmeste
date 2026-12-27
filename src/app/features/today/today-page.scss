@@ -83,6 +83,10 @@ h2 {
   --card-color: var(--color-tasks);
 }
 
+.trip {
+  --card-color: var(--color-trips);
+}
+
 .shopping {
   --card-color: var(--color-supermarket);
 }
@@ -102,13 +106,8 @@ h2 {
   }
 }
 
-.bar {
-  display: flex;
-  overflow: hidden;
-  height: 0.75rem;
+app-shared-bar {
   margin: 0.25rem 0;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
 }
 
 ul {

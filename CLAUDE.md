@@ -47,6 +47,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - The bar with our logo (`core/shell/brand-bar.ts`) is above every signed-in screen and already leaves room for the notch, so those screens don't add `safe-area-inset-top` themselves.
 - "Today" is the first screen. It only shows what other features load, and each card opens its own screen. Settings opens from there.
 - The to-do list (`features/tasks`, at `/today/tasks`) keeps a day and a time without a time zone, so each phone reminds at that time where it is.
+- Trips (`features/trips`, at `/today/trips`) only keep count of what each person put aside. The database fills in who it was.
 - Every product needs a price in `features/supermarket/data/price-table.ts`: per kilo when it is sold loose, otherwise per pack. They are our own estimates; change `PRICES_CHECKED` when you go through them again.
 - The supermarket page suggests every recipe ingredient and `features/supermarket/data/everyday-products.ts`. A new aisle also needs a migration, applied before the app is deployed: the database refuses aisles it does not know.
 - "Tonight" keeps one vote per person, day and recipe in `dinner_votes`. A recipe that both want is a match, which can be put in the week plan.

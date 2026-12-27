@@ -4,12 +4,13 @@ import { STEP_GOAL_TOGETHER } from '../../core/config/goal';
 import { addDays, LocalDate, weekOf } from '../../core/dates/local-date';
 import { Today } from '../../core/dates/today';
 import { I18n } from '../../core/i18n/i18n';
-import { People } from '../../core/people/people';
+import { People, PersonId } from '../../core/people/people';
 import { Icon } from '../../shared/icon/icon';
 import { liveResource } from '../../shared/live-resource/live-resource';
 import { LoadError } from '../../shared/load-error/load-error';
 import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
 import { QuietPhoto } from '../../shared/quiet-photo/quiet-photo';
+import { SharedBar } from '../../shared/shared-bar/shared-bar';
 import { PlannedMeal } from '../food/data/planned-meal';
 import { Recipe } from '../food/data/recipe';
 import { RECIPES_REPOSITORY } from '../food/data/recipes-repository';
@@ -24,6 +25,9 @@ import { SUPERMARKET_REPOSITORY } from '../supermarket/data/supermarket-reposito
 import { Task } from '../tasks/data/task';
 import { TASKS_REPOSITORY } from '../tasks/data/tasks-repository';
 import { groupTasks } from '../tasks/group-tasks';
+import { Trip } from '../trips/data/trip';
+import { TRIPS_REPOSITORY } from '../trips/data/trips-repository';
+import { isPast, sortTrips, tripProgress, untilTrip } from '../trips/trip-progress';
 import { estimatePrices, totalPrice } from '../supermarket/estimate-prices';
 import { groupByAisle } from '../supermarket/group-by-aisle';
 
@@ -33,7 +37,7 @@ const NAMED_ITEMS = 3;
 /** What matters today, from all the other screens. Each part opens its own screen. */
 @Component({
   selector: 'app-today-page',
-  imports: [Icon, LoadError, OfflineNotice, QuietPhoto, RouterLink],
+  imports: [Icon, LoadError, OfflineNotice, QuietPhoto, RouterLink, SharedBar],
   templateUrl: './today-page.html',
   styleUrl: './today-page.scss',
 })
@@ -42,6 +46,7 @@ export class TodayPage {
   readonly #recipesRepository = inject(RECIPES_REPOSITORY);
   readonly #supermarket = inject(SUPERMARKET_REPOSITORY);
   readonly #tasksRepository = inject(TASKS_REPOSITORY);
+  readonly #tripsRepository = inject(TRIPS_REPOSITORY);
   readonly #stepsRepository = inject(STEPS_REPOSITORY);
   readonly #matchesRepository = inject(MATCHES_REPOSITORY);
   readonly #people = inject(People);
@@ -71,6 +76,12 @@ export class TodayPage {
     load: () => this.#tasksRepository.load(),
     saved: () => this.#tasksRepository.saved(),
     onChange: (listener) => this.#tasksRepository.onChange(listener),
+  });
+  readonly #trips = liveResource<readonly Trip[], 'list'>({
+    key: () => 'list',
+    load: () => this.#tripsRepository.load(),
+    saved: () => this.#tripsRepository.saved(),
+    onChange: (listener) => this.#tripsRepository.onChange(listener),
   });
   /** The whole week, because that is what the phone keeps for when there is no signal. */
   readonly #entries = liveResource<readonly DailySteps[], LocalDate>({
@@ -166,24 +177,56 @@ export class TodayPage {
     const people = this.#people.profiles().map(({ id, displayName }) => {
       const entry = entries.find(({ person, date }) => person === id && date === this.#today());
       const steps = effectiveSteps(entry);
-      return { id, displayName, steps, share: (steps ?? 0) / STEP_GOAL_TOGETHER };
+      return { id, displayName, steps };
     });
     const total = people.reduce((sum, { steps }) => sum + (steps ?? 0), 0);
-    // Beyond the goal the bar stays full, still split between us.
-    const scale = 100 / Math.max(1, total / STEP_GOAL_TOGETHER);
+    const stepsOf = (id: PersonId) => people.find((person) => person.id === id)?.steps ?? 0;
     return {
+      a: stepsOf('a'),
+      b: stepsOf('b'),
+      goalNumber: STEP_GOAL_TOGETHER,
       total: this.i18n.number(total),
       goal: this.i18n.number(STEP_GOAL_TOGETHER),
       people: people.map((person) => ({
         id: person.id,
         displayName: person.displayName,
         steps: person.steps === null ? null : this.i18n.number(person.steps),
-        width: person.share * scale,
       })),
     };
   });
 
-  readonly #loaded = [this.#meals, this.#recipes, this.#tasks, this.#items, this.#entries];
+  /** The next trip. `next` is missing when there is none. */
+  protected readonly trip = computed(() => {
+    const trips = this.#trips.value();
+    if (!trips) {
+      return undefined;
+    }
+    const next = sortTrips(trips, this.#today()).find((trip) => !isPast(trip, this.#today()));
+    const progress = next && tripProgress(next, this.#today());
+    return {
+      next: next &&
+        progress && {
+          id: next.id,
+          name: next.name,
+          when: untilTrip(this.i18n, next, this.#today()),
+          progress,
+          goalCents: next.goalCents,
+          saved: this.i18n.translate('trips.savedOf', {
+            saved: this.i18n.euros(progress.saved),
+            goal: this.i18n.euros(next.goalCents),
+          }),
+        },
+    };
+  });
+
+  readonly #loaded = [
+    this.#meals,
+    this.#recipes,
+    this.#tasks,
+    this.#items,
+    this.#entries,
+    this.#trips,
+  ];
   /** Whether a part is missing, so not when only its last update failed. */
   protected readonly failed = computed(() =>
     this.#loaded.some((part) => part.failed() && part.value() === undefined),

@@ -1,0 +1,121 @@
+<dialog
+  appBottomSheet
+  [attr.aria-label]="heading()"
+  [focusSheet]="!!trip()"
+  (closed)="closed.emit()"
+>
+  @if (confirmingDelete() && trip(); as current) {
+    <h2>{{ i18n.translate('trips.deleteQuestion', { trip: current.name }) }}</h2>
+    <p class="delete-note">{{ i18n.translate('trips.deleteNote') }}</p>
+    <p class="field-error" role="alert">
+      @if (saveFailed()) {
+        {{ saveFailedMessage() }}
+      }
+    </p>
+    <div class="actions">
+      <button #keepButton type="button" class="button" (click)="keep()">
+        {{ i18n.translate('trips.keep') }}
+      </button>
+      <button
+        type="button"
+        class="button button--danger"
+        [disabled]="deleting()"
+        (click)="delete(current)"
+      >
+        {{ i18n.translate('wishlist.delete') }}
+      </button>
+    </div>
+  } @else {
+    <form [formRoot]="form">
+      <div class="field">
+        <label for="trip-name">{{ i18n.translate('trips.where') }}</label>
+        <input
+          id="trip-name"
+          type="text"
+          autocomplete="off"
+          aria-describedby="trip-name-error"
+          [attr.aria-invalid]="form.name().touched() && form.name().invalid()"
+          [formField]="form.name"
+        />
+        <p id="trip-name-error" class="field-error" role="alert">
+          @if (form.name().touched() && form.name().invalid()) {
+            {{ i18n.translate('trips.whereMissing') }}
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="trip-goal">{{ i18n.translate('trips.goal') }}</label>
+        <input
+          id="trip-goal"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          placeholder="€"
+          aria-describedby="trip-goal-error"
+          [attr.aria-invalid]="form.goal().touched() && form.goal().invalid()"
+          [formField]="form.goal"
+        />
+        <p id="trip-goal-error" class="field-error" role="alert">
+          @if (form.goal().touched() && form.goal().invalid()) {
+            {{ i18n.translate('trips.amountInvalid') }}
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="trip-start">
+          {{ i18n.translate('trips.start') }}
+          <span class="field-hint">({{ i18n.translate('wishlist.optional') }})</span>
+        </label>
+        <input id="trip-start" type="date" [formField]="form.startsOn" />
+      </div>
+
+      @if (form.startsOn().value()) {
+        <div class="field">
+          <label for="trip-end">
+            {{ i18n.translate('trips.end') }}
+            <span class="field-hint">({{ i18n.translate('wishlist.optional') }})</span>
+          </label>
+          <input
+            id="trip-end"
+            type="date"
+            aria-describedby="trip-end-error"
+            [attr.aria-invalid]="form.endsOn().touched() && form.endsOn().invalid()"
+            [formField]="form.endsOn"
+          />
+          <p id="trip-end-error" class="field-error" role="alert">
+            @if (form.endsOn().touched() && form.endsOn().invalid()) {
+              {{ i18n.translate('trips.endInvalid') }}
+            }
+          </p>
+        </div>
+      }
+
+      <p class="field-error" role="alert">
+        @if (saveFailed()) {
+          {{ saveFailedMessage() }}
+        }
+      </p>
+
+      <div class="actions">
+        <button type="button" class="button" (click)="cancel()">
+          {{ i18n.translate('common.cancel') }}
+        </button>
+        <button type="submit" class="button button--primary" [disabled]="form().submitting()">
+          {{ i18n.translate(trip() ? 'wishlist.saveChanges' : 'tasks.save') }}
+        </button>
+      </div>
+      @if (trip()) {
+        <button
+          #deleteButton
+          type="button"
+          class="button button--text delete"
+          (click)="askToDelete()"
+        >
+          {{ i18n.translate('trips.delete') }}
+        </button>
+      }
+    </form>
+  }
+</dialog>

@@ -337,6 +337,74 @@ export type Database = {
         };
         Relationships: [];
       };
+      trip_savings: {
+        Row: {
+          cents: number;
+          created_at: string;
+          id: string;
+          person: string;
+          trip_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cents: number;
+          created_at?: string;
+          id?: string;
+          person?: string;
+          trip_id: string;
+        };
+        Update: {
+          cents?: number;
+          created_at?: string;
+          id?: string;
+          person?: string;
+          trip_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'trip_savings_person_fkey';
+            columns: ['person'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['person'];
+          },
+          {
+            foreignKeyName: 'trip_savings_trip_id_fkey';
+            columns: ['trip_id'];
+            isOneToOne: false;
+            referencedRelation: 'trips';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      trips: {
+        Row: {
+          created_at: string;
+          ends_on: string | null;
+          goal_cents: number;
+          id: string;
+          name: string;
+          starts_on: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          ends_on?: string | null;
+          goal_cents: number;
+          id?: string;
+          name: string;
+          starts_on?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          ends_on?: string | null;
+          goal_cents?: number;
+          id?: string;
+          name?: string;
+          starts_on?: string | null;
+        };
+        Relationships: [];
+      };
       wishes: {
         Row: {
           bought: boolean;

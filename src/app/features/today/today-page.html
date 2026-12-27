@@ -13,7 +13,7 @@
 <div class="content">
   @if (failed()) {
     <app-load-error message="today.error" (retry)="retry()" />
-  } @else if (!dinner() || !tasks() || !shopping() || !steps()) {
+  } @else if (!dinner() || !tasks() || !shopping() || !steps() || !trip()) {
     <p class="visually-hidden" role="status">{{ i18n.translate('today.loading') }}</p>
   }
 
@@ -82,15 +82,7 @@
         <span class="total">{{ steps.total }}</span>
         {{ i18n.translate('steps.ofGoal', { goal: steps.goal }) }}
       </p>
-      <div class="bar" aria-hidden="true">
-        @for (person of steps.people; track person.id) {
-          <span
-            class="person-mark"
-            [attr.data-person]="person.id"
-            [style.width.%]="person.width"
-          ></span>
-        }
-      </div>
+      <app-shared-bar [a]="steps.a" [b]="steps.b" [goal]="steps.goalNumber" />
       <ul class="details">
         @for (person of steps.people; track person.id) {
           <li>
@@ -100,6 +92,25 @@
           </li>
         }
       </ul>
+    </a>
+  } @else if (!failed()) {
+    <div class="skeleton"></div>
+  }
+
+  @if (trip(); as trip) {
+    <a class="card trip" routerLink="/today/trips">
+      <h2>{{ i18n.translate('trips.title') }}</h2>
+      @if (trip.next; as next) {
+        <p class="main">{{ next.name }}</p>
+        @if (next.when) {
+          <p class="details">{{ next.when }}</p>
+        }
+        <app-shared-bar [a]="next.progress.a" [b]="next.progress.b" [goal]="next.goalCents" />
+        <p class="details">{{ next.saved }}</p>
+      } @else {
+        <p class="main">{{ i18n.translate('today.noTrip') }}</p>
+        <p class="action">{{ i18n.translate('today.planTrip') }}</p>
+      }
     </a>
   } @else if (!failed()) {
     <div class="skeleton"></div>

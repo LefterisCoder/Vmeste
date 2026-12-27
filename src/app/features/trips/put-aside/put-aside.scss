@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+label {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.chip {
+  background: var(--color-selected);
+}
+
+.line {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 3.25rem;
+  padding: 0 0.75rem;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
+  font-size: 1.0625rem;
+
+  &::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+}

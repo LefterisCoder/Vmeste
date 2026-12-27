@@ -1,0 +1,99 @@
+<header class="page-header">
+  <a class="back" routerLink="/today/trips" [attr.aria-label]="i18n.translate('trips.back')">
+    <app-icon name="back" />
+  </a>
+  <h1 class="page-title">{{ trip()?.name ?? i18n.translate('trips.title') }}</h1>
+</header>
+
+<app-offline-notice />
+
+<div class="content">
+  @if (view(); as view) {
+    @if (trips.failed()) {
+      <app-load-error message="trips.stale" (retry)="trips.retry()" />
+    }
+    @if (view.when) {
+      <p class="when">{{ view.when }}</p>
+    }
+    <section class="summary">
+      <p>
+        <span class="total">{{ view.saved }}</span>
+        {{ i18n.translate('trips.ofGoal', { goal: view.goal }) }}
+      </p>
+      <app-shared-bar [a]="view.progress.a" [b]="view.progress.b" [goal]="trip()!.goalCents" />
+      <ul class="people">
+        @for (person of view.people; track person.id) {
+          <li>
+            <span class="dot person-mark" [attr.data-person]="person.id"></span>
+            <strong>{{ person.displayName }}</strong>
+            {{ person.amount }}
+          </li>
+        }
+      </ul>
+      <p role="status">
+        @if (view.progress.reached) {
+          <strong>{{ i18n.translate('trips.reached') }}</strong>
+        } @else {
+          {{ view.left }}
+        }
+      </p>
+      @if (view.perMonth) {
+        <p>{{ view.perMonth }}</p>
+      }
+    </section>
+
+    <app-put-aside [tripId]="tripId()" />
+
+    @if (view.savings.length > 0) {
+      <section aria-labelledby="trip-savings">
+        <h2 id="trip-savings">{{ i18n.translate('trips.history') }}</h2>
+        <p class="field-error" role="alert">
+          @if (removeFailed()) {
+            {{ saveFailedMessage() }}
+          }
+        </p>
+        <ul>
+          @for (saving of view.savings; track saving.id) {
+            <li class="removable" animate.leave="leaving">
+              <app-swipe-to-remove
+                [text]="i18n.translate('tasks.remove')"
+                [label]="
+                  i18n.translate('trips.removeSaving', {
+                    amount: saving.amount,
+                    name: saving.name,
+                  })
+                "
+                (removed)="remove(saving.id, saving.amount)"
+              >
+                <div class="row">
+                  <app-person-mark [people]="saving.person" />
+                  <span class="day">{{ saving.day }}</span>
+                  <span class="amount">{{ saving.amount }}</span>
+                </div>
+              </app-swipe-to-remove>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <button type="button" class="button edit" (click)="editing.set(trip()!)">
+      {{ i18n.translate('trips.edit') }}
+    </button>
+  } @else if (trips.value()) {
+    <p>{{ i18n.translate('trips.missing') }}</p>
+  } @else if (trips.failed()) {
+    <app-load-error message="trips.error" (retry)="trips.retry()" />
+  } @else {
+    <div role="status">
+      <span class="visually-hidden">{{ i18n.translate('trips.loading') }}</span>
+      <div class="skeleton"></div>
+    </div>
+  }
+</div>
+
+<app-undo-bar [message]="removal.message()" (undone)="removal.undo()" />
+
+@if (editing(); as trip) {
+  <app-trip-sheet [trip]="trip" (deleted)="leave()" (closed)="editing.set(null)" />
+}

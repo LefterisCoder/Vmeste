@@ -1,0 +1,30 @@
+<form [formRoot]="form">
+  <label for="put-aside">{{ i18n.translate('trips.putAside') }}</label>
+  <div class="chips">
+    @for (cents of quickAmounts; track cents) {
+      <button type="button" class="chip" (click)="fillIn(cents)">{{ i18n.euros(cents) }}</button>
+    }
+  </div>
+  <div class="line">
+    <input
+      id="put-aside"
+      type="text"
+      inputmode="decimal"
+      autocomplete="off"
+      placeholder="€"
+      aria-describedby="put-aside-error"
+      [attr.aria-invalid]="form.amount().touched() && form.amount().invalid()"
+      [formField]="form.amount"
+    />
+    <button type="submit" class="button button--primary" [disabled]="form().submitting()">
+      {{ i18n.translate('tasks.save') }}
+    </button>
+  </div>
+  <p id="put-aside-error" class="field-error" role="alert">
+    @if (form.amount().touched() && form.amount().invalid()) {
+      {{ i18n.translate('trips.amountInvalid') }}
+    } @else if (saveFailed()) {
+      {{ saveFailedMessage() }}
+    }
+  </p>
+</form>
