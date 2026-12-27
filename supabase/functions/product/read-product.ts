@@ -10,9 +10,15 @@ export interface Product {
 const MAX_NAME_LENGTH = 80;
 const MAX_PRICE_CENTS = 1_000_000_00;
 
-export function readProduct(html: string, link: URL): Product {
+/** `visited` has the link and where it led to. The page itself comes last. */
+export function readProduct(html: string, visited: readonly URL[]): Product {
+  const link = visited[visited.length - 1];
   const described = findProduct(readJsonLd(html));
   const meta = readMeta(html);
+  const price = meta.get('product:price:amount') ?? meta.get('og:price:amount');
+  if (!described && !price && !isAboutProduct(html, link)) {
+    return { name: nameFromLinks(visited), priceCents: null };
+  }
   const offer = described && readOffer(described['offers']);
   const title =
     meta.get('og:title') ?? meta.get('twitter:title') ?? /<title[^>]*>([^<]*)/i.exec(html)?.[1];
@@ -21,28 +27,42 @@ export function readProduct(html: string, link: URL): Product {
     name:
       cleanName(described?.['name']) ??
       cleanName(title && withoutShop(decodeEntities(title), meta.get('og:site_name'), link)) ??
-      nameFromLink(link),
+      nameFromLinks(visited),
     priceCents:
       offer ??
-      inEuros(
-        meta.get('product:price:amount') ?? meta.get('og:price:amount'),
-        meta.get('product:price:currency') ?? meta.get('og:price:currency'),
-      ) ??
+      inEuros(price, meta.get('product:price:currency') ?? meta.get('og:price:currency')) ??
       inEuros(meta.get('price'), meta.get('pricecurrency')),
   };
 }
 
+/** Some shops show their home page instead. It doesn't have the number that is in the link. */
+function isAboutProduct(html: string, { pathname }: URL): boolean {
+  const number = pathname.match(/\d{5,}/g)?.at(-1);
+  return pathname !== '/' && (!number || html.includes(number));
+}
+
 /** Many links end in the name of the product, which helps when a shop doesn't let us read it. */
-export function nameFromLink({ pathname }: URL): string | null {
+export function nameFromLinks(links: readonly URL[]): string | null {
+  return (
+    links
+      .map(nameFromLink)
+      .filter((name) => name !== null)
+      .at(-1) ?? null
+  );
+}
+
+function nameFromLink({ pathname }: URL): string | null {
   const words = safeDecode(pathname)
     .split('/')
     .map((part) =>
       part
         .replace(/\.\w{2,5}$/, '')
+        .replace(/-p-\d+$/, '')
         .split(/[-_+\s]+/)
         .filter((word) => /\p{L}/u.test(word) || /^\d{1,4}$/.test(word)),
     )
-    .filter((part) => part.filter((word) => /\p{L}{2}/u.test(word)).length >= 2)
+    // Words like "25q1bx32" belong to a code.
+    .filter((part) => part.filter((word) => /^\p{L}{2,}$/u.test(word)).length >= 2)
     .at(-1);
   const name = cleanName(words?.join(' '));
   return name && name[0].toUpperCase() + name.slice(1);

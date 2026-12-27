@@ -1,10 +1,12 @@
-import { nameFromLink, readProduct } from '../../supabase/functions/product/read-product';
+import { PageError } from '../../supabase/functions/product/load-page';
+import { loadThroughDatabase } from '../../supabase/functions/product/load-through-database';
+import { nameFromLinks, readProduct } from '../../supabase/functions/product/read-product';
 import { isPublicAddress, readLink } from '../../supabase/functions/product/safe-link';
 
 /** The parts of the Edge Function `product` that run anywhere. */
 describe('the product function', () => {
   const LINK = new URL('https://www.shop.gr/p/12345/red-desk-lamp.html');
-  const read = (html: string) => readProduct(html, LINK);
+  const read = (html: string) => readProduct(html, [LINK]);
   const jsonLd = (value: unknown) =>
     read(`<script type="application/ld+json">${JSON.stringify(value)}</script>`);
 
@@ -43,7 +45,7 @@ describe('the product function', () => {
         <meta property="product:price:currency" content="EUR">`),
     ).toEqual({ name: 'Φωτιστικό "Ήλιος"', priceCents: 35_90 });
     expect(
-      read(`<title>\n Lamp &#8211; red | Shop</title>
+      read(`<link rel="canonical" href="/p/12345/"><title>\n Lamp &#8211; red | Shop</title>
         <span itemprop="price" content="1.299,50">1.299,50 €</span>
         <meta itemprop="priceCurrency" content="EUR">`),
     ).toEqual({ name: 'Lamp – red', priceCents: 1299_50 });
@@ -69,7 +71,7 @@ describe('the product function', () => {
       name: 'Red desk lamp',
       priceCents: null,
     });
-    const name = (link: string) => nameFromLink(new URL(link));
+    const name = (link: string) => nameFromLinks([new URL(link)]);
     expect(name('https://shop.gr/s/3141/Philips-Airfryer-XL-2000W.html')).toBe(
       'Philips Airfryer XL 2000W',
     );
@@ -80,6 +82,54 @@ describe('the product function', () => {
     ).toBe('Φωτιστικό κόκκινο');
     expect(name('https://shop.gr/item/8812')).toBeNull();
     expect(name('https://shop.gr/')).toBeNull();
+  });
+
+  it('does not take the home page of a shop for the product', () => {
+    const home = '<title>The best shop</title><meta itemprop="price" content="5">';
+    const links = [
+      'https://sh.op/i0mm1cwztj5op',
+      'https://a1b2.example.com/25l4ri4o_25q1bx32?to=lamp',
+      'https://www.shop.com/en/brand/red-desk-lamp--2-pieces-p-936906924?seller=61',
+    ].map((link) => new URL(link));
+    const expected = { name: 'Red desk lamp 2 pieces', priceCents: null };
+    expect(readProduct(home, links)).toEqual(expected);
+    expect(readProduct(home, [...links, new URL('https://www.shop.com/')])).toEqual(expected);
+    expect(readProduct(home, links.slice(0, 2)).name).toBe('The best shop');
+    expect(readProduct(`${home}<b>936906924</b>`, links).name).toBe('The best shop');
+  });
+
+  describe('through the database', () => {
+    const load = (...answers: readonly unknown[]) => {
+      const call = vi.fn();
+      answers.forEach((answer) => call.mockResolvedValueOnce(answer));
+      call.mockResolvedValue(null);
+      const page = loadThroughDatabase(LINK, call);
+      // Handled below, but the clock moves first.
+      page.catch(() => undefined);
+      return { call, page };
+    };
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => vi.useRealTimers());
+
+    it('waits for the page', async () => {
+      const { call, page } = load(7, null, { status: 200, html: '<p>' });
+      await vi.runAllTimersAsync();
+      expect(await page).toEqual({ html: '<p>', visited: [LINK] });
+      expect(call.mock.calls).toEqual([
+        ['open_shop_page', { link: LINK.href }],
+        ['take_shop_page', { request: 7 }],
+        ['take_shop_page', { request: 7 }],
+      ]);
+    });
+
+    it('gives up on other shops, refusals and silence', async () => {
+      expect(await load(null).page).toBeNull();
+      const refused = load(7, { status: 403, html: '' }).page;
+      const silent = load(7).page;
+      await vi.runAllTimersAsync();
+      await expect(refused).rejects.toThrow(new PageError('the database got 403'));
+      await expect(silent).rejects.toThrow(new PageError('the database got no answer'));
+    });
   });
 
   it('keeps names short', () => {

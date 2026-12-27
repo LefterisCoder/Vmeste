@@ -1,8 +1,10 @@
 // Reads the name and the price of a product from the link of a shop:
 //   POST, signed in as one of the two people, { "link": "https://…" }
 // A web app cannot open the pages of other sites itself.
-import { loadPage } from './load-page.ts';
-import { nameFromLink, type Product, readProduct } from './read-product.ts';
+import { callDatabase } from '../_shared/database.ts';
+import { loadPage, type Page, PageError } from './load-page.ts';
+import { loadThroughDatabase } from './load-through-database.ts';
+import { nameFromLinks, type Product, readProduct } from './read-product.ts';
 import { readLink } from './safe-link.ts';
 
 /** Safe for any site, because a browser never adds the session of the app by itself. */
@@ -32,16 +34,23 @@ Deno.serve(async (request) => {
 });
 
 async function findProduct(link: URL): Promise<Product> {
+  const page =
+    (await attempt(link, () => loadPage(link, resolve))) ??
+    (await attempt(link, () => loadThroughDatabase(link, callDatabase)));
+  return page
+    ? readProduct(page.html, page.visited)
+    : { name: nameFromLinks([link]), priceCents: null };
+}
+
+async function attempt({ hostname }: URL, load: () => Promise<Page | null>): Promise<Page | null> {
   try {
-    const page = await loadPage(link, resolve);
-    if (page) {
-      return readProduct(page.html, page.url);
-    }
+    return await load();
   } catch (error) {
-    // Not the link: it may be a surprise.
-    console.warn('Could not read a page:', error instanceof Error ? error.name : 'unknown');
+    // Only the shop and the reason, because it may be a surprise. Other messages have the link.
+    const reason = error instanceof PageError ? error.message : (error as Error).name;
+    console.warn(`Could not read a page of ${hostname}:`, reason);
+    return null;
   }
-  return { name: nameFromLink(link), priceCents: null };
 }
 
 /** Asks the database as the caller. Its rules show profiles only to the two people. */

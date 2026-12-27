@@ -81,7 +81,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - `Reminders` turns them on for one phone. iPhones only allow that from the Home Screen.
 - Face ID is a passkey (`FaceId`). It shows only when the phone supports it and passkeys are on in the Supabase dashboard. Passkeys belong to one web address, so set the relying party to the final one and keep it.
 - Steps arrive through the Edge Function `supabase/functions/steps`, which only passes them to `record_steps()`. Keep the rules in that database function, where they are tested. `docs/steps-shortcut.md` explains the Shortcut.
-- The Edge Function `supabase/functions/product` reads the name and price behind a shop's link. It opens only public addresses (`safe-link.ts`). `src/testing/product-function.spec.ts` tests it.
+- The Edge Function `supabase/functions/product` reads the name and price behind a shop's link. It opens only public addresses (`safe-link.ts`). Skroutz answers only the database, so `open_shop_page()` opens its pages. The log says which shop could not be read and why, never which product. `src/testing/product-function.spec.ts` tests it.
 
 ## Without a signal
 

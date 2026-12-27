@@ -6,22 +6,26 @@ const TIMEOUT_MS = 9_000;
 
 export interface Page {
   readonly html: string;
-  /** Where the link led to. */
-  readonly url: URL;
+  /** The link and where it led to. The page itself comes last. */
+  readonly visited: readonly URL[];
 }
 
-/** Opens a page on the public web, or returns null when the shop doesn't let us. */
+/** Why a page could not be read. The message never says which page, only what went wrong. */
+export class PageError extends Error {}
+
+/** Opens a page on the public web. Throws a `PageError` when the shop doesn't let us. */
 export async function loadPage(
   link: URL,
   resolve: (hostname: string) => Promise<readonly string[]>,
-): Promise<Page | null> {
+): Promise<Page> {
   const signal = AbortSignal.timeout(TIMEOUT_MS);
-  let url = link;
+  const visited = [link];
   for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects++) {
+    const url = visited[redirects];
     // Checked again after every redirect, because any page can point inside.
     const addresses = await resolve(url.hostname);
     if (addresses.length === 0 || !addresses.every(isPublicAddress)) {
-      return null;
+      throw new PageError('no public address');
     }
     const response = await fetch(url, {
       redirect: 'manual',
@@ -37,19 +41,19 @@ export async function loadPage(
       await response.body?.cancel();
       const next = URL.canParse(location, url) && readLink(new URL(location, url).href);
       if (!next) {
-        return null;
+        throw new PageError('a redirect that is not an ordinary link');
       }
-      url = next;
+      visited.push(next);
       continue;
     }
     const type = response.headers.get('Content-Type') ?? '';
     if (!response.ok || !/html/i.test(type)) {
       await response.body?.cancel();
-      return null;
+      throw new PageError(`answered ${response.status} ${type.split(';')[0]}`);
     }
-    return { html: decode(await readStart(response), type), url };
+    return { html: decode(await readStart(response), type), visited };
   }
-  return null;
+  throw new PageError('too many redirects');
 }
 
 /** The start of a very long page is enough, because the description of a product comes early. */

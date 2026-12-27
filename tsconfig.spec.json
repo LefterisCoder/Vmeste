@@ -3,7 +3,9 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["vitest/globals"]
+    "types": ["vitest/globals"],
+    // The Edge Functions run in Deno, which wants the ending.
+    "rewriteRelativeImportExtensions": true
   },
   "include": ["src/**/*.d.ts", "src/**/*.spec.ts"]
 }
