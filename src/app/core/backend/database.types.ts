@@ -306,6 +306,37 @@ export type Database = {
           },
         ];
       };
+      tasks: {
+        Row: {
+          created_at: string;
+          day: string | null;
+          done: boolean;
+          id: string;
+          person: string;
+          remind_at: string | null;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day?: string | null;
+          done?: boolean;
+          id?: string;
+          person?: string;
+          remind_at?: string | null;
+          title: string;
+        };
+        Update: {
+          created_at?: string;
+          day?: string | null;
+          done?: boolean;
+          id?: string;
+          person?: string;
+          remind_at?: string | null;
+          title?: string;
+        };
+        Relationships: [];
+      };
       wishes: {
         Row: {
           bought: boolean;
@@ -405,6 +436,20 @@ export type Database = {
           time_zone: string;
         }[];
       };
+      claim_task_reminders: {
+        Args: { at?: string };
+        Returns: {
+          auth: string;
+          due: string;
+          endpoint: string;
+          language: string;
+          p256dh: string;
+          person: string;
+          task_id: string;
+          time_zone: string;
+          title: string;
+        }[];
+      };
       correct_steps: { Args: { day: string; steps: number }; Returns: undefined };
       create_steps_code: { Args: Record<PropertyKey, never>; Returns: string };
       is_matches_schedule: { Args: { secret: string }; Returns: boolean };
@@ -418,6 +463,10 @@ export type Database = {
       record_steps: { Args: { code: string; days: Json }; Returns: string };
       return_reminder: {
         Args: { days_before: number; endpoint: string; kickoff: string; match_id: string };
+        Returns: undefined;
+      };
+      return_task_reminder: {
+        Args: { due: string; endpoint: string; task_id: string };
         Returns: undefined;
       };
       save_matches: { Args: { feed: Json }; Returns: number };

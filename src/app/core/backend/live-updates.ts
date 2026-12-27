@@ -11,6 +11,7 @@ const LISTS = [
   'recipe_likes',
   'planned_meals',
   'dinner_votes',
+  'tasks',
 ] as const;
 
 export type LiveList = (typeof LISTS)[number];

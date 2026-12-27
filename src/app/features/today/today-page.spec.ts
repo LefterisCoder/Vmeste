@@ -13,12 +13,15 @@ import { STEPS_REPOSITORY } from '../steps/data/steps-repository';
 import { SAMPLE_SHOPPING_ITEMS } from '../supermarket/data/sample-shopping-items';
 import { ShoppingItem } from '../supermarket/data/shopping-item';
 import { SUPERMARKET_REPOSITORY } from '../supermarket/data/supermarket-repository';
+import { Task } from '../tasks/data/task';
+import { TASKS_REPOSITORY } from '../tasks/data/tasks-repository';
 import { TodayPage } from './today-page';
 
 describe('TodayPage', () => {
   const today = toLocalDate(new Date());
   let meals: readonly PlannedMeal[];
   let items: readonly ShoppingItem[];
+  let tasks: readonly Task[];
   let entries: readonly DailySteps[];
   let matches: readonly Match[];
   let loadItems: () => Promise<readonly ShoppingItem[]>;
@@ -41,6 +44,14 @@ describe('TodayPage', () => {
     corrected: null,
     updatedAt: new Date().toISOString(),
   });
+  const task = (title: string, day: LocalDate | null, done = false): Task => ({
+    id: title,
+    title,
+    person: 'both',
+    day,
+    remindAt: null,
+    done,
+  });
   const link = (page: PageDriver, path: string) =>
     page.element.querySelector<HTMLElement>(`a[href="${path}"]`);
 
@@ -48,6 +59,7 @@ describe('TodayPage', () => {
     localStorage.clear();
     meals = [{ date: today, recipeId: 'borscht', added: false }];
     items = SAMPLE_SHOPPING_ITEMS;
+    tasks = [];
     entries = [walked('a', 6000), walked('b', 4000)];
     matches = [];
     loadItems = async () => items;
@@ -61,6 +73,7 @@ describe('TodayPage', () => {
           provide: STEPS_REPOSITORY,
           useValue: { loadRange: async () => entries, savedRange: saved, onChange },
         },
+        { provide: TASKS_REPOSITORY, useValue: { load: async () => tasks, saved, onChange } },
         { provide: MATCHES_REPOSITORY, useValue: { load: async () => matches, saved } },
       ],
     });
@@ -96,6 +109,24 @@ describe('TodayPage', () => {
     expect(page.text).toContain('Nothing to buy');
     expect(page.text).toContain('0 of 20,000');
     expect(page.text).toContain('no steps yet');
+  });
+
+  it('counts the tasks for today, or all when there are none', async () => {
+    tasks = [task('Lamp', null), task('Plumber', addDays(today, -1)), task('Bins', today, true)];
+    const page = await open();
+    const card = () => link(page, '/today/tasks')?.textContent;
+    expect(card()).toContain('1 for today');
+    expect(card()).toContain('Plumber');
+    expect(card()).not.toContain('Lamp');
+  });
+
+  it.each([
+    [[], 'Nothing to do'],
+    [[task('Lamp', null), task('Bins', today, true)], '1 to do'],
+  ])('says what is open when nothing is for today', async (given, text) => {
+    tasks = given;
+    const page = await open();
+    expect(link(page, '/today/tasks')?.textContent).toContain(text);
   });
 
   it('keeps the bar within its width beyond the goal', async () => {

@@ -21,10 +21,13 @@ import { DailySteps, effectiveSteps } from '../steps/data/daily-steps';
 import { STEPS_REPOSITORY } from '../steps/data/steps-repository';
 import { ShoppingItem } from '../supermarket/data/shopping-item';
 import { SUPERMARKET_REPOSITORY } from '../supermarket/data/supermarket-repository';
+import { Task } from '../tasks/data/task';
+import { TASKS_REPOSITORY } from '../tasks/data/tasks-repository';
+import { groupTasks } from '../tasks/group-tasks';
 import { estimatePrices, totalPrice } from '../supermarket/estimate-prices';
 import { groupByAisle } from '../supermarket/group-by-aisle';
 
-/** How many things to buy are named. */
+/** How many tasks and things to buy are named. */
 const NAMED_ITEMS = 3;
 
 /** What matters today, from all the other screens. Each part opens its own screen. */
@@ -38,6 +41,7 @@ export class TodayPage {
   readonly #plan = inject(WEEK_PLAN_REPOSITORY);
   readonly #recipesRepository = inject(RECIPES_REPOSITORY);
   readonly #supermarket = inject(SUPERMARKET_REPOSITORY);
+  readonly #tasksRepository = inject(TASKS_REPOSITORY);
   readonly #stepsRepository = inject(STEPS_REPOSITORY);
   readonly #matchesRepository = inject(MATCHES_REPOSITORY);
   readonly #people = inject(People);
@@ -61,6 +65,12 @@ export class TodayPage {
     load: () => this.#supermarket.load(),
     saved: () => this.#supermarket.saved(),
     onChange: (listener) => this.#supermarket.onChange(listener),
+  });
+  readonly #tasks = liveResource<readonly Task[], 'list'>({
+    key: () => 'list',
+    load: () => this.#tasksRepository.load(),
+    saved: () => this.#tasksRepository.saved(),
+    onChange: (listener) => this.#tasksRepository.onChange(listener),
   });
   /** The whole week, because that is what the phone keeps for when there is no signal. */
   readonly #entries = liveResource<readonly DailySteps[], LocalDate>({
@@ -117,7 +127,6 @@ export class TodayPage {
     const toBuy = inOrder.filter(({ ticked }) => !ticked);
     const cents = totalPrice(estimatePrices(inOrder));
     const count = this.i18n.number(toBuy.length);
-    const more = toBuy.length - NAMED_ITEMS;
     return {
       isEmpty: toBuy.length === 0,
       summary:
@@ -127,11 +136,25 @@ export class TodayPage {
               count,
               price: this.i18n.euros(cents),
             }),
-      names: toBuy
-        .slice(0, NAMED_ITEMS)
-        .map(({ name }) => this.i18n.pick(name))
-        .join(', '),
-      more: more > 0 ? this.i18n.translate('today.more', { count: this.i18n.number(more) }) : null,
+      names: this.#firstNames(toBuy.map(({ name }) => this.i18n.pick(name))),
+    };
+  });
+
+  /** Counts what is for today. When that is nothing, everything that is open. */
+  protected readonly tasks = computed(() => {
+    const tasks = this.#tasks.value();
+    if (!tasks) {
+      return undefined;
+    }
+    const open = groupTasks(tasks, this.#today()).filter(({ id }) => id !== 'done');
+    const forToday = open.find(({ id }) => id === 'today')?.tasks ?? [];
+    const shown = forToday.length > 0 ? forToday : open.flatMap((group) => group.tasks);
+    return {
+      isEmpty: shown.length === 0,
+      summary: this.i18n.translate(forToday.length > 0 ? 'today.tasksToday' : 'today.tasksOpen', {
+        count: this.i18n.number(shown.length),
+      }),
+      names: this.#firstNames(shown.map(({ title }) => title)),
     };
   });
 
@@ -160,11 +183,20 @@ export class TodayPage {
     };
   });
 
-  readonly #loaded = [this.#meals, this.#recipes, this.#items, this.#entries];
+  readonly #loaded = [this.#meals, this.#recipes, this.#tasks, this.#items, this.#entries];
   /** Whether a part is missing, so not when only its last update failed. */
   protected readonly failed = computed(() =>
     this.#loaded.some((part) => part.failed() && part.value() === undefined),
   );
+
+  /** Such as "Milk, Bread, Rice and 2 more". */
+  #firstNames(names: readonly string[]): string {
+    const more = names.length - NAMED_ITEMS;
+    const first = names.slice(0, NAMED_ITEMS).join(', ');
+    return more > 0
+      ? `${first} ${this.i18n.translate('today.more', { count: this.i18n.number(more) })}`
+      : first;
+  }
 
   protected retry(): void {
     this.#loaded.filter((part) => part.failed()).forEach((part) => part.retry());

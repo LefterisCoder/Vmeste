@@ -13,7 +13,7 @@
 <div class="content">
   @if (failed()) {
     <app-load-error message="today.error" (retry)="retry()" />
-  } @else if (!dinner() || !shopping() || !steps()) {
+  } @else if (!dinner() || !tasks() || !shopping() || !steps()) {
     <p class="visually-hidden" role="status">{{ i18n.translate('today.loading') }}</p>
   }
 
@@ -46,6 +46,21 @@
     <div class="skeleton"></div>
   }
 
+  @if (tasks(); as tasks) {
+    <a class="card tasks" routerLink="/today/tasks">
+      <h2>{{ i18n.translate('tasks.title') }}</h2>
+      @if (tasks.isEmpty) {
+        <p class="main">{{ i18n.translate('today.noTasks') }}</p>
+        <p class="action">{{ i18n.translate('today.addTask') }}</p>
+      } @else {
+        <p class="main">{{ tasks.summary }}</p>
+        <p class="details">{{ tasks.names }}</p>
+      }
+    </a>
+  } @else if (!failed()) {
+    <div class="skeleton"></div>
+  }
+
   @if (shopping(); as shopping) {
     <a class="card shopping" routerLink="/supermarket">
       <h2>{{ i18n.translate('today.toBuy') }}</h2>
@@ -53,7 +68,7 @@
         <p class="main">{{ i18n.translate('today.nothingToBuy') }}</p>
       } @else {
         <p class="main">{{ shopping.summary }}</p>
-        <p class="details">{{ shopping.names }} {{ shopping.more }}</p>
+        <p class="details">{{ shopping.names }}</p>
       }
     </a>
   } @else if (!failed()) {

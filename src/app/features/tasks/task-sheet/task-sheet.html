@@ -1,0 +1,119 @@
+<dialog
+  appBottomSheet
+  [attr.aria-label]="heading()"
+  [focusSheet]="!!task()"
+  (closed)="closed.emit()"
+>
+  <form [formRoot]="form">
+    <div class="field">
+      <label for="task-title">{{ i18n.translate('tasks.what') }}</label>
+      <input
+        id="task-title"
+        type="text"
+        autocomplete="off"
+        enterkeyhint="done"
+        aria-describedby="task-title-error"
+        [attr.aria-invalid]="form.title().touched() && form.title().invalid()"
+        [formField]="form.title"
+      />
+      <p id="task-title-error" class="field-error" role="alert">
+        @if (form.title().touched() && form.title().invalid()) {
+          {{ i18n.translate('tasks.whatMissing') }}
+        }
+      </p>
+    </div>
+
+    <fieldset>
+      <legend>{{ i18n.translate('tasks.who') }}</legend>
+      <div class="chips">
+        @for (person of persons(); track person.id) {
+          <label class="chip">
+            <input
+              type="radio"
+              class="visually-hidden"
+              [value]="person.id"
+              [formField]="form.person"
+            />
+            {{ person.name }}
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{ i18n.translate('tasks.when') }}</legend>
+      <div class="chips">
+        @for (choice of choices(); track choice.id) {
+          <label class="chip">
+            <input
+              type="radio"
+              class="visually-hidden"
+              [value]="choice.id"
+              [formField]="form.choice"
+            />
+            {{ choice.name }}
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    @if (form.choice().value() === 'other') {
+      <div class="field">
+        <label for="task-day">{{ i18n.translate('tasks.day') }}</label>
+        <input
+          id="task-day"
+          type="date"
+          aria-describedby="task-day-error"
+          [attr.aria-invalid]="form.day().touched() && form.day().invalid()"
+          [formField]="form.day"
+        />
+        <p id="task-day-error" class="field-error" role="alert">
+          @if (form.day().touched() && form.day().invalid()) {
+            {{ i18n.translate('tasks.dayMissing') }}
+          }
+        </p>
+      </div>
+    }
+
+    @if (form.choice().value() !== 'none') {
+      <div class="field">
+        <label for="task-remind-at">
+          {{ i18n.translate('tasks.remindAt') }}
+          <span class="field-hint">({{ i18n.translate('wishlist.optional') }})</span>
+        </label>
+        <input
+          id="task-remind-at"
+          type="time"
+          aria-describedby="task-remind-at-error"
+          [attr.aria-invalid]="form.remindAt().touched() && form.remindAt().invalid()"
+          [formField]="form.remindAt"
+        />
+        <p id="task-remind-at-error" class="field-error" role="alert">
+          @if (form.remindAt().touched() && form.remindAt().invalid()) {
+            {{ i18n.translate('tasks.past') }}
+          }
+        </p>
+      </div>
+    }
+
+    <p class="field-error" role="alert">
+      @if (saveFailed()) {
+        {{ saveFailedMessage() }}
+      }
+    </p>
+
+    <div class="actions">
+      <button type="button" class="button" (click)="cancel()">
+        {{ i18n.translate('common.cancel') }}
+      </button>
+      <button type="submit" class="button button--primary" [disabled]="form().submitting()">
+        {{ i18n.translate(task() ? 'wishlist.saveChanges' : 'tasks.save') }}
+      </button>
+    </div>
+    @if (task()) {
+      <button type="button" class="button button--text remove" (click)="remove()">
+        {{ i18n.translate('tasks.remove') }}
+      </button>
+    }
+  </form>
+</dialog>

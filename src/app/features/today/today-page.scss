@@ -79,6 +79,10 @@ h2 {
   }
 }
 
+.tasks {
+  --card-color: var(--color-tasks);
+}
+
 .shopping {
   --card-color: var(--color-supermarket);
 }

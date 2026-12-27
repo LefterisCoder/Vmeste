@@ -8,7 +8,7 @@
 <app-offline-notice />
 
 <div class="content">
-  <app-reminders-setting />
+  <app-reminders-setting about="reminders.about" />
 
   @if (rows(); as matches) {
     @if (staleSince(); as date) {

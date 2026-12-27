@@ -1,14 +1,14 @@
-import { Component, computed, inject, resource, signal } from '@angular/core';
-import { I18n } from '../../../core/i18n/i18n';
-import type { TranslationKey } from '../../../core/i18n/translations/en';
-import { Reminders } from '../../../core/push/reminders';
+import { Component, computed, inject, input, resource, signal } from '@angular/core';
+import { I18n } from '../../core/i18n/i18n';
+import type { TranslationKey } from '../../core/i18n/translations/en';
+import { Reminders } from '../../core/push/reminders';
 
-/** Turns the reminders for matches on or off, for this phone only. */
+/** Turns all reminders on or off, for this phone only. */
 @Component({
   selector: 'app-reminders-setting',
   template: `
     <h2>{{ i18n.translate('reminders.title') }}</h2>
-    <p>{{ i18n.translate('reminders.about') }}</p>
+    <p>{{ i18n.translate(about()) }}</p>
     @switch (support) {
       @case ('needsInstall') {
         <p class="state">{{ i18n.translate('reminders.needsInstall') }}</p>
@@ -68,6 +68,8 @@ import { Reminders } from '../../../core/push/reminders';
 export class RemindersSetting {
   readonly #reminders = inject(Reminders);
   protected readonly i18n = inject(I18n);
+  /** When this page reminds. */
+  readonly about = input.required<TranslationKey>();
   protected readonly support = this.#reminders.support();
   protected readonly busy = signal(false);
   protected readonly error = signal<TranslationKey | null>(null);

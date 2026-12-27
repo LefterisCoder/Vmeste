@@ -10,7 +10,7 @@ import { OfflineNotice } from '../../../shared/offline-notice/offline-notice';
 import { Match } from '../data/match';
 import { MATCHES_REPOSITORY } from '../data/matches-repository';
 import { matchDay, matchHours } from '../match-hours';
-import { RemindersSetting } from '../reminders-setting/reminders-setting';
+import { RemindersSetting } from '../../../shared/reminders-setting/reminders-setting';
 
 /** The server checks every hour, so after this long something is wrong. */
 const STALE_AFTER_MS = 2 * 86_400_000;

@@ -1,0 +1,99 @@
+<header class="page-header">
+  <a class="back" routerLink="/today" [attr.aria-label]="i18n.translate('tasks.back')">
+    <app-icon name="back" />
+  </a>
+  <h1 class="page-title">{{ i18n.translate('tasks.title') }}</h1>
+  <button
+    #addButton
+    type="button"
+    class="icon-button"
+    [attr.aria-label]="i18n.translate('tasks.add')"
+    (click)="adding.set(true)"
+  >
+    <app-icon name="add" />
+  </button>
+</header>
+
+<app-offline-notice />
+<p class="save-error" role="alert">
+  @if (saveFailed()) {
+    {{ saveFailedMessage() }}
+  }
+</p>
+
+<div class="content">
+  @if (tasks.value()) {
+    @if (tasks.failed()) {
+      <app-load-error message="tasks.stale" (retry)="tasks.retry()" />
+    }
+    @for (group of groups(); track group.id) {
+      <section [attr.aria-labelledby]="'tasks-' + group.id">
+        <h2 [id]="'tasks-' + group.id">{{ group.name }}</h2>
+        <ul>
+          @for (row of group.tasks; track row.task.id) {
+            <li class="removable" animate.leave="leaving">
+              <app-swipe-to-remove
+                [text]="i18n.translate('tasks.remove')"
+                [label]="i18n.translate('tasks.removeTask', { task: row.task.title })"
+                (removed)="remove(row.task)"
+              >
+                <div class="row" [class.done]="row.task.done">
+                  <label class="tick">
+                    <input
+                      #checkbox
+                      type="checkbox"
+                      class="checkbox"
+                      [attr.aria-label]="i18n.translate('tasks.markDone', { task: row.task.title })"
+                      [checked]="row.task.done"
+                      (change)="tick(row.task.id, checkbox)"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    class="title"
+                    [attr.aria-label]="i18n.translate('tasks.edit', { task: row.task.title })"
+                    (click)="editing.set(row.task)"
+                  >
+                    {{ row.task.title }}
+                  </button>
+                  @if (row.when) {
+                    <span class="when" [class.late]="row.late">{{ row.when }}</span>
+                  }
+                  <app-person-mark [people]="row.people" />
+                </div>
+              </app-swipe-to-remove>
+            </li>
+          }
+        </ul>
+      </section>
+    } @empty {
+      <p class="empty">{{ i18n.translate('tasks.empty') }}</p>
+    }
+    @if (doneIds().length > 0) {
+      <button type="button" class="button remove" (click)="removeDone()">
+        {{ i18n.translate('tasks.removeDone') }}
+      </button>
+    }
+    @if (offersReminders()) {
+      <app-reminders-setting about="tasks.reminders" />
+    }
+  } @else if (tasks.failed()) {
+    <app-load-error message="tasks.error" (retry)="tasks.retry()" />
+  } @else {
+    <div role="status">
+      <span class="visually-hidden">{{ i18n.translate('tasks.loading') }}</span>
+      @for (row of [1, 2, 3, 4]; track row) {
+        <div class="skeleton"></div>
+      }
+    </div>
+  }
+</div>
+
+<app-undo-bar [message]="removal.message()" (undone)="removal.undo()" />
+
+@if (adding()) {
+  <app-task-sheet (closed)="adding.set(false)" />
+}
+@if (editing(); as task) {
+  <app-task-sheet [task]="task" (removed)="removeEdited(task)" (closed)="editing.set(null)" />
+}

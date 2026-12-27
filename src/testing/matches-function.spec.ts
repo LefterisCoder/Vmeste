@@ -6,7 +6,7 @@ import {
   fromBase64Url,
   pushRequest,
   toBase64Url,
-} from '../../supabase/functions/matches/web-push';
+} from '../../supabase/functions/_shared/web-push';
 
 /** The parts of the Edge Function `matches` that run anywhere. */
 describe('the matches function', () => {

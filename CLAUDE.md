@@ -46,6 +46,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - To add a recipe, add an entry to a file in `features/food/data/recipes` and its photo to `public/dishes/<id>.webp` (480×360) and `public/dishes/large/<id>.webp` (1170×878), and the photo's maker and licence to `features/photo-credits/photo-credits.ts`. Only CC0, public domain, CC BY and CC BY-SA photos. Every text is needed in all three languages, and amounts must survive rounding to quarters.
 - The bar with our logo (`core/shell/brand-bar.ts`) is above every signed-in screen and already leaves room for the notch, so those screens don't add `safe-area-inset-top` themselves.
 - "Today" is the first screen. It only shows what other features load, and each card opens its own screen. Settings opens from there.
+- The to-do list (`features/tasks`, at `/today/tasks`) keeps a day and a time without a time zone, so each phone reminds at that time where it is.
 - Every product needs a price in `features/supermarket/data/price-table.ts`: per kilo when it is sold loose, otherwise per pack. They are our own estimates; change `PRICES_CHECKED` when you go through them again.
 - The supermarket page suggests every recipe ingredient and `features/supermarket/data/everyday-products.ts`. A new aisle also needs a migration, applied before the app is deployed: the database refuses aisles it does not know.
 - "Tonight" keeps one vote per person, day and recipe in `dinner_votes`. A recipe that both want is a match, which can be put in the week plan.
@@ -71,6 +72,7 @@ Database, with Docker: `npx supabase start`, `npx supabase db reset`, `npx supab
 - After a schema change, generate `core/backend/database.types.ts` again.
 - `Account` decides whether the screens open. An account without a row in `profiles` has no access.
 - Arsenal's matches come from the Edge Function `supabase/functions/matches`, which pg_cron calls every hour. It reads football-data.org (`read-feed.ts`, with the secret `FOOTBALL_DATA_KEY`), whose free plan has no FA Cup or League Cup, and sends the reminders that `claim_reminders()` says are due. Keep those rules in the database function, where they are tested. It makes its own push keys the first time; replacing them turns reminders off on every phone. A new project needs its address in the vault as `project_url`.
+- Reminders of tasks go through the Edge Function `supabase/functions/task-reminders`. pg_cron looks every minute, but calls it only when `claim_task_reminders()` would have something. What both functions need is in `functions/_shared`.
 - `Reminders` turns them on for one phone. iPhones only allow that from the Home Screen.
 - Face ID is a passkey (`FaceId`). It shows only when the phone supports it and passkeys are on in the Supabase dashboard. Passkeys belong to one web address, so set the relying party to the final one and keep it.
 - Steps arrive through the Edge Function `supabase/functions/steps`, which only passes them to `record_steps()`. Keep the rules in that database function, where they are tested. `docs/steps-shortcut.md` explains the Shortcut.
