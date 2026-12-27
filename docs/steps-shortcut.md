@@ -31,6 +31,10 @@ Run it. Allow it to read steps and to send to that address, always. Add **Show C
 4. Open the link yourself first and check that your code is not in it. If it was, make a new code in Vmeste. The old one stops working at once.
 5. Put the link in `src/app/core/config/steps-shortcut.ts`.
 
+## Let it run by itself
+
+Everyone does this on their own iPhone: in **Automation**, add **App**, choose apps that are opened often and keep **Opened**. Then add the action **Run Shortcut** with `Vmeste steps`. Older versions of iOS ask for **Run Immediately** instead. There is no "every hour", and a locked iPhone does not share steps, so opening an app is the best moment.
+
 ## What the endpoint does
 
 `POST` with `Authorization: Bearer <code>`:

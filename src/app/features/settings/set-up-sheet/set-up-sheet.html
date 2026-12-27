@@ -45,14 +45,10 @@
     </li>
     <li>
       <h3>{{ i18n.translate('setUp.shortcutTitle') }}</h3>
-      @if (shortcutLink) {
-        <p>{{ i18n.translate('setUp.shortcutText') }}</p>
-        <a appHaptic class="button" [href]="shortcutLink" target="_blank" rel="noopener">
-          {{ i18n.translate('setUp.getShortcut') }}
-        </a>
-      } @else {
-        <p>{{ i18n.translate('setUp.shortcutMissing') }}</p>
-      }
+      <p>{{ i18n.translate('setUp.shortcutText') }}</p>
+      <a appHaptic class="button" [href]="shortcutLink" target="_blank" rel="noopener">
+        {{ i18n.translate('setUp.getShortcut') }}
+      </a>
     </li>
     <li>
       <h3>{{ i18n.translate('setUp.runTitle') }}</h3>

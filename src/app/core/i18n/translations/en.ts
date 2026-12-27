@@ -416,7 +416,6 @@ export const en = {
   'setUp.shortcutTitle': 'Add the Shortcut',
   'setUp.shortcutText': 'When it asks for your code, paste it.',
   'setUp.getShortcut': 'Get the Shortcut',
-  'setUp.shortcutMissing': 'The Shortcut has no link yet. It will be here once it’s shared.',
   'setUp.runTitle': 'Run it once',
   'setUp.runText':
     'Open Shortcuts and tap “Vmeste steps”. Allow it to read your steps and to send them, always. Then come back here.',
@@ -424,7 +423,7 @@ export const en = {
   'setUp.works': 'It works. Your steps have arrived.',
   'setUp.automationTitle': 'Make it run by itself',
   'setUp.automationText':
-    'In Shortcuts, open Automation and add a new one. Choose an app that you open every day, set it to run immediately when the app opens, and pick “Vmeste steps”.',
+    'In Shortcuts, open Automation and add a new one of the kind App. Choose a few apps that you open often, for when they are opened. Then add the action Run Shortcut and pick “Vmeste steps”. If it offers to run immediately, choose that.',
   'setUp.automationWhy':
     'The iPhone may not share steps while it’s locked, so a fixed time is less reliable. If a day is missed, the next run sends it.',
 } as const;
