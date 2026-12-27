@@ -218,6 +218,9 @@ export const ru: Translations = {
   'cook.pause': 'Пауза',
   'cook.again': 'Заново',
   'cook.timeUp': 'Время вышло',
+  'alarm.step': 'Шаг {{ step }}',
+  'alarm.stop': 'Выключить',
+  'alarm.showStep': 'Показать шаг',
   'cook.previous': 'Назад',
   'cook.next': 'Дальше',
   'cook.finish': 'Готово',
@@ -392,7 +395,8 @@ export const ru: Translations = {
   'settings.notConnected': 'Ещё не подключено',
   'settings.statusLoading': 'Проверяем оба iPhone',
   'settings.statusError': 'Не удалось проверить iPhone.',
-  'settings.reminders': 'Дела в своё время, матчи «Арсенала» и новое в списке покупок и желаниях.',
+  'settings.reminders':
+    'Дела в своё время, таймеры готовки, матчи «Арсенала» и новое в списке покупок и желаниях.',
   'settings.shoppingAlerts': 'Новое в списке покупок',
   'settings.shoppingAlertsNote':
     'Одно сообщение обо всём сразу, примерно через минуту. От: {{ name }}.',

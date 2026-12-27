@@ -1,4 +1,5 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import type { LocalizedText } from '../../../core/i18n/language';
 import { I18n } from '../../../core/i18n/i18n';
 import { RecipeSessions } from '../session/recipe-sessions';
 import { formatClock, isRunning, timeLeft, toggleTimer } from '../session/timer-state';
@@ -26,6 +27,8 @@ export class StepTimer {
   protected readonly i18n = inject(I18n);
 
   readonly recipeId = input.required<string>();
+  /** The name of the recipe, which the alarm shows. */
+  readonly dish = input.required<LocalizedText>();
   /** Which step, counted from 0. */
   readonly step = input.required<number>();
   readonly minutes = input.required<number>();
@@ -62,6 +65,7 @@ export class StepTimer {
     const timer = toggleTimer(this.#timer(), this.#duration(), now);
     this.#now.set(now);
     this.#sessions.update(this.recipeId(), {
+      dish: this.dish(),
       step: this.step(),
       timers: { ...this.#session().timers, [this.step()]: timer },
     });

@@ -1,0 +1,92 @@
+/* The whole screen, so that it is seen from the other side of the kitchen. */
+dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: calc(var(--space-page) + env(safe-area-inset-top)) var(--space-page)
+    calc(var(--space-page) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border: 0;
+  background: var(--color-accent);
+  color: var(--color-surface);
+  text-align: center;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &::backdrop {
+    background: var(--color-accent);
+  }
+}
+
+h2 {
+  flex-shrink: 0;
+  margin-top: auto;
+  font-size: 3.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+/* Scrolls by itself, so that the buttons stay in sight. */
+ul {
+  min-height: 3rem;
+  overflow-y: auto;
+  width: 100%;
+  margin: 1.5rem 0 auto;
+  padding: 0;
+  font-size: 1.125rem;
+  list-style: none;
+}
+
+li {
+  padding: 0.5rem 0;
+}
+
+strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.button {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 24rem;
+  margin-top: 0.75rem;
+  border-color: var(--color-surface);
+  background: none;
+  color: var(--color-surface);
+
+  &:focus-visible {
+    outline-color: var(--color-surface);
+  }
+}
+
+.button--strong {
+  min-height: 4.5rem;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-size: 1.375rem;
+}
+
+/* Landscape */
+@media (max-height: 480px) {
+  h2 {
+    font-size: 2.25rem;
+  }
+
+  ul {
+    margin-top: 0.5rem;
+  }
+
+  .button--strong {
+    min-height: 3.25rem;
+  }
+}

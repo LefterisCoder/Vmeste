@@ -1,10 +1,13 @@
 import { Service, signal } from '@angular/core';
+import type { LocalizedText } from '../../../core/i18n/language';
 import type { Ingredient } from '../data/recipe';
 import { TimerState } from './timer-state';
 
 /** What this phone remembers while someone prepares or cooks a recipe. */
 export interface RecipeSession {
   readonly servings: number;
+  /** The name of the recipe, for the alarm. Known once a timer was started. */
+  readonly dish?: LocalizedText;
   /** Ids of the ingredients that are at home. Null until something is ticked. */
   readonly have: readonly string[] | null;
   /** The cooking step, counted from 0. Null when nobody is cooking. */
@@ -38,6 +41,7 @@ const NEW_SESSION: RecipeSession = {
 @Service()
 export class RecipeSessions {
   readonly #sessions = signal(readSaved());
+  readonly all = this.#sessions.asReadonly();
 
   get(recipeId: string): RecipeSession {
     return this.#sessions()[recipeId] ?? NEW_SESSION;
@@ -92,6 +96,7 @@ function isSession(value: unknown): value is RecipeSession {
     (value['step'] === null || typeof value['step'] === 'number') &&
     (value['have'] === null ||
       (Array.isArray(value['have']) && value['have'].every((id) => typeof id === 'string'))) &&
+    (value['dish'] === undefined || isRecord(value['dish'])) &&
     isRecord(value['timers']) &&
     Object.values(value['timers']).every(isTimer)
   );

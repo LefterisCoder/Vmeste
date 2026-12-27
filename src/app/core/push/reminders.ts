@@ -11,6 +11,16 @@ export type TurnOnResult = 'on' | 'denied' | 'failed';
 export type AlertList = 'shopping' | 'wishlist';
 export type ListAlerts = Readonly<Record<AlertList, boolean>>;
 
+/** A cooking timer that runs on this phone. */
+export interface TimerNotice {
+  readonly recipeId: string;
+  /** The name of the recipe in the language of this phone. */
+  readonly dish: string;
+  /** Counted from 0. */
+  readonly step: number;
+  readonly endsAt: number;
+}
+
 const TIMEOUT_MS = 2000;
 
 /** Whether this phone gets reminders. The server writes and sends them. */
@@ -76,6 +86,26 @@ export class Reminders {
     if (data.length === 0) {
       throw new Error('The server does not know this phone');
     }
+  }
+
+  /** Replaces the timers that this phone gets a message about. Throws when it did not work. */
+  async setTimers(timers: readonly TimerNotice[]): Promise<void> {
+    if (!this.#backend.enabled || !(await this.isOn())) {
+      return;
+    }
+    const subscription = await this.#subscription();
+    await this.#backend.client
+      .rpc('set_cooking_timers', {
+        endpoint: subscription?.endpoint ?? '',
+        timers: timers.map(({ recipeId, dish, step, endsAt }) => ({
+          recipe_id: recipeId,
+          dish,
+          step,
+          // The clock of the phone can be wrong, so the server does not get a time.
+          seconds: Math.max(0, (endsAt - Date.now()) / 1000),
+        })),
+      })
+      .throwOnError();
   }
 
   /** Call it straight from a tap. */

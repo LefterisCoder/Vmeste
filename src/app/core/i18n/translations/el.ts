@@ -220,6 +220,9 @@ export const el: Translations = {
   'cook.pause': 'Παύση',
   'cook.again': 'Ξανά',
   'cook.timeUp': 'Τέλος χρόνου',
+  'alarm.step': 'Βήμα {{ step }}',
+  'alarm.stop': 'Τέλος ήχου',
+  'alarm.showStep': 'Δείξε το βήμα',
   'cook.previous': 'Πίσω',
   'cook.next': 'Επόμενο βήμα',
   'cook.finish': 'Τέλος',
@@ -399,7 +402,7 @@ export const el: Translations = {
   'settings.statusLoading': 'Ελέγχουμε τα δύο iPhone',
   'settings.statusError': 'Δεν μπορέσαμε να ελέγξουμε τα iPhone.',
   'settings.reminders':
-    'Δουλειές στην ώρα τους, αγώνες της Άρσεναλ και τα νέα στη λίστα για ψώνια και στις επιθυμίες.',
+    'Δουλειές στην ώρα τους, χρονόμετρα μαγειρικής, αγώνες της Άρσεναλ και τα νέα στη λίστα για ψώνια και στις επιθυμίες.',
   'settings.shoppingAlerts': 'Νέα προϊόντα στη λίστα για ψώνια',
   'settings.shoppingAlertsNote':
     'Ένα μήνυμα για όλα μαζί, περίπου ένα λεπτό μετά. Από: {{ name }}.',

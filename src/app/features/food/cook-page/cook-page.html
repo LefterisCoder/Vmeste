@@ -42,6 +42,7 @@
                 <app-step-timer
                   class="compact"
                   [recipeId]="recipeId()"
+                  [dish]="recipe.name"
                   [step]="$index"
                   [minutes]="minutes"
                 />
@@ -74,7 +75,12 @@
 
       <div class="bottom">
         @if (step.minutes; as minutes) {
-          <app-step-timer [recipeId]="recipeId()" [step]="index()" [minutes]="minutes" />
+          <app-step-timer
+            [recipeId]="recipeId()"
+            [dish]="recipe.name"
+            [step]="index()"
+            [minutes]="minutes"
+          />
         }
         <div class="actions">
           <button

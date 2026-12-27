@@ -544,6 +544,7 @@ export type Database = {
         Returns: undefined;
       };
       save_matches: { Args: { feed: Json }; Returns: number };
+      set_cooking_timers: { Args: { endpoint: string; timers: Json }; Returns: undefined };
     };
     Enums: {
       [_ in never]: never;

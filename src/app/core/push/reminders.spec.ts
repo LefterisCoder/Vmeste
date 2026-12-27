@@ -72,6 +72,25 @@ describe('Reminders', () => {
     expect(push.requestSubscription).not.toHaveBeenCalled();
   });
 
+  it('tells the server how long a timer still takes', async () => {
+    vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
+    const timer = { recipeId: 'moussaka', dish: 'Moussaka', step: 3, endsAt: 1_090_000 };
+    const known = await setup({ subscribed: true, saved: true });
+    await known.reminders.setTimers([timer]);
+    expect(known.requests.at(-1)).toMatchObject({
+      path: 'rpc/set_cooking_timers',
+      body: {
+        endpoint: ENDPOINT,
+        timers: [{ recipe_id: 'moussaka', dish: 'Moussaka', step: 3, seconds: 90 }],
+      },
+    });
+    vi.restoreAllMocks();
+    TestBed.resetTestingModule();
+    const unknown = await setup({ subscribed: true });
+    await unknown.reminders.setTimers([timer]);
+    expect(unknown.requests.some(({ path }) => path.includes('rpc'))).toBe(false);
+  });
+
   it('is on only when the server knows the phone', async () => {
     expect(await (await setup({ subscribed: true, saved: true })).reminders.isOn()).toBe(true);
     TestBed.resetTestingModule();

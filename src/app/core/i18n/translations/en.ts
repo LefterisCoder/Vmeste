@@ -216,6 +216,9 @@ export const en = {
   'cook.pause': 'Pause',
   'cook.again': 'Start again',
   'cook.timeUp': 'Time’s up',
+  'alarm.step': 'Step {{ step }}',
+  'alarm.stop': 'Stop',
+  'alarm.showStep': 'Show the step',
   'cook.previous': 'Back',
   'cook.next': 'Next step',
   'cook.finish': 'Finish',
@@ -391,7 +394,7 @@ export const en = {
   'settings.statusLoading': 'Checking both iPhones',
   'settings.statusError': 'We couldn’t check the iPhones.',
   'settings.reminders':
-    'To-dos at their time, Arsenal matches and what is new on the shopping list and the wishlist.',
+    'To-dos at their time, cooking timers, Arsenal matches and what is new on the shopping list and the wishlist.',
   'settings.shoppingAlerts': 'New items on the shopping list',
   'settings.shoppingAlertsNote':
     'One message for everything {{ name }} adds, about a minute later.',
