@@ -1,6 +1,7 @@
 import {
   notificationFor,
   type TaskReminder,
+  topicFor,
 } from '../../supabase/functions/task-reminders/task-text';
 
 /** The part of the Edge Function `task-reminders` that runs anywhere. */
@@ -28,5 +29,16 @@ describe('the task-reminders function', () => {
       notificationFor({ ...reminder, ...changes }).notification.body;
     expect(bodyOf({ language: 'el', person: 'a' })).toBe('18:00 · Για σένα');
     expect(bodyOf({ language: 'ru', time_zone: 'Europe/London' })).toBe('16:00 · Для вас двоих');
+  });
+
+  it('gives every reminder a label of its own', () => {
+    const topics = [
+      topicFor(reminder),
+      topicFor({ ...reminder, due: '2026-12-28T16:00:00+00:00' }),
+      topicFor({ ...reminder, task_id: '6c5b2f3e-0000-4000-8000-000000000001' }),
+    ];
+    expect(new Set(topics).size).toBe(3);
+    topics.forEach((topic) => expect(topic).toMatch(/^[\w-]{1,32}$/));
+    expect(notificationFor(reminder).notification.tag).toBe(topics[0]);
   });
 });

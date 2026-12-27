@@ -21,15 +21,15 @@ const FOR_WHOM: Readonly<Record<Language, { readonly you: string; readonly both:
   ru: { you: 'Для тебя', both: 'Для вас двоих' },
 };
 
+/** Different for every reminder, also when the same task gets another time. */
+export function topicFor({ task_id, due }: TaskReminder): string {
+  const minute = Math.floor(Date.parse(due) / 60_000).toString(36);
+  return `${minute}-${task_id.replaceAll('-', '')}`.slice(0, 32);
+}
+
 /** The message in the shape that the service worker of Angular shows. */
-export function notificationFor({
-  language,
-  task_id,
-  title,
-  person,
-  due,
-  time_zone,
-}: TaskReminder) {
+export function notificationFor(reminder: TaskReminder) {
+  const { language, title, person, due, time_zone } = reminder;
   const time = new Intl.DateTimeFormat(LOCALES[language], {
     hour: '2-digit',
     minute: '2-digit',
@@ -42,8 +42,7 @@ export function notificationFor({
       body: `${time} · ${FOR_WHOM[language][person === 'both' ? 'both' : 'you']}`,
       icon: '/icons/icon-192.png',
       lang: language,
-      tag: `task-${task_id}`,
-      renotify: true,
+      tag: topicFor(reminder),
       data: {
         onActionClick: {
           default: { operation: 'navigateLastFocusedOrOpen', url: '/today/tasks' },

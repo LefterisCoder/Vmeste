@@ -1,5 +1,9 @@
 import { readFeed } from '../../supabase/functions/matches/read-feed';
-import { notificationFor, type Reminder } from '../../supabase/functions/matches/reminder-text';
+import {
+  notificationFor,
+  type Reminder,
+  topicFor,
+} from '../../supabase/functions/matches/reminder-text';
 import {
   createPushKeys,
   encrypt,
@@ -89,6 +93,22 @@ describe('the matches function', () => {
     expect(textOf({ moved: true, time_known: false })).toContain(
       'New time: Arsenal play in 2 days | Sunday 27 December, time not known yet',
     );
+  });
+
+  it('gives every reminder a label of its own', () => {
+    const changes = [
+      {},
+      { days_before: 1 },
+      { days_before: 0 },
+      { kickoff: '2026-12-28T20:00:00+00:00' },
+      { match_id: '560712' },
+    ] as const;
+    const topics = changes.map((change) => topicFor({ ...reminder, days_before: 2, ...change }));
+    expect(new Set(topics).size).toBe(changes.length);
+    for (const topic of [...topics, topicFor({ ...reminder, match_id: 'x'.repeat(40) })]) {
+      expect(topic).toMatch(/^[\w-]{1,32}$/);
+    }
+    expect(notificationFor(reminder)).toMatchObject({ notification: { tag: topicFor(reminder) } });
   });
 
   it('encrypts like the example in the standard (RFC 8291)', async () => {

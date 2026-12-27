@@ -2,7 +2,7 @@
 // The rules are in `claim_task_reminders`, where they are tested.
 import { callDatabase, isSchedule } from '../_shared/database.ts';
 import { sendAll } from '../_shared/send-push.ts';
-import { notificationFor, type TaskReminder } from './task-text.ts';
+import { notificationFor, type TaskReminder, topicFor } from './task-text.ts';
 
 /** Later than this, a reminder is more confusing than useful. */
 const LONGEST_WAIT_SECONDS = 3 * 60 * 60;
@@ -18,7 +18,7 @@ Deno.serve(async (request) => {
         phone: reminder,
         notification: notificationFor(reminder),
         seconds: LONGEST_WAIT_SECONDS,
-        topic: reminder.task_id.replaceAll('-', ''),
+        topic: topicFor(reminder),
         giveBack: () =>
           callDatabase('return_task_reminder', {
             task_id: reminder.task_id,

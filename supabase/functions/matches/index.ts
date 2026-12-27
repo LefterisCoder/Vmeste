@@ -5,7 +5,7 @@
 import { callDatabase, isSchedule } from '../_shared/database.ts';
 import { pushKeys, sendAll } from '../_shared/send-push.ts';
 import { FEED, readFeed } from './read-feed.ts';
-import { notificationFor, type Reminder } from './reminder-text.ts';
+import { notificationFor, type Reminder, topicFor } from './reminder-text.ts';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -71,7 +71,7 @@ async function sendReminders(): Promise<{ sent: number; failed: number }> {
         phone: reminder,
         notification: notificationFor(reminder),
         seconds: Math.max(0, Math.min(untilKickoff, LONGEST_WAIT_SECONDS)),
-        topic: `match-${match_id}`.slice(0, 32),
+        topic: topicFor(reminder),
         giveBack: () =>
           callDatabase('return_reminder', { match_id, endpoint, days_before, kickoff }),
       };

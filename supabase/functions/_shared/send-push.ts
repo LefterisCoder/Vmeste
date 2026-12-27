@@ -11,7 +11,10 @@ export interface Push {
   readonly notification: object;
   /** How long the push service keeps trying when the phone is off. */
   readonly seconds: number;
-  /** At most 32 characters. */
+  /**
+   * At most 32 letters, digits, - and _. Never the same twice, and nor is the `tag`: an iPhone does
+   * not announce a message that it takes for an update of an earlier one.
+   */
   readonly topic: string;
   /** Called when it was not sent but can be tried again. */
   readonly giveBack: () => Promise<unknown>;

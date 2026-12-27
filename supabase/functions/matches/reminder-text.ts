@@ -50,6 +50,12 @@ const TEXTS: Readonly<
   },
 };
 
+/** Different for every reminder, also when a match moves. */
+export function topicFor({ match_id, days_before, kickoff }: Reminder): string {
+  const minute = Math.floor(Date.parse(kickoff) / 60_000).toString(36);
+  return `match-${days_before}-${minute}-${match_id}`.slice(0, 32);
+}
+
 /** The message in the shape that the service worker of Angular shows. */
 export function notificationFor(reminder: Reminder): object {
   const texts = TEXTS[reminder.language];
@@ -61,9 +67,7 @@ export function notificationFor(reminder: Reminder): object {
       body: `${hours(reminder, texts.timeUnknown)}\n${teams}, ${reminder.competition}`,
       icon: '/icons/icon-192.png',
       lang: reminder.language,
-      // The next reminder for a match takes the place of the last one.
-      tag: `match-${reminder.match_id}`,
-      renotify: true,
+      tag: topicFor(reminder),
       data: {
         onActionClick: {
           default: { operation: 'navigateLastFocusedOrOpen', url: '/matches' },
