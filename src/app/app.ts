@@ -13,6 +13,7 @@ import { FaceId } from './core/account/face-id';
 import { FaceIdOffer } from './core/account/face-id-offer';
 import { SignInPage } from './core/account/sign-in-page';
 import { I18n } from './core/i18n/i18n';
+import { BrandBar } from './core/shell/brand-bar';
 import { AppUpdates } from './core/pwa/app-updates';
 import { Reminders } from './core/push/reminders';
 import { Splash } from './core/pwa/splash';
@@ -22,10 +23,11 @@ import { LoadError } from './shared/load-error/load-error';
 /** Opens the screens only for a signed-in person. The address stays, so links survive signing in. */
 @Component({
   selector: 'app-root',
-  imports: [FaceIdOffer, LoadError, RouterOutlet, SignInPage, UpdateNotice],
+  imports: [BrandBar, FaceIdOffer, LoadError, RouterOutlet, SignInPage, UpdateNotice],
   template: `
     @switch (account.status()) {
       @case ('signedIn') {
+        <app-brand-bar />
         <router-outlet />
         @if (faceId.offered()) {
           @defer (on immediate) {

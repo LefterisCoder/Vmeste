@@ -220,7 +220,7 @@ app-load-error {
 /* Short phones: a new match should be in view without scrolling. */
 @media (max-height: 700px) {
   .card {
-    min-height: 17rem;
+    min-height: 14.5rem;
     padding: 0.75rem 1rem;
 
     app-picture {
@@ -229,6 +229,6 @@ app-load-error {
   }
 
   .skeleton {
-    height: 17rem;
+    height: 14.5rem;
   }
 }
