@@ -16,7 +16,7 @@ import { FaceIdSetting } from './face-id-setting/face-id-setting';
 import { STEPS_CONNECTION_REPOSITORY, StepsConnection } from './data/steps-connection';
 import { lastSent } from './last-sent';
 import { SetUpSheet } from './set-up-sheet/set-up-sheet';
-import { ShoppingAlertsSetting } from './shopping-alerts-setting/shopping-alerts-setting';
+import { ListAlertsSetting } from './list-alerts-setting/list-alerts-setting';
 import { Haptic } from '../../shared/haptics/haptic';
 
 @Component({
@@ -31,7 +31,7 @@ import { Haptic } from '../../shared/haptics/haptic';
     RouterLink,
     SetUpSheet,
     RemindersSetting,
-    ShoppingAlertsSetting,
+    ListAlertsSetting,
   ],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.scss',

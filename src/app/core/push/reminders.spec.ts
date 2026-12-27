@@ -25,7 +25,10 @@ describe('Reminders', () => {
         return { body: { publicKey: 'server-key' } };
       }
       return {
-        body: method !== 'POST' && options.saved ? [{ endpoint: ENDPOINT, shopping: true }] : [],
+        body:
+          method !== 'POST' && options.saved
+            ? [{ endpoint: ENDPOINT, shopping: true, wishlist: false }]
+            : [],
       };
     });
     const subscription = new BehaviorSubject(options.subscribed ? SUBSCRIPTION : null);
@@ -94,14 +97,14 @@ describe('Reminders', () => {
     expect(off.requests).toEqual([]);
   });
 
-  it('turns the news about the shopping list off by itself', async () => {
+  it('turns the news about one list off by itself', async () => {
     const { reminders, requests } = await setup({ subscribed: true, saved: true });
-    expect(await reminders.hearsShopping()).toBe(true);
-    await reminders.hearShopping(false);
+    expect(await reminders.alerts()).toMatchObject({ shopping: true, wishlist: false });
+    await reminders.setAlerts({ shopping: false });
     expect(requests.at(-1)).toMatchObject({ method: 'PATCH', body: { shopping: false } });
     TestBed.resetTestingModule();
     const unknown = await setup({ subscribed: true });
-    await expect(unknown.reminders.hearShopping(true)).rejects.toThrow();
+    await expect(unknown.reminders.setAlerts({ wishlist: true })).rejects.toThrow();
   });
 
   it('does not wait forever for a service worker that never starts', async () => {

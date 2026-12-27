@@ -399,10 +399,12 @@ export const el: Translations = {
   'settings.statusLoading': 'Ελέγχουμε τα δύο iPhone',
   'settings.statusError': 'Δεν μπορέσαμε να ελέγξουμε τα iPhone.',
   'settings.reminders':
-    'Δουλειές στην ώρα τους, αγώνες της Άρσεναλ και νέα προϊόντα στη λίστα για ψώνια.',
+    'Δουλειές στην ώρα τους, αγώνες της Άρσεναλ και τα νέα στη λίστα για ψώνια και στις επιθυμίες.',
   'settings.shoppingAlerts': 'Νέα προϊόντα στη λίστα για ψώνια',
   'settings.shoppingAlertsNote':
     'Ένα μήνυμα για όλα μαζί, περίπου ένα λεπτό μετά. Από: {{ name }}.',
+  'settings.wishlistAlerts': 'Νέες επιθυμίες',
+  'settings.wishlistAlertsNote': 'Το ίδιο για τις επιθυμίες. Οι εκπλήξεις μένουν μυστικές.',
   'settings.setUp': 'Ρύθμιση σε αυτό το iPhone',
 
   'setUp.intro':

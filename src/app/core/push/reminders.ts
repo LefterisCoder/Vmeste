@@ -8,6 +8,8 @@ import { Installation } from '../pwa/installation';
 
 export type RemindersSupport = 'ready' | 'needsInstall' | 'unsupported';
 export type TurnOnResult = 'on' | 'denied' | 'failed';
+export type AlertList = 'shopping' | 'wishlist';
+export type ListAlerts = Readonly<Record<AlertList, boolean>>;
 
 const TIMEOUT_MS = 2000;
 
@@ -51,26 +53,23 @@ export class Reminders {
     return data.length > 0;
   }
 
-  /** Whether this phone also hears about new items on the shopping list. Throws like `isOn()`. */
-  async hearsShopping(): Promise<boolean> {
+  /** For each list, whether this phone hears what the other person adds. Throws like `isOn()`. */
+  async alerts(): Promise<ListAlerts> {
     const subscription = await this.#subscription();
-    if (!subscription) {
-      return false;
-    }
     const { data } = await this.#backend.client
       .from('push_subscriptions')
-      .select('shopping')
-      .eq('endpoint', subscription.endpoint)
+      .select('shopping, wishlist')
+      .eq('endpoint', subscription?.endpoint ?? '')
       .throwOnError();
-    return data[0]?.shopping ?? false;
+    return data[0] ?? { shopping: false, wishlist: false };
   }
 
   /** Throws when it did not work. */
-  async hearShopping(shopping: boolean): Promise<void> {
+  async setAlerts(change: Partial<ListAlerts>): Promise<void> {
     const subscription = await this.#subscription();
     const { data } = await this.#backend.client
       .from('push_subscriptions')
-      .update({ shopping })
+      .update(change)
       .eq('endpoint', subscription?.endpoint ?? '')
       .select('endpoint')
       .throwOnError();

@@ -390,10 +390,13 @@ export const en = {
   'settings.notConnected': 'Not connected yet',
   'settings.statusLoading': 'Checking both iPhones',
   'settings.statusError': 'We couldn’t check the iPhones.',
-  'settings.reminders': 'To-dos at their time, Arsenal matches and new items on the shopping list.',
+  'settings.reminders':
+    'To-dos at their time, Arsenal matches and what is new on the shopping list and the wishlist.',
   'settings.shoppingAlerts': 'New items on the shopping list',
   'settings.shoppingAlertsNote':
     'One message for everything {{ name }} adds, about a minute later.',
+  'settings.wishlistAlerts': 'New wishes',
+  'settings.wishlistAlertsNote': 'The same for wishes. Surprises stay secret.',
   'settings.setUp': 'Set up on this iPhone',
 
   'setUp.intro':

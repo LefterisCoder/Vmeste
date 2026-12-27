@@ -183,6 +183,7 @@ export type Database = {
           person: string;
           shopping: boolean;
           time_zone: string;
+          wishlist: boolean;
         };
         ComputedFields: never;
         Insert: {
@@ -193,6 +194,7 @@ export type Database = {
           person?: string;
           shopping?: boolean;
           time_zone: string;
+          wishlist?: boolean;
         };
         Update: {
           auth?: string;
@@ -202,6 +204,7 @@ export type Database = {
           person?: string;
           shopping?: boolean;
           time_zone?: string;
+          wishlist?: boolean;
         };
         Relationships: [
           {

@@ -1,4 +1,5 @@
 import {
+  type List,
   type NewItems,
   notificationFor,
 } from '../../supabase/functions/shopping-alerts/items-text';
@@ -16,18 +17,28 @@ describe('the shopping-alerts function', () => {
     item_ids: ['5c5b2f3e-0000-4000-8000-000000000001', '5c5b2f3e-0000-4000-8000-000000000002'],
     added_at: '2026-12-27T16:00:00+00:00',
   };
-  const textOf = (changes: Partial<NewItems>) => {
-    const { title, body } = notificationFor({ ...message, ...changes }).notification;
+  const textOf = (changes: Partial<NewItems>, list: List = 'shopping') => {
+    const { title, body } = notificationFor(list, { ...message, ...changes }).notification;
     return `${title} | ${body}`;
   };
+  const pageOf = (list: List) =>
+    notificationFor(list, message).notification.data.onActionClick.default.url;
 
   it('writes in the language of the phone and opens the list', () => {
     expect(textOf({})).toBe('Ada added to the list | Milk, Cat food');
     expect(textOf({ language: 'el' })).toBe('Νέα στη λίστα από: Ada | Γάλα, Cat food');
     expect(textOf({ language: 'ru' })).toBe('Новое в списке от: Ada | Молоко, Cat food');
-    expect(notificationFor(message).notification.data.onActionClick.default.url).toBe(
-      '/supermarket',
+    expect(pageOf('shopping')).toBe('/supermarket');
+  });
+
+  it('does the same for the wishlist', () => {
+    const wish = { names: ['Tent'] };
+    expect(textOf(wish, 'wishlist')).toBe('Ada added to the wishlist | Tent');
+    expect(textOf({ ...wish, language: 'el' }, 'wishlist')).toBe(
+      'Νέα στις επιθυμίες από: Ada | Tent',
     );
+    expect(textOf({ ...wish, language: 'ru' }, 'wishlist')).toBe('Новое в желаниях от: Ada | Tent');
+    expect(pageOf('wishlist')).toBe('/wishlist');
   });
 
   it('names a product once and does not become too long', () => {
