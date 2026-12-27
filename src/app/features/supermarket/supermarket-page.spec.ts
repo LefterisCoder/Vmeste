@@ -7,6 +7,7 @@ import { SAMPLE_SHOPPING_ITEMS } from './data/sample-shopping-items';
 import { BoughtProduct, ShoppingItem } from './data/shopping-item';
 import { SUPERMARKET_REPOSITORY, SupermarketRepository } from './data/supermarket-repository';
 import { SupermarketPage } from './supermarket-page';
+import { Toasts } from '../../shared/toast/toasts';
 
 class FakeRepository implements SupermarketRepository {
   items: readonly ShoppingItem[] = SAMPLE_SHOPPING_ITEMS;
@@ -99,6 +100,7 @@ describe('SupermarketPage', () => {
     await page.type('Add an item', '  Birthday card ');
     await page.click(page.button('Add'));
     expect(repository.add).toHaveBeenCalledExactlyOnceWith('Birthday card', undefined);
+    expect(TestBed.inject(Toasts).current()?.message).toBe('Added: Birthday card');
     expect(page.input('Add an item').value).toBe('');
   });
 
@@ -125,6 +127,7 @@ describe('SupermarketPage', () => {
     expect(page.input('Add an item').value).toBe('');
     expect(document.activeElement).toBe(page.input('Add an item'));
     expect(page.element.querySelector('app-suggestion-list')).toBeNull();
+    expect(TestBed.inject(Toasts).current()?.message).toBe('Added: Mushrooms');
   });
 
   it('does not add a suggestion that is already on the list', async () => {

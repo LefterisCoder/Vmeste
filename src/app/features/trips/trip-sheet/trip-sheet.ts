@@ -20,6 +20,7 @@ import { parsePrice } from '../../../shared/money/parse-price';
 import { Trip, TripDetails } from '../data/trip';
 import { TRIPS_REPOSITORY } from '../data/trips-repository';
 import { Haptic } from '../../../shared/haptics/haptic';
+import { Toasts } from '../../../shared/toast/toasts';
 
 interface TripForm {
   readonly name: string;
@@ -48,6 +49,7 @@ export class TripSheet {
     'deleteButton',
     { read: ElementRef },
   );
+  readonly #toasts = inject(Toasts);
   protected readonly i18n = inject(I18n);
   protected readonly saveFailedMessage = saveFailedMessage();
 
@@ -139,6 +141,9 @@ export class TripSheet {
       return;
     }
     this.sheet().close();
+    if (!trip) {
+      this.#toasts.show(this.i18n.translate('common.added', { name: details.name }));
+    }
   }
 
   /** The button that had focus is gone when the sheet swaps its content. */

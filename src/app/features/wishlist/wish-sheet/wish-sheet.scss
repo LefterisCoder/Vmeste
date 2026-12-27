@@ -17,7 +17,22 @@ legend {
   font-weight: 500;
 }
 
-/* Always there, so the fields below don't move when the text comes and goes. */
+/* The spinner stands in the field, so nothing moves when it comes and goes. */
+.link {
+  position: relative;
+
+  &.searching input {
+    padding-right: 3rem;
+  }
+
+  app-spinner {
+    position: absolute;
+    top: calc(50% - 0.625rem);
+    right: 0.875rem;
+  }
+}
+
+/* Always there, so the fields below don't move. For the same reason its texts fit on one line. */
 .link-status {
   min-height: 1.25rem;
   margin-top: 0.25rem;

@@ -21,6 +21,7 @@ import { RecipeSessions } from '../session/recipe-sessions';
 import { ingredientsFor } from '../week-ingredients';
 import { Picture } from '../../../shared/picture/picture';
 import { Haptic } from '../../../shared/haptics/haptic';
+import { Toasts } from '../../../shared/toast/toasts';
 
 const DAYS = 7;
 
@@ -38,6 +39,7 @@ export class WeekPage {
   readonly #matchesRepository = inject(MATCHES_REPOSITORY);
   readonly #sessions = inject(RecipeSessions);
   readonly #today = inject(Today).date;
+  readonly #toasts = inject(Toasts);
   protected readonly i18n = inject(I18n);
 
   protected readonly meals = liveResource<readonly PlannedMeal[], LocalDate>({
@@ -136,6 +138,9 @@ export class WeekPage {
           { recipeId: recipe.id, name: recipe.name },
           ingredients,
         );
+      }
+      if (recipesToBuy.length > 0) {
+        this.#toasts.show(this.i18n.translate('week.added'));
       }
     });
   }

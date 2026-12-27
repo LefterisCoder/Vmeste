@@ -16,6 +16,7 @@ import { MAX_SERVINGS, MIN_SERVINGS, scaleAmount } from '../scale-amount';
 import { hasAtHome, RecipeSessions } from '../session/recipe-sessions';
 import { Picture } from '../../../shared/picture/picture';
 import { Haptic } from '../../../shared/haptics/haptic';
+import { Toasts } from '../../../shared/toast/toasts';
 
 @Component({
   selector: 'app-recipe-page',
@@ -28,6 +29,7 @@ export class RecipePage {
   readonly #supermarket = inject(SUPERMARKET_REPOSITORY);
   readonly #sessions = inject(RecipeSessions);
   readonly #people = inject(People);
+  readonly #toasts = inject(Toasts);
   protected readonly i18n = inject(I18n);
   protected readonly saveFailedMessage = saveFailedMessage();
 
@@ -110,6 +112,8 @@ export class RecipePage {
     }));
     if (await this.#save(() => this.#supermarket.addForRecipe({ recipeId: id, name }, missing))) {
       this.#added.set(true);
+      const count = this.i18n.number(missing.length);
+      this.#toasts.show(this.i18n.translate('recipe.added', { count }));
     }
   }
 

@@ -7,6 +7,7 @@ import { provideI18n } from '../../core/i18n/provide-i18n';
 import { Task, TaskDetails } from './data/task';
 import { TASKS_REPOSITORY } from './data/tasks-repository';
 import { TasksPage } from './tasks-page';
+import { Toasts } from '../../shared/toast/toasts';
 
 describe('TasksPage', () => {
   const today = toLocalDate(new Date());
@@ -86,6 +87,7 @@ describe('TasksPage', () => {
       repeatHourly: false,
     });
     expect(page.element.querySelector('dialog')).toBeNull();
+    expect(TestBed.inject(Toasts).current()?.message).toBe('Added: Bins');
   });
 
   it('asks for what is missing, and for a time that is still to come', async () => {

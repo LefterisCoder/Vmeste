@@ -5,6 +5,7 @@ import { I18n } from '../../../core/i18n/i18n';
 import { provideI18n } from '../../../core/i18n/provide-i18n';
 import { SUPERMARKET_REPOSITORY } from '../../supermarket/data/supermarket-repository';
 import { RecipePage } from './recipe-page';
+import { Toasts } from '../../../shared/toast/toasts';
 
 describe('RecipePage', () => {
   const addForRecipe = vi.fn();
@@ -57,6 +58,7 @@ describe('RecipePage', () => {
     ]);
     expect(ingredients[0].amount).toEqual({ value: 450, unit: 'gram' });
     expect(page.text).toContain('4 added to supermarket');
+    expect(TestBed.inject(Toasts).current()?.message).toBe('4 added to supermarket');
 
     await page.click(page.button('More people'));
     expect(page.text).toContain('Add 4 to supermarket');

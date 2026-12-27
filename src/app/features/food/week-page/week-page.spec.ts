@@ -11,6 +11,7 @@ import { RECIPES_REPOSITORY } from '../data/recipes-repository';
 import { SAMPLE_RECIPES } from '../data/sample-recipes';
 import { WEEK_PLAN_REPOSITORY } from '../data/week-plan-repository';
 import { WeekPage } from './week-page';
+import { Toasts } from '../../../shared/toast/toasts';
 
 describe('WeekPage', () => {
   const today = toLocalDate(new Date());
@@ -114,6 +115,7 @@ describe('WeekPage', () => {
       expect.arrayContaining([expect.objectContaining({ id: 'beef' })]),
     );
     expect(page.button('All ingredients added').disabled).toBe(true);
+    expect(TestBed.inject(Toasts).current()?.message).toBe('Ingredients added');
   });
 
   it('adds nothing when the other phone was first, or without a connection', async () => {
@@ -124,5 +126,6 @@ describe('WeekPage', () => {
     await page.click(page.button('Add ingredients'));
     expect(page.text).toContain('That didn’t save.');
     expect(addForRecipe).not.toHaveBeenCalled();
+    expect(TestBed.inject(Toasts).current()).toBeNull();
   });
 });

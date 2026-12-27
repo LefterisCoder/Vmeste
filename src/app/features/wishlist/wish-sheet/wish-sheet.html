@@ -28,18 +28,23 @@
           {{ i18n.translate('wishlist.link') }}
           <span class="field-hint">({{ i18n.translate('wishlist.optional') }})</span>
         </label>
-        <input
-          id="wish-link"
-          type="text"
-          inputmode="url"
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-          [placeholder]="i18n.translate('wishlist.linkHint')"
-          aria-describedby="wish-link-error wish-link-status"
-          [attr.aria-invalid]="form.link().touched() && form.link().invalid()"
-          [formField]="form.link"
-        />
+        <div class="link" [class.searching]="lookUpStatus() === 'wishlist.lookingUp'">
+          <input
+            id="wish-link"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            [placeholder]="i18n.translate('wishlist.linkHint')"
+            aria-describedby="wish-link-error wish-link-status"
+            [attr.aria-invalid]="form.link().touched() && form.link().invalid()"
+            [formField]="form.link"
+          />
+          @if (lookUpStatus() === 'wishlist.lookingUp') {
+            <app-spinner />
+          }
+        </div>
         <p id="wish-link-error" class="field-error" role="alert">
           @if (form.link().touched() && form.link().invalid()) {
             {{ i18n.translate('wishlist.linkInvalid') }}

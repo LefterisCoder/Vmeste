@@ -8,6 +8,7 @@ import { Trip, TripDetails, TripSaving } from './data/trip';
 import { TRIPS_REPOSITORY } from './data/trips-repository';
 import { TripPage } from './trip-page/trip-page';
 import { TripsPage } from './trips-page/trips-page';
+import { Toasts } from '../../shared/toast/toasts';
 
 describe('The pages for trips', () => {
   const today = toLocalDate(new Date());
@@ -112,6 +113,7 @@ describe('The pages for trips', () => {
       endsOn: null,
     });
     expect(page.element.querySelector('dialog')).toBeNull();
+    expect(TestBed.inject(Toasts).current()?.message).toBe('Added: Japan');
   });
 
   it('puts an amount aside', async () => {
@@ -123,6 +125,7 @@ describe('The pages for trips', () => {
     await page.click(page.button('€20'));
     await submit();
     expect(putAside).toHaveBeenCalledExactlyOnceWith('lviv', 20_00);
+    expect(TestBed.inject(Toasts).current()?.message).toBe('€20 put aside');
     expect(page.input('I put aside').value).toBe('');
   });
 
@@ -132,6 +135,7 @@ describe('The pages for trips', () => {
     await page.type('I put aside', '12,50');
     await submit();
     expect(putAside).toHaveBeenCalledWith('lviv', 12_50);
+    expect(TestBed.inject(Toasts).current()).toBeNull();
     expect(page.input('I put aside').value).toBe('12,50');
     expect(page.element.querySelector('app-put-aside .field-error')?.textContent.trim()).not.toBe(
       '',

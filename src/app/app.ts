@@ -20,16 +20,27 @@ import { Splash } from './core/pwa/splash';
 import { UpdateNotice } from './core/pwa/update-notice';
 import { TimerAlarm } from './features/food/timer-alarm/timer-alarm';
 import { LoadError } from './shared/load-error/load-error';
+import { ToastBar } from './shared/toast/toast-bar';
 
 /** Opens the screens only for a signed-in person. The address stays, so links survive signing in. */
 @Component({
   selector: 'app-root',
-  imports: [BrandBar, FaceIdOffer, LoadError, RouterOutlet, SignInPage, TimerAlarm, UpdateNotice],
+  imports: [
+    BrandBar,
+    FaceIdOffer,
+    LoadError,
+    RouterOutlet,
+    SignInPage,
+    TimerAlarm,
+    ToastBar,
+    UpdateNotice,
+  ],
   template: `
     @switch (account.status()) {
       @case ('signedIn') {
         <app-brand-bar />
         <router-outlet />
+        <app-toast-bar />
         @defer (on immediate) {
           <app-timer-alarm />
         }

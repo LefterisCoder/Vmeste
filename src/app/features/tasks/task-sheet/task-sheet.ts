@@ -18,6 +18,7 @@ import { saveFailedMessage } from '../../../shared/connectivity/save-failed-mess
 import { Task, TaskDetails, TaskPerson } from '../data/task';
 import { TASKS_REPOSITORY } from '../data/tasks-repository';
 import { Haptic } from '../../../shared/haptics/haptic';
+import { Toasts } from '../../../shared/toast/toasts';
 
 type DayChoice = 'none' | 'today' | 'tomorrow' | 'other';
 
@@ -45,6 +46,7 @@ export class TaskSheet {
   readonly #people = inject(People);
   readonly #today = inject(Today).date;
   private readonly sheet = viewChild.required(BottomSheet);
+  readonly #toasts = inject(Toasts);
   protected readonly i18n = inject(I18n);
   protected readonly saveFailedMessage = saveFailedMessage();
 
@@ -144,6 +146,9 @@ export class TaskSheet {
       return;
     }
     this.sheet().close();
+    if (!task) {
+      this.#toasts.show(this.i18n.translate('common.added', { name: details.title }));
+    }
   }
 
   #details({ title, person, choice, day, remindAt, repeatHourly }: TaskForm): TaskDetails {

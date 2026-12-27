@@ -6,6 +6,7 @@ import { SAMPLE_WISHES } from './data/sample-wishes';
 import { Product, Wish } from './data/wish';
 import { WISHLIST_REPOSITORY, WishlistRepository } from './data/wishlist-repository';
 import { WishlistPage } from './wishlist-page';
+import { Toasts } from '../../shared/toast/toasts';
 
 class FakeRepository implements WishlistRepository {
   wishes: readonly Wish[] = SAMPLE_WISHES.filter(({ id }) => id !== 'hidden-from-a');
@@ -86,6 +87,7 @@ describe('WishlistPage', () => {
     });
     expect(page.element.querySelector('dialog')).toBeNull();
     expect(page.button('All').getAttribute('aria-pressed')).toBe('true');
+    expect(TestBed.inject(Toasts).current()?.message).toBe('Added: Tent');
   });
 
   it('asks for a name and a real price, and allows no price', async () => {
@@ -113,6 +115,7 @@ describe('WishlistPage', () => {
     await page.click(page.button('Add to wishlist'));
     expect(page.input('What is it?').value).toBe('Tent');
     expect(page.text).toContain('That didn’t save.');
+    expect(TestBed.inject(Toasts).current()).toBeNull();
   });
 
   it('edits a wish and sends only what changed', async () => {
@@ -129,6 +132,7 @@ describe('WishlistPage', () => {
     await page.type('Τιμή σε ευρώ', '110');
     await page.click(page.button('Αποθήκευση'));
     expect(repository.update).toHaveBeenCalledExactlyOnceWith('air-fryer', { priceCents: 11000 });
+    expect(TestBed.inject(Toasts).current()).toBeNull();
     expect(page.element.querySelector('dialog')).toBeNull();
   });
 
@@ -226,7 +230,7 @@ describe('WishlistPage', () => {
       expect(repository.lookUp).toHaveBeenCalledExactlyOnceWith('https://shop.gr/tent');
       expect(page.input('What is it?').value).toBe('Tent for two');
       expect(page.input('Price in euros').value).toBe('89.90');
-      expect(page.text).toContain('Filled in from the shop.');
+      expect(page.text).toContain('Filled in.');
 
       await page.click(page.button('Add to wishlist'));
       expect(repository.add).toHaveBeenCalledWith(
@@ -236,6 +240,20 @@ describe('WishlistPage', () => {
           link: 'https://shop.gr/tent',
         }),
       );
+    });
+
+    it('shows a spinner only while it is searching', async () => {
+      let answer: (product: Product) => void = () => undefined;
+      repository.lookUp.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+      const page = await PageDriver.open(WishlistPage);
+      await page.click(page.button('Add something'));
+      expect(page.element.querySelector('app-spinner')).toBeNull();
+      await lookedUp(page, 'https://shop.gr/tent');
+      expect(page.element.querySelector('app-spinner')).not.toBeNull();
+      expect(page.text).toContain('Looking it up…');
+      answer({ name: 'Tent', priceCents: null });
+      await page.settle();
+      expect(page.element.querySelector('app-spinner')).toBeNull();
     });
 
     it('never replaces typed text, but does replace what an earlier link filled in', async () => {
@@ -249,7 +267,7 @@ describe('WishlistPage', () => {
       await lookedUp(page, 'https://shop.gr/lamp');
       expect(page.input('What is it?').value).toBe('Our tent');
       expect(page.input('Price in euros').value).toBe('');
-      expect(page.text).toContain('We couldn’t find the price.');
+      expect(page.text).toContain('No price found.');
     });
 
     it('still saves the link when the shop cannot be read', async () => {
@@ -257,7 +275,7 @@ describe('WishlistPage', () => {
       const page = await PageDriver.open(WishlistPage);
       await page.click(page.button('Add something'));
       await lookedUp(page, 'shop.gr/tent');
-      expect(page.text).toContain('This shop doesn’t let us read it.');
+      expect(page.text).toContain('We can’t read this shop.');
       await page.type('What is it?', 'Tent');
       await page.click(page.button('Add to wishlist'));
       expect(repository.add).toHaveBeenCalledWith(

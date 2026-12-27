@@ -26,6 +26,7 @@ import { SuggestionList } from './suggestion-list/suggestion-list';
 import { findProduct, Product, suggestProducts } from './products';
 import { Picture } from '../../shared/picture/picture';
 import { Haptic } from '../../shared/haptics/haptic';
+import { Toasts } from '../../shared/toast/toasts';
 
 const AISLE_NAMES: Readonly<Record<Aisle, TranslationKey>> = {
   vegetables: 'supermarket.vegetables',
@@ -65,6 +66,7 @@ const MAX_NAME_LENGTH = 80;
 export class SupermarketPage {
   readonly #repository = inject(SUPERMARKET_REPOSITORY);
   readonly #people = inject(People);
+  readonly #toasts = inject(Toasts);
   protected readonly i18n = inject(I18n);
 
   protected readonly items = liveResource<readonly ShoppingItem[], 'list'>({
@@ -113,8 +115,7 @@ export class SupermarketPage {
       action: async (field) => {
         const name = field().value().name.trim();
         const product = findProduct(name);
-        const add = () => this.#repository.add(product?.name ?? name, product?.aisle);
-        if (name && (await this.#save(add))) {
+        if (name && (await this.#add(product?.name ?? name, product?.aisle))) {
           // Empty again and still focused, ready for the next item.
           field().reset({ name: '' });
         }
@@ -190,7 +191,7 @@ export class SupermarketPage {
   protected async addProduct({ name, aisle }: Product): Promise<void> {
     // The tapped button disappears, so go back to the field for the next item.
     this.nameField().nativeElement.focus();
-    if (await this.#save(() => this.#repository.add(name, aisle))) {
+    if (await this.#add(name, aisle)) {
       this.form().reset({ name: '' });
     }
   }
@@ -198,7 +199,7 @@ export class SupermarketPage {
   protected async addAgain({ name, aisle }: BoughtProduct): Promise<void> {
     // The pressed button disappears, so keep a keyboard or screen reader in the same place.
     this.buyAgainList()?.nativeElement.focus({ preventScroll: true });
-    await this.#save(() => this.#repository.add(name, aisle ?? undefined));
+    await this.#add(name, aisle ?? undefined);
   }
 
   protected async tick(id: string, checkbox: HTMLInputElement): Promise<void> {
@@ -256,6 +257,14 @@ export class SupermarketPage {
         amount: this.i18n.measure(100, density.per).replace(' ', '\u00a0'),
       })
     );
+  }
+
+  async #add(name: ShoppingItem['name'], aisle: Aisle | undefined): Promise<boolean> {
+    const added = await this.#save(() => this.#repository.add(name, aisle));
+    if (added) {
+      this.#toasts.show(this.i18n.translate('common.added', { name: this.i18n.pick(name) }));
+    }
+    return added;
   }
 
   async #save(change: () => Promise<void>): Promise<boolean> {

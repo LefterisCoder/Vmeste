@@ -5,6 +5,7 @@ import { saveFailedMessage } from '../../../shared/connectivity/save-failed-mess
 import { parsePrice } from '../../../shared/money/parse-price';
 import { TRIPS_REPOSITORY } from '../data/trips-repository';
 import { Haptic } from '../../../shared/haptics/haptic';
+import { Toasts } from '../../../shared/toast/toasts';
 
 /** Common amounts, in cents. */
 const QUICK_AMOUNTS = [10_00, 20_00, 50_00];
@@ -18,6 +19,7 @@ const QUICK_AMOUNTS = [10_00, 20_00, 50_00];
 })
 export class PutAside {
   readonly #repository = inject(TRIPS_REPOSITORY);
+  readonly #toasts = inject(Toasts);
   protected readonly i18n = inject(I18n);
   protected readonly quickAmounts = QUICK_AMOUNTS;
   protected readonly saveFailed = signal(false);
@@ -38,6 +40,8 @@ export class PutAside {
           try {
             await this.#repository.putAside(this.tripId(), cents ?? 0);
             field().reset({ amount: '' });
+            const amount = this.i18n.euros(cents ?? 0);
+            this.#toasts.show(this.i18n.translate('trips.putAsideDone', { amount }));
           } catch {
             this.saveFailed.set(true);
           }

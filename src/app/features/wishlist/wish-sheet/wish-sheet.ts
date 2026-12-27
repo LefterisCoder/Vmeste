@@ -21,7 +21,9 @@ import { NewWish, Wish, WishChanges, WishOwner } from '../data/wish';
 import { WISHLIST_REPOSITORY } from '../data/wishlist-repository';
 import { parseLink } from '../parse-link';
 import { parsePrice } from '../../../shared/money/parse-price';
+import { Spinner } from '../../../shared/spinner/spinner';
 import { Haptic } from '../../../shared/haptics/haptic';
+import { Toasts } from '../../../shared/toast/toasts';
 
 interface WishForm {
   readonly name: string;
@@ -43,7 +45,7 @@ const MAX_NOTE_LENGTH = 200;
 /** Adds a wish, or edits and deletes the one it is given. */
 @Component({
   selector: 'app-wish-sheet',
-  imports: [Haptic, BottomSheet, FormField, FormRoot],
+  imports: [Haptic, BottomSheet, FormField, FormRoot, Spinner],
   templateUrl: './wish-sheet.html',
   styleUrl: './wish-sheet.scss',
 })
@@ -52,6 +54,7 @@ export class WishSheet {
   readonly #people = inject(People);
   readonly #injector = inject(Injector);
   private readonly sheet = viewChild.required(BottomSheet);
+  readonly #toasts = inject(Toasts);
   protected readonly i18n = inject(I18n);
   protected readonly saveFailedMessage = saveFailedMessage();
 
@@ -221,6 +224,7 @@ export class WishSheet {
     }
     if (!wish) {
       this.added.emit();
+      this.#toasts.show(this.i18n.translate('common.added', { name: value.name.trim() }));
     }
     this.sheet().close();
   }
