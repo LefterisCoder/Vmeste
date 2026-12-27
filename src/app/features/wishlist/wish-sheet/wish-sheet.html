@@ -59,14 +59,28 @@
 
       <div class="field">
         <label for="wish-name">{{ i18n.translate('wishlist.name') }}</label>
-        <input
-          id="wish-name"
-          type="text"
-          autocomplete="off"
-          aria-describedby="wish-name-error"
-          [attr.aria-invalid]="form.name().touched() && form.name().invalid()"
-          [formField]="form.name"
-        />
+        <div class="named">
+          @if (picture(); as photo) {
+            <button
+              type="button"
+              class="remove-photo"
+              [attr.aria-label]="i18n.translate('wishlist.removePicture')"
+              (click)="removePicture()"
+            >
+              <app-picture name="shopping-bags" [photo]="photo" />
+              <app-icon name="close" />
+            </button>
+          }
+          <input
+            #nameField
+            id="wish-name"
+            type="text"
+            autocomplete="off"
+            aria-describedby="wish-name-error"
+            [attr.aria-invalid]="form.name().touched() && form.name().invalid()"
+            [formField]="form.name"
+          />
+        </div>
         <p id="wish-name-error" class="field-error" role="alert">
           @if (form.name().touched() && form.name().invalid()) {
             {{ i18n.translate('wishlist.nameMissing') }}

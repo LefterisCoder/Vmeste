@@ -21,6 +21,8 @@ import { NewWish, Wish, WishChanges, WishOwner } from '../data/wish';
 import { WISHLIST_REPOSITORY } from '../data/wishlist-repository';
 import { parseLink } from '../parse-link';
 import { parsePrice } from '../../../shared/money/parse-price';
+import { Icon } from '../../../shared/icon/icon';
+import { Picture } from '../../../shared/picture/picture';
 import { Spinner } from '../../../shared/spinner/spinner';
 import { Haptic } from '../../../shared/haptics/haptic';
 import { Toasts } from '../../../shared/toast/toasts';
@@ -45,7 +47,7 @@ const MAX_NOTE_LENGTH = 200;
 /** Adds a wish, or edits and deletes the one it is given. */
 @Component({
   selector: 'app-wish-sheet',
-  imports: [Haptic, BottomSheet, FormField, FormRoot, Spinner],
+  imports: [Haptic, BottomSheet, FormField, FormRoot, Icon, Picture, Spinner],
   templateUrl: './wish-sheet.html',
   styleUrl: './wish-sheet.scss',
 })
@@ -65,6 +67,8 @@ export class WishSheet {
     'deleteButton',
     { read: ElementRef },
   );
+
+  private readonly nameField = viewChild<ElementRef<HTMLElement>>('nameField');
 
   /** The wish to edit. Without one, the sheet adds a new wish. */
   readonly wish = input<Wish>();
@@ -133,6 +137,12 @@ export class WishSheet {
   protected readonly otherName = computed(() => this.#people.nameOf(this.#people.otherPerson()));
 
   readonly #link = computed(() => parseLink(this.#model().link));
+  /** Belongs to the link, so it goes when the link changes. */
+  protected readonly picture = linkedSignal<string | null, string | null>({
+    source: this.#link,
+    computation: (link) =>
+      (link && link === this.wish()?.link ? this.wish()?.picture : null) ?? null,
+  });
   /** What the last link filled in, which the next one may replace. Typed text always stays. */
   readonly #filled = new Map<'name' | 'price', string>();
 
@@ -154,6 +164,12 @@ export class WishSheet {
 
   protected cancel(): void {
     this.sheet().close();
+  }
+
+  /** Some shops give their logo instead of the product. */
+  protected removePicture(): void {
+    this.picture.set(null);
+    this.#focusAfterRender(() => this.nameField());
   }
 
   protected askToDelete(): void {
@@ -184,15 +200,16 @@ export class WishSheet {
 
   async #lookUp(link: string, isOutdated: () => boolean): Promise<void> {
     this.lookUpStatus.set('wishlist.lookingUp');
-    const { name, priceCents } = await this.#repository
+    const { name, priceCents, picture } = await this.#repository
       .lookUp(link)
-      .catch(() => ({ name: null, priceCents: null }));
+      .catch(() => ({ name: null, priceCents: null, picture: null }));
     if (isOutdated()) {
       return;
     }
     const price = priceCents === null ? '' : this.i18n.editableEuros(priceCents);
     this.#fillIn('name', name ?? '');
     this.#fillIn('price', price);
+    this.picture.set(picture);
     this.lookUpStatus.set(
       price ? 'wishlist.lookedUp' : name ? 'wishlist.noPrice' : 'wishlist.notReadable',
     );
@@ -211,12 +228,15 @@ export class WishSheet {
     this.saveFailed.set(false);
     try {
       if (wish) {
-        const changes = changedFields(toNewWish(this.#original()), toNewWish(value));
+        const changes = changedFields(
+          toNewWish(this.#original(), wish.picture ?? null),
+          toNewWish(value, this.picture()),
+        );
         if (Object.keys(changes).length > 0) {
           await this.#repository.update(wish.id, changes);
         }
       } else {
-        await this.#repository.add(toNewWish(value));
+        await this.#repository.add(toNewWish(value, this.picture()));
       }
     } catch {
       this.saveFailed.set(true);
@@ -229,18 +249,22 @@ export class WishSheet {
     this.sheet().close();
   }
 
-  /** The button that had focus is gone when the sheet swaps its content. */
-  #focusAfterRender(button: () => ElementRef<HTMLButtonElement> | undefined): void {
-    afterNextRender(() => button()?.nativeElement.focus(), { injector: this.#injector });
+  /** The button that had focus is gone. */
+  #focusAfterRender(element: () => ElementRef<HTMLElement> | undefined): void {
+    afterNextRender(() => element()?.nativeElement.focus(), { injector: this.#injector });
   }
 }
 
-function toNewWish({ name, price, note, link, owner, surprise }: WishForm): NewWish {
+function toNewWish(
+  { name, price, note, link, owner, surprise }: WishForm,
+  picture: string | null,
+): NewWish {
   return {
     name: name.trim(),
     priceCents: parsePrice(price),
     note: note.trim(),
     link: parseLink(link),
+    picture,
     owner,
     surprise,
   };
@@ -252,6 +276,7 @@ function changedFields(before: NewWish, after: NewWish): WishChanges {
     ...(after.priceCents !== before.priceCents && { priceCents: after.priceCents }),
     ...(after.note !== before.note && { note: after.note }),
     ...(after.link !== before.link && { link: after.link }),
+    ...(after.picture !== before.picture && { picture: after.picture }),
     ...(after.owner !== before.owner && { owner: after.owner }),
     ...(after.surprise !== before.surprise && { surprise: after.surprise }),
   };

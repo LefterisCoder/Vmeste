@@ -8,6 +8,8 @@ import { WISHLIST_REPOSITORY, WishlistRepository } from './data/wishlist-reposit
 import { WishlistPage } from './wishlist-page';
 import { Toasts } from '../../shared/toast/toasts';
 
+const PHOTO = 'data:image/jpeg;base64,/9j/4A==';
+
 class FakeRepository implements WishlistRepository {
   wishes: readonly Wish[] = SAMPLE_WISHES.filter(({ id }) => id !== 'hidden-from-a');
   notify: () => void = () => undefined;
@@ -19,6 +21,7 @@ class FakeRepository implements WishlistRepository {
   readonly lookUp = vi.fn(async (): Promise<Product> => ({
     name: 'Tent for two',
     priceCents: 89_90,
+    picture: PHOTO,
   }));
   readonly setBought = vi.fn(async () => undefined);
   onChange(listener: () => void): () => void {
@@ -82,6 +85,7 @@ describe('WishlistPage', () => {
       priceCents: 8990,
       note: 'Green',
       link: null,
+      picture: null,
       owner: 'b',
       surprise: true,
     });
@@ -238,6 +242,7 @@ describe('WishlistPage', () => {
           name: 'Tent for two',
           priceCents: 89_90,
           link: 'https://shop.gr/tent',
+          picture: PHOTO,
         }),
       );
     });
@@ -251,9 +256,46 @@ describe('WishlistPage', () => {
       await lookedUp(page, 'https://shop.gr/tent');
       expect(page.element.querySelector('app-spinner')).not.toBeNull();
       expect(page.text).toContain('Looking it up…');
-      answer({ name: 'Tent', priceCents: null });
+      answer({ name: 'Tent', priceCents: null, picture: null });
       await page.settle();
       expect(page.element.querySelector('app-spinner')).toBeNull();
+    });
+
+    it('takes the picture away with the link, or alone', async () => {
+      const page = await PageDriver.open(WishlistPage);
+      const photo = () => page.element.querySelector<HTMLImageElement>('dialog app-picture img');
+      await page.click(page.button('Add something'));
+      expect(photo()).toBeNull();
+      await lookedUp(page, 'https://shop.gr/tent');
+      expect(photo()?.src).toBe(PHOTO);
+      await page.type('Link', '');
+      expect(photo()).toBeNull();
+      await lookedUp(page, 'https://shop.gr/tent');
+      await page.click(page.button('Remove the picture'));
+      expect(photo()).toBeNull();
+      await page.click(page.button('Add to wishlist'));
+      expect(repository.add).toHaveBeenCalledWith(
+        expect.objectContaining({ link: 'https://shop.gr/tent', picture: null }),
+      );
+    });
+
+    it('shows and keeps the picture of a saved wish', async () => {
+      repository.wishes = [{ ...repository.wishes[0], picture: PHOTO }];
+      const page = await PageDriver.open(WishlistPage);
+      expect(page.element.querySelector<HTMLImageElement>('li app-picture img')?.src).toBe(PHOTO);
+      await page.click(page.button('Edit Air fryer'));
+      await page.type('What is it?', 'Big air fryer');
+      await page.click(page.button('Save'));
+      expect(repository.update).toHaveBeenCalledExactlyOnceWith('air-fryer', {
+        name: 'Big air fryer',
+      });
+      await page.click(page.button('Edit Air fryer'));
+      await page.type('Link', '');
+      await page.click(page.button('Save'));
+      expect(repository.update).toHaveBeenLastCalledWith('air-fryer', {
+        link: null,
+        picture: null,
+      });
     });
 
     it('never replaces typed text, but does replace what an earlier link filled in', async () => {
@@ -263,7 +305,7 @@ describe('WishlistPage', () => {
       await lookedUp(page, 'https://shop.gr/tent');
       expect(page.input('What is it?').value).toBe('Our tent');
 
-      repository.lookUp.mockResolvedValueOnce({ name: 'Lamp', priceCents: null });
+      repository.lookUp.mockResolvedValueOnce({ name: 'Lamp', priceCents: null, picture: null });
       await lookedUp(page, 'https://shop.gr/lamp');
       expect(page.input('What is it?').value).toBe('Our tent');
       expect(page.input('Price in euros').value).toBe('');

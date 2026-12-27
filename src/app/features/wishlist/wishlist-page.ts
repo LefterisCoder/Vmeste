@@ -94,6 +94,7 @@ export class WishlistPage {
       wish,
       name: this.i18n.pick(wish.name),
       picture: pictureForText(this.i18n.pick(wish.name)) ?? 'shopping-bags',
+      photo: wish.picture,
       note: this.i18n.pick(wish.note),
       shop: wish.link ? { link: wish.link, name: shopOf(wish.link) } : null,
       hidden: wish.surprise

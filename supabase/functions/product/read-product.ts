@@ -1,5 +1,8 @@
-// Finds the name and the price of a product in the page of a shop. Shops describe their products
-// for search engines (JSON-LD) and for link previews (meta tags), so no shop needs its own rules.
+// Finds the name, the price and the picture of a product in the page of a shop. Shops describe
+// their products for search engines (JSON-LD) and for link previews (meta tags), so no shop needs
+// its own rules.
+
+import { readLink } from './safe-link.ts';
 
 export interface Product {
   readonly name: string | null;
@@ -33,6 +36,31 @@ export function readProduct(html: string, visited: readonly URL[]): Product {
       inEuros(price, meta.get('product:price:currency') ?? meta.get('og:price:currency')) ??
       inEuros(meta.get('price'), meta.get('pricecurrency')),
   };
+}
+
+/** Where the picture of the product is. Null when the page is about something else. */
+export function readPictureLink(html: string, link: URL): URL | null {
+  const described = findProduct(readJsonLd(html));
+  if (!described && !isAboutProduct(html, link)) {
+    return null;
+  }
+  const meta = readMeta(html);
+  const places = [
+    ...[described?.['image']]
+      .flat()
+      .map((image) => (isObject(image) ? (image['contentUrl'] ?? image['url']) : image)),
+    meta.get('og:image:secure_url'),
+    meta.get('og:image'),
+    meta.get('twitter:image'),
+  ];
+  for (const place of places) {
+    const text = typeof place === 'string' && decodeEntities(place.trim());
+    const picture = text && URL.canParse(text, link) && readLink(new URL(text, link).href);
+    if (picture) {
+      return picture;
+    }
+  }
+  return null;
 }
 
 /** Some shops show their home page instead. It doesn't have the number that is in the link. */

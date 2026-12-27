@@ -31,7 +31,7 @@ describe('SupabaseWishlistRepository', () => {
   });
 
   it('asks the server about a link', async () => {
-    const product = { name: 'Lamp', priceCents: 35_00 };
+    const product = { name: 'Lamp', priceCents: 35_00, picture: null };
     const { repository, requests } = await setup(() => ({ body: product }));
     expect(await repository.lookUp('https://shop.gr/lamp')).toEqual(product);
     expect(requests[0]).toMatchObject({
@@ -48,6 +48,7 @@ describe('SupabaseWishlistRepository', () => {
       priceCents: 35_00,
       note: '',
       link: null,
+      picture: null,
       owner: 'b',
       surprise: true,
     });
@@ -57,6 +58,7 @@ describe('SupabaseWishlistRepository', () => {
       price_cents: 35_00,
       note: '',
       link: null,
+      picture: null,
       owner: 'b',
       surprise: true,
     });

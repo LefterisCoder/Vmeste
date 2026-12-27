@@ -13,12 +13,30 @@ export interface Page {
 /** Why a page could not be read. The message never says which page, only what went wrong. */
 export class PageError extends Error {}
 
+export type Resolve = (hostname: string) => Promise<readonly string[]>;
+
 /** Opens a page on the public web. Throws a `PageError` when the shop doesn't let us. */
-export async function loadPage(
+export async function loadPage(link: URL, resolve: Resolve): Promise<Page> {
+  const { response, visited } = await openPublic(link, resolve, {
+    accept: 'text/html,application/xhtml+xml',
+    timeout: TIMEOUT_MS,
+  });
+  const type = response.headers.get('Content-Type') ?? '';
+  if (!response.ok || !/html/i.test(type)) {
+    await response.body?.cancel();
+    throw new PageError(`answered ${response.status} ${type.split(';')[0]}`);
+  }
+  // The start of a very long page is enough, because the description of a product comes early.
+  return { html: decode(await readBytes(response, MAX_PAGE_BYTES), type), visited };
+}
+
+/** Follows redirects, but only to addresses on the public web. */
+export async function openPublic(
   link: URL,
-  resolve: (hostname: string) => Promise<readonly string[]>,
-): Promise<Page> {
-  const signal = AbortSignal.timeout(TIMEOUT_MS);
+  resolve: Resolve,
+  { accept, timeout }: { readonly accept: string; readonly timeout: number },
+): Promise<{ response: Response; visited: readonly URL[] }> {
+  const signal = AbortSignal.timeout(timeout);
   const visited = [link];
   for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects++) {
     const url = visited[redirects];
@@ -31,39 +49,33 @@ export async function loadPage(
       redirect: 'manual',
       signal,
       headers: {
-        Accept: 'text/html,application/xhtml+xml',
+        Accept: accept,
         'Accept-Language': 'el,en;q=0.8',
         'User-Agent': 'Mozilla/5.0 (compatible; LinkPreview/1.0)',
       },
     });
     const location = response.headers.get('Location');
-    if (response.status >= 300 && response.status < 400 && location) {
-      await response.body?.cancel();
-      const next = URL.canParse(location, url) && readLink(new URL(location, url).href);
-      if (!next) {
-        throw new PageError('a redirect that is not an ordinary link');
-      }
-      visited.push(next);
-      continue;
+    if (response.status < 300 || response.status >= 400 || !location) {
+      return { response, visited };
     }
-    const type = response.headers.get('Content-Type') ?? '';
-    if (!response.ok || !/html/i.test(type)) {
-      await response.body?.cancel();
-      throw new PageError(`answered ${response.status} ${type.split(';')[0]}`);
+    await response.body?.cancel();
+    const next = URL.canParse(location, url) && readLink(new URL(location, url).href);
+    if (!next) {
+      throw new PageError('a redirect that is not an ordinary link');
     }
-    return { html: decode(await readStart(response), type), visited };
+    visited.push(next);
   }
   throw new PageError('too many redirects');
 }
 
-/** The start of a very long page is enough, because the description of a product comes early. */
-async function readStart(response: Response): Promise<Uint8Array> {
+/** Stops soon after `max` bytes. */
+export async function readBytes(response: Response, max: number): Promise<Uint8Array> {
   const chunks: Uint8Array[] = [];
   let length = 0;
   for await (const chunk of response.body ?? []) {
     chunks.push(chunk);
     length += chunk.length;
-    if (length >= MAX_PAGE_BYTES) {
+    if (length >= max) {
       break;
     }
   }

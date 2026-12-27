@@ -308,6 +308,7 @@ export const en = {
   'wishlist.lookedUp': 'Filled in. Check the price.',
   'wishlist.noPrice': 'No price found. You can add it.',
   'wishlist.notReadable': 'We can’t read this shop. Fill it in.',
+  'wishlist.removePicture': 'Remove the picture',
   'wishlist.openShop': 'Open {{ item }} at {{ shop }}',
   'wishlist.deleteItem': 'Delete {{ item }}',
   'wishlist.note': 'Note',

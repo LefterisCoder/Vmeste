@@ -4,6 +4,7 @@ import { LiveUpdates } from '../../../core/backend/live-updates';
 import { SavedData } from '../../../core/offline/saved-data';
 import { newId } from '../../../core/ids/new-id';
 import type { PersonId } from '../../../core/people/people';
+import { smallPicture } from '../../../shared/picture/small-picture';
 import { NewWish, Product, Wish, WishChanges, WishOwner } from './wish';
 import type { WishlistRepository } from './wishlist-repository';
 
@@ -18,7 +19,7 @@ export class SupabaseWishlistRepository implements WishlistRepository {
     const { data } = await this.#backend.client
       .from('wishes')
       .select(
-        'id, name, priceCents:price_cents, note, link, owner, surprise, createdBy:created_by, bought',
+        'id, name, priceCents:price_cents, note, link, picture, owner, surprise, createdBy:created_by, bought',
       )
       .order('created_at', { ascending: false })
       .order('id')
@@ -70,7 +71,7 @@ export class SupabaseWishlistRepository implements WishlistRepository {
     if (!data) {
       throw error ?? new Error('No answer');
     }
-    return data;
+    return { ...data, picture: data.picture ? await smallPicture(data.picture) : null };
   }
 
   onChange(listener: () => void): () => void {

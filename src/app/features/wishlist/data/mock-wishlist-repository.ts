@@ -53,7 +53,7 @@ export class MockWishlistRepository implements WishlistRepository {
 
   async lookUp(): Promise<Product> {
     await mockLatency();
-    return { name: 'Coffee machine', priceCents: 149_90 };
+    return { name: 'Coffee machine', priceCents: 149_90, picture: 'pictures/hot-beverage.webp' };
   }
 
   onChange(listener: () => void): () => void {

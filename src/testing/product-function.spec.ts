@@ -1,6 +1,11 @@
+import { loadPicture } from '../../supabase/functions/product/load-picture';
 import { PageError } from '../../supabase/functions/product/load-page';
 import { loadThroughDatabase } from '../../supabase/functions/product/load-through-database';
-import { nameFromLinks, readProduct } from '../../supabase/functions/product/read-product';
+import {
+  nameFromLinks,
+  readPictureLink,
+  readProduct,
+} from '../../supabase/functions/product/read-product';
 import { isPublicAddress, readLink } from '../../supabase/functions/product/safe-link';
 
 /** The parts of the Edge Function `product` that run anywhere. */
@@ -96,6 +101,57 @@ describe('the product function', () => {
     expect(readProduct(home, [...links, new URL('https://www.shop.com/')])).toEqual(expected);
     expect(readProduct(home, links.slice(0, 2)).name).toBe('The best shop');
     expect(readProduct(`${home}<b>936906924</b>`, links).name).toBe('The best shop');
+  });
+
+  it('finds the picture', () => {
+    const find = (html: string, link = LINK) => readPictureLink(html, link)?.href ?? null;
+    const product = (image: unknown) =>
+      find(`<meta property="og:image" content="/logo.png">
+        <script type="application/ld+json">${JSON.stringify({ '@type': 'Product', image })}</script>`);
+    const lamp = 'https://cdn.shop.gr/lamp.jpg';
+    expect(product(lamp)).toBe(lamp);
+    expect(product([lamp, 'https://cdn.shop.gr/2.jpg'])).toBe(lamp);
+    expect(product({ '@type': 'ImageObject', url: lamp })).toBe(lamp);
+    expect(product('//cdn.shop.gr/lamp.jpg')).toBe(lamp);
+    expect(product(undefined)).toBe('https://www.shop.gr/logo.png');
+    expect(product('http://127.0.0.1/lamp.jpg')).toBe('https://www.shop.gr/logo.png');
+    const tag = '<meta property="og:image" content="https://cdn.shop.gr/lamp.jpg?a=1&amp;b=2">';
+    expect(find(`${tag} 12345`)).toBe(`${lamp}?a=1&b=2`);
+    // The home page of the shop.
+    expect(find(tag)).toBeNull();
+    expect(find('12345')).toBeNull();
+  });
+
+  describe('with a picture', () => {
+    const PICTURE = new URL('https://cdn.shop.gr/lamp.jpg');
+    const resolve = async () => ['93.184.216.34'];
+    const load = (body: BodyInit, init?: ResponseInit) => {
+      vi.stubGlobal('fetch', async () => new Response(body, init));
+      return loadPicture(PICTURE, resolve);
+    };
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('goes by what it is, not by what the shop calls it', async () => {
+      const headers = { 'Content-Type': 'text/html' };
+      expect(await load(new Uint8Array([0xff, 0xd8, 0xff, 0xe0]), { headers })).toBe(
+        'data:image/jpeg;base64,/9j/4A==',
+      );
+      expect(await load('RIFF1234WEBPVP8 ')).toMatch(/^data:image\/webp;base64,/);
+      const long = await load(`GIF89a${'x'.repeat(100_000)}`);
+      expect(atob(long.split(',')[1])).toHaveLength(100_006);
+    });
+
+    it('refuses anything else', async () => {
+      await expect(load('<svg onload="alert(1)">')).rejects.toThrow('not a picture');
+      await expect(load('', { status: 403 })).rejects.toThrow('answered 403');
+      await expect(load(`GIF89a${'x'.repeat(3_000_000)}`)).rejects.toThrow('too big');
+      await expect(
+        load('', { status: 302, headers: { Location: 'http://127.0.0.1/' } }),
+      ).rejects.toThrow('not an ordinary link');
+      await expect(loadPicture(PICTURE, async () => ['10.0.0.1'])).rejects.toThrow(
+        'no public address',
+      );
+    });
   });
 
   describe('through the database', () => {

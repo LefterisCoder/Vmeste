@@ -1,10 +1,11 @@
-// Reads the name and the price of a product from the link of a shop:
+// Reads the name, the price and the picture of a product from the link of a shop:
 //   POST, signed in as one of the two people, { "link": "https://…" }
 // A web app cannot open the pages of other sites itself.
 import { callDatabase } from '../_shared/database.ts';
-import { loadPage, type Page, PageError } from './load-page.ts';
+import { loadPage, PageError } from './load-page.ts';
+import { loadPicture } from './load-picture.ts';
 import { loadThroughDatabase } from './load-through-database.ts';
-import { nameFromLinks, type Product, readProduct } from './read-product.ts';
+import { nameFromLinks, type Product, readPictureLink, readProduct } from './read-product.ts';
 import { readLink } from './safe-link.ts';
 
 /** Safe for any site, because a browser never adds the session of the app by itself. */
@@ -33,16 +34,21 @@ Deno.serve(async (request) => {
   return answer(200, await findProduct(link));
 });
 
-async function findProduct(link: URL): Promise<Product> {
+async function findProduct(link: URL): Promise<Product & { picture: string | null }> {
   const page =
     (await attempt(link, () => loadPage(link, resolve))) ??
     (await attempt(link, () => loadThroughDatabase(link, callDatabase)));
-  return page
-    ? readProduct(page.html, page.visited)
-    : { name: nameFromLinks([link]), priceCents: null };
+  if (!page) {
+    return { name: nameFromLinks([link]), priceCents: null, picture: null };
+  }
+  const pictureLink = readPictureLink(page.html, page.visited[page.visited.length - 1]);
+  return {
+    ...readProduct(page.html, page.visited),
+    picture: pictureLink && (await attempt(pictureLink, () => loadPicture(pictureLink, resolve))),
+  };
 }
 
-async function attempt({ hostname }: URL, load: () => Promise<Page | null>): Promise<Page | null> {
+async function attempt<T>({ hostname }: URL, load: () => Promise<T | null>): Promise<T | null> {
   try {
     return await load();
   } catch (error) {

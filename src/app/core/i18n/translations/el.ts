@@ -312,6 +312,7 @@ export const el: Translations = {
   'wishlist.lookedUp': 'Συμπληρώθηκε. Έλεγξε την τιμή.',
   'wishlist.noPrice': 'Δεν βρήκαμε τιμή. Γράψε την εσύ.',
   'wishlist.notReadable': 'Δεν διαβάζεται. Συμπλήρωσέ το εσύ.',
+  'wishlist.removePicture': 'Αφαίρεση της φωτογραφίας',
   'wishlist.openShop': 'Άνοιγμα στο {{ shop }}: {{ item }}',
   'wishlist.deleteItem': 'Διαγραφή: {{ item }}',
   'wishlist.note': 'Σημείωση',

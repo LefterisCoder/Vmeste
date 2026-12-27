@@ -430,6 +430,7 @@ export type Database = {
           name: string;
           note: string;
           owner: string;
+          picture: string | null;
           price_cents: number | null;
           surprise: boolean;
         };
@@ -443,6 +444,7 @@ export type Database = {
           name: string;
           note?: string;
           owner: string;
+          picture?: string | null;
           price_cents?: number | null;
           surprise?: boolean;
         };
@@ -455,6 +457,7 @@ export type Database = {
           name?: string;
           note?: string;
           owner?: string;
+          picture?: string | null;
           price_cents?: number | null;
           surprise?: boolean;
         };

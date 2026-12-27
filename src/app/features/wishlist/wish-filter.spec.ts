@@ -6,6 +6,7 @@ const wish = (changes: Partial<Wish>): Wish => ({
   name: 'Name',
   note: '',
   link: null,
+  picture: null,
   priceCents: 1000,
   owner: 'both',
   surprise: false,

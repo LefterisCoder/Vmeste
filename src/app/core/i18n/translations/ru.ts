@@ -310,6 +310,7 @@ export const ru: Translations = {
   'wishlist.lookedUp': 'Заполнено. Проверь цену.',
   'wishlist.noPrice': 'Цена не нашлась. Впиши её.',
   'wishlist.notReadable': 'Не читается. Впиши данные.',
+  'wishlist.removePicture': 'Убрать фото',
   'wishlist.openShop': 'Открыть на {{ shop }}: {{ item }}',
   'wishlist.deleteItem': 'Удалить: {{ item }}',
   'wishlist.note': 'Заметка',

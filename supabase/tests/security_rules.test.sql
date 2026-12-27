@@ -57,9 +57,13 @@ delete from realtime.messages;
 select pg_temp.sign_in('a');
 select lives_ok($$ insert into wishes (id, name, owner, surprise, price_cents) values
   ('10000000-0000-4000-8000-000000000002', 'Secret', 'b', true, 4500) $$, 'A adds a surprise');
-select lives_ok($$ update wishes set name = 'Bigger secret', bought = true, link = 'https://shop.gr/secret'
+select lives_ok($$ update wishes set name = 'Bigger secret', bought = true, link = 'https://shop.gr/secret',
+  picture = 'data:image/jpeg;base64,/9j/4A=='
   where id = '10000000-0000-4000-8000-000000000002' $$, 'A changes the surprise');
 select throws_ok($$ update wishes set link = 'javascript:alert(1)' $$, '23514', null, 'a link is a web address');
+select throws_ok($$ update wishes set picture = 'https://shop.gr/lamp.jpg' $$, '23514', null, 'a picture never comes from somewhere else');
+select throws_ok($$ update wishes set picture = 'data:image/svg+xml;base64,/9j/4A==' $$, '23514', null, 'or one with code');
+select throws_ok($$ update wishes set picture = 'data:image/jpeg;base64,' || repeat('A', 40000) $$, '23514', null, 'or a big one');
 select is((select count(*) from wishes)::int, 2, 'A sees both');
 reset role;
 select is(pg_temp.pings(), 'person:a wishes, person:a wishes', 'only A hears about the surprise');

@@ -16,6 +16,7 @@ describe('MockWishlistRepository', () => {
     priceCents: 9000,
     note: '',
     link: null,
+    picture: null,
     owner: 'both',
     surprise: true,
   } as const;
