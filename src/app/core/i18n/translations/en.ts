@@ -396,7 +396,7 @@ export const en = {
   'settings.shoppingAlertsNote':
     'One message for everything {{ name }} adds, about a minute later.',
   'settings.wishlistAlerts': 'New wishes',
-  'settings.wishlistAlertsNote': 'The same for wishes. Surprises stay secret.',
+  'settings.wishlistAlertsNote': 'A message for each wish, straight away. Surprises stay secret.',
   'settings.setUp': 'Set up on this iPhone',
 
   'setUp.intro':

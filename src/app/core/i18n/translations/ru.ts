@@ -397,7 +397,7 @@ export const ru: Translations = {
   'settings.shoppingAlertsNote':
     'Одно сообщение обо всём сразу, примерно через минуту. От: {{ name }}.',
   'settings.wishlistAlerts': 'Новые желания',
-  'settings.wishlistAlertsNote': 'То же самое для желаний. Сюрпризы остаются в секрете.',
+  'settings.wishlistAlertsNote': 'Сообщение о каждом желании, сразу. Сюрпризы остаются в секрете.',
   'settings.setUp': 'Настроить на этом iPhone',
 
   'setUp.intro':

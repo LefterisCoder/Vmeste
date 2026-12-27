@@ -53,15 +53,43 @@ select pg_temp.sign_in('a');
 select pg_temp.add(1, 'Tent', 'both');
 select pg_temp.add(2, 'Lamp', 'a');
 select set_config('role', 'service_role', true);
-select is(pg_temp.due('20 seconds'), '', 'more may follow');
-select is(pg_temp.due('30 seconds'), 'b1 Ada ["Tent", "Lamp"]', 'one message, for the other person');
-select is(pg_temp.due('31 seconds'), '', 'only once');
+select is(pg_temp.due('0 seconds'), 'b1 Ada ["Tent", "Lamp"]', 'at once, for the other person');
+select is(pg_temp.due('1 minute'), '', 'only once');
 select lives_ok($$ select return_new_wishes('https://web.push.apple.com/b1',
   array[pg_temp.item(1), pg_temp.item(2)], now()) $$, 'it could not be sent');
 select pg_temp.sign_in('a');
 update wishes set bought = true where id = pg_temp.item(1);
 select set_config('role', 'service_role', true);
 select is(pg_temp.due('1 minute'), 'b1 Ada ["Lamp"]', 'so it is tried again, without what was bought');
+
+-- Without waiting for the schedule --------------------------------------------------------------
+select set_config('role', 'postgres', true);
+delete from vault.secrets where name in ('project_url', 'matches_schedule');
+select vault.create_secret('https://project.test', 'project_url');
+select vault.create_secret('secret', 'matches_schedule');
+create function pg_temp.calls() returns bigint language sql security definer as $$
+  select count(*) from net.http_request_queue
+  where url = 'https://project.test/functions/v1/shopping-alerts'
+$$;
+select pg_temp.sign_in('a');
+select pg_temp.add(9, 'Kite', 'a');
+select set_config('role', 'postgres', true);
+select is(pg_temp.calls(), 1::bigint, 'a new wish asks for the message itself');
+delete from private.new_wishes;
+select pg_temp.sign_in('a');
+select pg_temp.add(3, 'Ring', 'b', true);
+select set_config('role', 'postgres', true);
+select is(pg_temp.calls(), 1::bigint, 'a surprise does not');
+delete from public.wishes where id = pg_temp.item(3);
+alter function private.call_shopping_alerts() rename to call_moved;
+select pg_temp.sign_in('a');
+select lives_ok($$ select pg_temp.add(3, 'Vase', 'a') $$, 'a wish is saved when that goes wrong');
+select set_config('role', 'service_role', true);
+select is(pg_temp.due('1 minute'), 'b1 Ada ["Vase"]', 'and the schedule still finds it');
+select set_config('role', 'postgres', true);
+alter function private.call_moved() rename to call_shopping_alerts;
+delete from public.wishes where id = pg_temp.item(3);
+delete from net.http_request_queue;
 
 -- Surprises ------------------------------------------------------------------------------------
 select pg_temp.sign_in('a');
@@ -93,6 +121,7 @@ select set_config('role', 'service_role', true);
 select is(pg_temp.due('1 minute'), '', 'nothing about a wish that is gone');
 
 select set_config('role', 'postgres', true);
+delete from net.http_request_queue;
 select lives_ok('select private.call_shopping_alerts()', 'the call works');
 select is_empty('select 1 from net.http_request_queue where url like ''%shopping-alerts''',
   'and asks for nothing when nothing is due');

@@ -404,7 +404,8 @@ export const el: Translations = {
   'settings.shoppingAlertsNote':
     'Ένα μήνυμα για όλα μαζί, περίπου ένα λεπτό μετά. Από: {{ name }}.',
   'settings.wishlistAlerts': 'Νέες επιθυμίες',
-  'settings.wishlistAlertsNote': 'Το ίδιο για τις επιθυμίες. Οι εκπλήξεις μένουν μυστικές.',
+  'settings.wishlistAlertsNote':
+    'Ένα μήνυμα για κάθε επιθυμία, αμέσως. Οι εκπλήξεις μένουν μυστικές.',
   'settings.setUp': 'Ρύθμιση σε αυτό το iPhone',
 
   'setUp.intro':
