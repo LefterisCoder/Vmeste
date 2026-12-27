@@ -1,0 +1,19 @@
+<ul [attr.aria-label]="i18n.translate('supermarket.suggestions')">
+  @for (suggestion of suggestions(); track suggestion.product.name.en) {
+    <li>
+      <!-- Keeps the keyboard open while tapping. -->
+      <button
+        type="button"
+        [disabled]="suggestion.onList"
+        (mousedown)="$event.preventDefault()"
+        (click)="chosen.emit(suggestion.product)"
+      >
+        <app-picture [name]="suggestion.picture" />
+        <span class="name">{{ suggestion.name }}</span>
+        <span class="where">
+          {{ suggestion.onList ? i18n.translate('supermarket.onList') : suggestion.aisle }}
+        </span>
+      </button>
+    </li>
+  }
+</ul>

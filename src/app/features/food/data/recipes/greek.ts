@@ -6,6 +6,7 @@ import { atHome, step, toBuy } from '../recipe-parts';
 export const GREEK_RECIPES: readonly RecipeDetails[] = [
   {
     id: 'spetzofai',
+    picture: 'hot-pepper',
     cuisine: 'greek',
     name: { el: 'Σπετσοφάι', en: 'Spetzofai', ru: 'Спецофаи' },
     minutes: 55,
@@ -68,6 +69,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'greek-salad',
+    picture: 'green-salad',
     cuisine: 'greek',
     name: { el: 'Ελληνική σαλάτα', en: 'Greek salad', ru: 'Греческий салат' },
     minutes: 10,
@@ -108,6 +110,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'shrimp-saganaki',
+    picture: 'shrimp',
     cuisine: 'greek',
     name: { el: 'Γαρίδες σαγανάκι', en: 'Shrimp saganaki', ru: 'Креветки саганаки' },
     minutes: 30,
@@ -167,6 +170,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'fasolada',
+    picture: 'beans',
     cuisine: 'greek',
     name: { el: 'Φασολάδα', en: 'Fasolada', ru: 'Фасолада' },
     minutes: 90,
@@ -218,6 +222,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'avgolemono',
+    picture: 'lemon',
     cuisine: 'greek',
     name: { el: 'Σούπα αυγολέμονο', en: 'Avgolemono soup', ru: 'Суп авголемоно' },
     minutes: 50,
@@ -270,6 +275,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'moussaka',
+    picture: 'eggplant',
     cuisine: 'greek',
     name: { el: 'Μουσακάς', en: 'Moussaka', ru: 'Мусака' },
     minutes: 150,
@@ -352,6 +358,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'pastitsio',
+    picture: 'spaghetti',
     cuisine: 'greek',
     name: { el: 'Παστίτσιο', en: 'Pastitsio', ru: 'Пастицио' },
     minutes: 130,
@@ -433,6 +440,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'gemista',
+    picture: 'bell-pepper',
     cuisine: 'greek',
     name: {
       el: 'Γεμιστά',
@@ -507,6 +515,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'chicken-souvlaki',
+    picture: 'stuffed-flatbread',
     cuisine: 'greek',
     name: {
       el: 'Σουβλάκι κοτόπουλο με τζατζίκι',
@@ -567,6 +576,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'spanakopita',
+    picture: 'pie',
     cuisine: 'greek',
     name: {
       el: 'Σπανακόπιτα',
@@ -632,6 +642,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'keftedes',
+    picture: 'falafel',
     cuisine: 'greek',
     name: {
       el: 'Κεφτεδάκια',
@@ -688,6 +699,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'giouvetsi',
+    picture: 'meat-on-bone',
     cuisine: 'greek',
     name: {
       el: 'Γιουβέτσι με μοσχάρι',
@@ -758,6 +770,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'briam',
+    picture: 'shallow-pan-of-food',
     cuisine: 'greek',
     name: { el: 'Μπριάμ', en: 'Briam (roasted vegetables)', ru: 'Бриам (запечённые овощи)' },
     minutes: 100,
@@ -811,6 +824,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'fakes',
+    picture: 'bowl-with-spoon',
     cuisine: 'greek',
     name: { el: 'Φακές', en: 'Fakes (lentil soup)', ru: 'Факес (чечевичный суп)' },
     minutes: 60,
@@ -860,6 +874,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'lemon-chicken',
+    picture: 'poultry-leg',
     cuisine: 'greek',
     name: {
       el: 'Κοτόπουλο λεμονάτο με πατάτες',
@@ -916,6 +931,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'strapatsada',
+    picture: 'cooking',
     cuisine: 'greek',
     name: {
       el: 'Στραπατσάδα',
@@ -963,6 +979,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'stifado',
+    picture: 'onion',
     cuisine: 'greek',
     name: { el: 'Μοσχάρι στιφάδο', en: 'Beef stifado', ru: 'Стифадо из говядины' },
     minutes: 160,
@@ -1029,6 +1046,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'dolmadakia',
+    picture: 'leafy-green',
     cuisine: 'greek',
     name: {
       el: 'Ντολμαδάκια',
@@ -1100,6 +1118,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'gigantes',
+    picture: 'beans',
     cuisine: 'greek',
     name: {
       el: 'Γίγαντες πλακί',
@@ -1173,6 +1192,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'soutzoukakia',
+    picture: 'falafel',
     cuisine: 'greek',
     name: {
       el: 'Σουτζουκάκια',
@@ -1246,6 +1266,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'tyropita',
+    picture: 'cheese-wedge',
     cuisine: 'greek',
     name: { el: 'Τυρόπιτα', en: 'Tyropita (cheese pie)', ru: 'Тиропита (пирог с сыром)' },
     minutes: 80,
@@ -1306,6 +1327,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'kolokithokeftedes',
+    picture: 'cucumber',
     cuisine: 'greek',
     name: {
       el: 'Κολοκυθοκεφτέδες',
@@ -1362,6 +1384,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'psari-plaki',
+    picture: 'fish',
     cuisine: 'greek',
     name: { el: 'Ψάρι πλακί', en: 'Psari plaki (baked fish)', ru: 'Псари плаки (запечённая рыба)' },
     minutes: 80,
@@ -1426,6 +1449,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'revithada',
+    picture: 'pot-of-food',
     cuisine: 'greek',
     name: { el: 'Ρεβιθάδα', en: 'Revithada (chickpea stew)', ru: 'Ревитада (рагу из нута)' },
     minutes: 190,
@@ -1477,6 +1501,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'loukoumades',
+    picture: 'doughnut',
     cuisine: 'greek',
     name: {
       el: 'Λουκουμάδες',
@@ -1532,6 +1557,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'spanakorizo',
+    picture: 'cooked-rice',
     cuisine: 'greek',
     name: {
       el: 'Σπανακόρυζο',
@@ -1598,6 +1624,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'fasolakia',
+    picture: 'pea-pod',
     cuisine: 'greek',
     name: {
       el: 'Φασολάκια λαδερά',
@@ -1665,6 +1692,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'arakas',
+    picture: 'pea-pod',
     cuisine: 'greek',
     name: {
       el: 'Αρακάς με άνηθο',
@@ -1722,6 +1750,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'youvarlakia',
+    picture: 'pot-of-food',
     cuisine: 'greek',
     name: {
       el: 'Γιουβαρλάκια αυγολέμονο',
@@ -1782,6 +1811,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'makaronia-me-kima',
+    picture: 'spaghetti',
     cuisine: 'greek',
     name: {
       el: 'Μακαρόνια με κιμά',
@@ -1850,6 +1880,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'kokkinisto',
+    picture: 'cut-of-meat',
     cuisine: 'greek',
     name: {
       el: 'Μοσχαράκι κοκκινιστό',
@@ -1919,6 +1950,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'fava',
+    picture: 'bowl-with-spoon',
     cuisine: 'greek',
     name: {
       el: 'Φάβα Σαντορίνης',
@@ -1972,6 +2004,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'dakos',
+    picture: 'tomato',
     cuisine: 'greek',
     name: {
       el: 'Ντάκος',
@@ -2015,6 +2048,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'baked-sardines',
+    picture: 'fish',
     cuisine: 'greek',
     name: { el: 'Σαρδέλες στον φούρνο', en: 'Baked sardines', ru: 'Сардины в духовке' },
     minutes: 40,
@@ -2063,6 +2097,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'shrimp-orzo',
+    picture: 'shrimp',
     cuisine: 'greek',
     name: { el: 'Κριθαρότο με γαρίδες', en: 'Orzo with shrimp', ru: 'Орзо с креветками' },
     minutes: 35,
@@ -2125,6 +2160,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'papoutsakia',
+    picture: 'eggplant',
     cuisine: 'greek',
     name: {
       el: 'Μελιτζάνες παπουτσάκια',
@@ -2193,6 +2229,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'rizogalo',
+    picture: 'bowl-with-spoon',
     cuisine: 'greek',
     name: { el: 'Ρυζόγαλο', en: 'Rizogalo (rice pudding)', ru: 'Ризогало (рисовый пудинг)' },
     minutes: 45,
@@ -2241,6 +2278,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'portokalopita',
+    picture: 'tangerine',
     cuisine: 'greek',
     name: {
       el: 'Πορτοκαλόπιτα',
@@ -2309,6 +2347,7 @@ export const GREEK_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'semolina-halva',
+    picture: 'custard',
     cuisine: 'greek',
     name: { el: 'Χαλβάς σιμιγδαλένιος', en: 'Semolina halva', ru: 'Халва из манки' },
     minutes: 35,

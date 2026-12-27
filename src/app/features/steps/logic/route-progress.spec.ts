@@ -1,5 +1,5 @@
 import { RouteStop } from '../data/walk-route';
-import { nextStop, routeProgress } from './route-progress';
+import { nextStop, pointAt, routeProgress } from './route-progress';
 
 const GOAL = 20_000;
 const stop = (x: number, name: string | null): RouteStop => ({
@@ -44,5 +44,16 @@ describe('nextStop', () => {
     expect(next(19_999)).toBe('End');
     expect(next(20_000)).toBeNull();
     expect(next(30_000)).toBeNull();
+  });
+});
+
+describe('pointAt', () => {
+  it.each([
+    [0, 0],
+    [0.45, 45],
+    [0.5, 50],
+    [1, 100],
+  ])('finds the place at %d of the line', (share, x) => {
+    expect(pointAt(stops, share)).toEqual({ x, y: 0 });
   });
 });

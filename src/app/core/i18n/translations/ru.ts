@@ -22,16 +22,17 @@ export const ru: Translations = {
 
   'today.dinner': 'Ужин',
   'today.noDinner': 'Пока ничего не выбрано',
-  'today.choose': 'Выбрать вместе',
+  'today.choose': 'Выбрать',
   'today.toBuy': 'Купить',
+  'today.list': 'Список',
   'today.nothingToBuy': 'Покупать нечего',
   'today.more': 'и ещё {{ count }}',
   'today.tasksToday': 'На сегодня: {{ count }}',
   'today.tasksOpen': 'Всего: {{ count }}',
   'today.noTasks': 'Дел нет',
-  'today.addTask': 'Добавить дело',
+  'today.addTask': 'Добавить',
   'today.noTrip': 'Поездок пока нет',
-  'today.planTrip': 'Куда поедем?',
+  'today.planTrip': 'Добавить',
   'today.steps': 'Наши шаги',
   'today.busy': 'Мы заняты',
   'today.loading': 'Загружаем ваш день',
@@ -149,7 +150,7 @@ export const ru: Translations = {
   'food.error': 'Не удалось загрузить рецепты.',
   'food.stale': 'Не удалось получить новые рецепты. Показаны последние сохранённые.',
 
-  'credits.title': 'Источники карт',
+  'credits.title': 'Картинки и карты',
 
   'dinner.title': 'Ужин сегодня',
   'dinner.yes': 'Да, хочу',
@@ -226,7 +227,7 @@ export const ru: Translations = {
   'supermarket.price': '≈ {{ price }}',
   'supermarket.priceFor': '≈ {{ price }} / {{ amount }}',
   'supermarket.samePack': 'В той же упаковке',
-  'supermarket.total': 'Примерно {{ price }} всего',
+  'supermarket.total': 'Всего, вместе с отмеченным',
   'supermarket.totalNote':
     'Вместе с отмеченным. Оценка по обычным ценам супермаркетов в Греции ({{ month }}). Зависит от марки и скидок.',
   'supermarket.withoutPrice': 'Не учтено, потому что мы не знаем цену: {{ names }}.',

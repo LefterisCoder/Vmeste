@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { People, PersonId } from '../../core/people/people';
 
-/** One dot, or two overlapping ones, in the colours of the people it stands for. */
+/** One dot, or two next to each other, in the colours of the people it stands for. */
 @Component({
   selector: 'app-person-mark',
   host: { role: 'img', '[attr.aria-label]': 'label() ?? names()' },
@@ -13,17 +13,14 @@ import { People, PersonId } from '../../core/people/people';
   styles: `
     :host {
       display: inline-flex;
+      gap: 0.1875rem;
       flex-shrink: 0;
     }
 
     span {
-      width: var(--mark-size, 0.75rem);
-      height: var(--mark-size, 0.75rem);
+      width: 0.5625rem;
+      height: 0.5625rem;
       border-radius: 50%;
-    }
-
-    span + span {
-      margin-left: calc(var(--mark-size, 0.75rem) * -0.45);
     }
   `,
 })

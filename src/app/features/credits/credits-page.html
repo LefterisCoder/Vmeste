@@ -1,0 +1,14 @@
+<header class="page-header page-header--back">
+  <a class="back" routerLink="/settings" [attr.aria-label]="i18n.translate('matches.back')">
+    <app-icon name="back" />
+  </a>
+  <h1 class="page-title">{{ i18n.translate('credits.title') }}</h1>
+</header>
+
+<ul>
+  @for (credit of credits; track credit.url) {
+    <li>
+      <a lang="en" [href]="credit.url" target="_blank" rel="noopener">{{ credit.name }}</a>
+    </li>
+  }
+</ul>

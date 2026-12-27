@@ -22,16 +22,17 @@ export const el: Translations = {
 
   'today.dinner': 'Βραδινό',
   'today.noDinner': 'Δεν έχουμε διαλέξει ακόμα',
-  'today.choose': 'Διαλέξτε μαζί',
+  'today.choose': 'Διαλέξτε',
   'today.toBuy': 'Για ψώνια',
+  'today.list': 'Λίστα',
   'today.nothingToBuy': 'Δεν χρειάζεται τίποτα',
   'today.more': 'και άλλα {{ count }}',
   'today.tasksToday': 'Για σήμερα: {{ count }}',
   'today.tasksOpen': 'Εκκρεμούν: {{ count }}',
   'today.noTasks': 'Καμία δουλειά',
-  'today.addTask': 'Πρόσθεσε μια δουλειά',
+  'today.addTask': 'Προσθήκη',
   'today.noTrip': 'Κανένα ταξίδι ακόμα',
-  'today.planTrip': 'Πού θα πάτε;',
+  'today.planTrip': 'Προσθήκη',
   'today.steps': 'Τα βήματά μας',
   'today.busy': 'Είμαστε απασχολημένοι',
   'today.loading': 'Φορτώνει η μέρα σας',
@@ -149,7 +150,7 @@ export const el: Translations = {
   'food.error': 'Δεν φορτώθηκαν οι συνταγές.',
   'food.stale': 'Δεν ήρθαν οι νέες συνταγές. Βλέπεις τις τελευταίες που έχουμε.',
 
-  'credits.title': 'Πηγές των χαρτών',
+  'credits.title': 'Εικόνες και χάρτες',
 
   'dinner.title': 'Απόψε',
   'dinner.yes': 'Ναι, το θέλω',
@@ -228,7 +229,7 @@ export const el: Translations = {
   'supermarket.price': '≈ {{ price }}',
   'supermarket.priceFor': '≈ {{ price }} / {{ amount }}',
   'supermarket.samePack': 'Στην ίδια συσκευασία',
-  'supermarket.total': 'Περίπου {{ price }} συνολικά',
+  'supermarket.total': 'Σύνολο, με όσα τσέκαρες',
   'supermarket.totalNote':
     'Μαζί με όσα τσέκαρες. Εκτίμηση από συνηθισμένες τιμές σούπερ μάρκετ στην Ελλάδα ({{ month }}). Αλλάζει με τη μάρκα και τις προσφορές.',
   'supermarket.withoutPrice': 'Δεν μετράνε, γιατί δεν ξέρουμε την τιμή: {{ names }}.',

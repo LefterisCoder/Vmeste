@@ -8,20 +8,51 @@
   white-space: nowrap;
 }
 
-/* Amber is too pale for WCAG's 3:1 on light surfaces, so person B always gets a thin ink outline. */
 .person-mark {
   background: var(--color-person-a);
 
   &[data-person='b'] {
     background: var(--color-person-b);
-    box-shadow: inset 0 0 0 1px var(--color-ink);
+  }
+}
+
+/* The sum of a list, always in view above the tab bar. */
+.total-bar {
+  position: sticky;
+  bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  margin-top: auto;
+  padding: 0.5rem var(--space-page);
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+
+  strong {
+    color: var(--color-ink);
+    font-size: 1.375rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+/* In landscape the list needs the height more than the total does. */
+@media (max-height: 480px) {
+  .total-bar {
+    position: static;
   }
 }
 
 /* Stands in for content that is loading. */
 .skeleton {
   border-radius: var(--radius-field);
-  background: var(--color-selected);
+  background: var(--color-field);
   animation: skeleton-pulse 1.2s ease-in-out infinite alternate;
 }
 

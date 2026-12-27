@@ -77,10 +77,9 @@ export const routes: Routes = [
           import('./features/settings/settings-page').then((m) => m.SettingsPage),
       },
       {
-        path: 'map-credits',
+        path: 'credits',
         title: titleKey('credits.title'),
-        loadComponent: () =>
-          import('./features/map-credits/map-credits-page').then((m) => m.MapCreditsPage),
+        loadComponent: () => import('./features/credits/credits-page').then((m) => m.CreditsPage),
       },
     ],
   },

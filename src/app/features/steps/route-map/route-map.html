@@ -1,12 +1,12 @@
 <svg
-  viewBox="0 0 390 320"
+  [attr.viewBox]="viewBox()"
   role="img"
   [attr.aria-label]="i18n.translate('steps.map', { route: title() })"
 >
   <image x="0" y="-100" width="390" height="420" [attr.href]="image()" />
 
-  <polyline class="line line--outline" [attr.points]="line()" />
-  <polyline class="line" [attr.points]="line()" />
+  <polyline class="line line--halo" [attr.points]="line()" />
+  <polyline class="line line--left" [attr.points]="line()" />
   <polyline
     class="line line--a"
     pathLength="100"
@@ -21,10 +21,10 @@
   />
 
   @for (stop of stops(); track $index) {
-    <circle [attr.cx]="stop.x" [attr.cy]="stop.y" r="5" />
+    <circle [attr.cx]="stop.x" [attr.cy]="stop.y" r="4" />
     <text [attr.x]="stop.labelX" [attr.y]="stop.labelY" [attr.text-anchor]="stop.anchor">
       {{ stop.name }}
     </text>
   }
-  <text class="source" x="384" y="315" text-anchor="end">© OpenStreetMap</text>
+  <text class="source" x="382" [attr.y]="sourceY()" text-anchor="end">© OpenStreetMap</text>
 </svg>

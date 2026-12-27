@@ -1,4 +1,4 @@
-<header class="page-header">
+<header class="page-header page-header--back">
   <a class="back" routerLink="/food" [attr.aria-label]="i18n.translate('recipe.back')">
     <app-icon name="back" />
   </a>
@@ -19,6 +19,7 @@
         (decided)="vote(card.id, $event)"
       >
         <div class="card">
+          <app-picture [name]="card.picture" />
           <h2 aria-live="polite">{{ card.name }}</h2>
           <p class="details">
             <span>{{ card.time }}</span> · <span>{{ card.calories }}</span> ·
@@ -67,6 +68,7 @@
         @for (match of matches(); track match.id) {
           <li>
             <a [routerLink]="['/food', match.id]">
+              <app-picture [name]="match.picture" />
               <span class="name">{{ match.name }}</span>
               <span class="details">
                 <span>{{ match.time }}</span> · <span>{{ match.calories }}</span>

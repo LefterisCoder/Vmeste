@@ -15,7 +15,7 @@ import { formatClock, isRunning, timeLeft, toggleTimer } from '../session/timer-
       </p>
       <span class="clock" role="timer">{{ clock() }}</span>
     </div>
-    <button type="button" class="button button--primary" (click)="toggle()">{{ action() }}</button>
+    <button type="button" class="button" (click)="toggle()">{{ action() }}</button>
   `,
   styleUrl: './step-timer.scss',
 })

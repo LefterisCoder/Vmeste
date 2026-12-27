@@ -55,7 +55,14 @@ export class StepsPage {
   protected readonly people = computed(() =>
     this.#people.profiles().map(({ id, displayName }) => {
       const entry = this.#entry(id, this.selected());
-      return { id, displayName, steps: effectiveSteps(entry), updatedAt: entry?.updatedAt ?? null };
+      const steps = effectiveSteps(entry);
+      return {
+        id,
+        displayName,
+        steps,
+        share: Math.min(100, ((steps ?? 0) / this.goal) * 100),
+        updatedAt: entry?.updatedAt ?? null,
+      };
     }),
   );
   protected readonly total = computed(() =>

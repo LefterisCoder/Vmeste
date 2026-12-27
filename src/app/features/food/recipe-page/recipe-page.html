@@ -4,7 +4,8 @@
       <a class="round" routerLink="/food" [attr.aria-label]="i18n.translate('recipe.back')">
         <app-icon name="back" />
       </a>
-      @if (recipe()) {
+      @if (recipe(); as recipe) {
+        <app-picture [name]="recipe.picture" />
         <button
           type="button"
           class="round like"
@@ -65,6 +66,9 @@
                 [checked]="ingredient.have"
                 (change)="setHave(ingredient.id, checkbox.checked)"
               />
+              @if (ingredient.picture; as picture) {
+                <app-picture [name]="picture" />
+              }
               <span class="name">{{ ingredient.label }}</span>
               <span class="amount">
                 {{ ingredient.amountLabel }}

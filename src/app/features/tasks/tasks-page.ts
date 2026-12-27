@@ -27,6 +27,8 @@ import { Task } from './data/task';
 import { TASKS_REPOSITORY } from './data/tasks-repository';
 import { groupTasks, isLate, TaskGroupId, whenToDo } from './group-tasks';
 import { TaskSheet } from './task-sheet/task-sheet';
+import { pictureForText } from '../../shared/picture/picture-for-text';
+import { Picture } from '../../shared/picture/picture';
 
 const GROUP_NAMES: Readonly<Record<TaskGroupId, TranslationKey>> = {
   today: 'day.today',
@@ -39,6 +41,7 @@ const GROUP_NAMES: Readonly<Record<TaskGroupId, TranslationKey>> = {
 @Component({
   selector: 'app-tasks-page',
   imports: [
+    Picture,
     Icon,
     LoadError,
     OfflineNotice,
@@ -89,6 +92,7 @@ export class TasksPage {
         return {
           task,
           late,
+          picture: pictureForText(task.title) ?? ('memo' as const),
           when: late && when ? this.i18n.translate('tasks.late', { when }) : when,
           people: task.person === 'both' ? (['a', 'b'] as const) : [task.person],
         };

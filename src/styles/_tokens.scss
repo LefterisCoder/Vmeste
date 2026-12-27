@@ -1,32 +1,23 @@
 :root {
-  --color-ink: #12343b;
-  --color-muted: #45626a;
+  --color-ink: #16242e;
+  --color-muted: #5c6870;
   --color-surface: #fff;
-  --color-selected: #e3f1f3;
-  --color-line: #d5e2e4;
-  --color-accent: #2f4fd8;
+  --color-field: #f4f6f7;
+  --color-line: #e1e6e9;
   --color-error: #a82a1e;
 
-  --color-person-a: #2f4fd8;
-  --color-person-b: #f2a31b;
+  --color-person-a: #274c77;
+  --color-person-b: #c98a1b;
+  /* Links and ticked boxes. */
+  --color-accent: var(--color-person-a);
 
-  --color-water: #bfe3e8;
-  --color-food: #dce9c4;
-  --color-on-food-muted: #3b5232;
-  --color-supermarket: #fbe3ae;
-  --color-wishlist: #d9dffa;
-  --color-tasks: #f8dcd3;
-  --color-trips: #f0d9ee;
-
-  --font-family: 'Commissioner Variable', system-ui, sans-serif;
+  /* An iPhone uses its own font, which has Greek and Cyrillic. */
+  --font-family: -apple-system, Inter, system-ui, sans-serif;
 
   --space-page: 1.5rem;
   --touch-target: 2.75rem;
-  --radius-field: 0.875rem;
-  --radius-bar: 0.25rem;
-  --radius-sheet: 1.5rem;
-  --radius-pill: 999px;
-  --brand-bar-height: 2.75rem;
+  --radius-field: 0.625rem;
+  --radius-picture: 0.5rem;
   --tab-bar-height: 4.75rem;
   --page-max-width: 30rem;
 }

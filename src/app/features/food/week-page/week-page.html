@@ -1,4 +1,4 @@
-<header class="page-header">
+<header class="page-header page-header--back">
   <a class="back" routerLink="/food" [attr.aria-label]="i18n.translate('recipe.back')">
     <app-icon name="back" />
   </a>
@@ -16,6 +16,7 @@
       <li>
         @if (day.recipe; as recipe) {
           <a [routerLink]="['/food', recipe.id]">
+            <app-picture [name]="recipe.picture" />
             <span class="day">
               {{ day.name }}
               @if (day.match) {
@@ -40,6 +41,7 @@
           </button>
         } @else {
           <button type="button" class="empty" (click)="open(day.date)">
+            <app-icon name="add" />
             <span class="day">
               {{ day.name }}
               @if (day.match) {

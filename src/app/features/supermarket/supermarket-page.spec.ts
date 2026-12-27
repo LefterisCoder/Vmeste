@@ -51,7 +51,6 @@ describe('SupermarketPage', () => {
       'Dairy and eggs',
       'Cupboard',
       'Drinks',
-      'About €15 in total',
     ]);
     expect(page.text).toContain('6 left');
     expect(page.text).toContain('Village sausage ≈ €2.90 For Spetzofai 300 kcal / 100 g 300 g');
@@ -69,7 +68,8 @@ describe('SupermarketPage', () => {
 
   it('adds up what the list will cost, with what is in the basket', async () => {
     const page = await PageDriver.open(SupermarketPage);
-    expect(page.text).toContain('6 left · Total ≈ €15');
+    expect(page.text).toContain('6 left');
+    expect(page.text).toContain('Total, with what you ticked ≈ €15');
     expect(page.text).toContain('Coffee ≈ €4.50 / 200 g');
     expect(page.text).toContain('supermarket prices in Greece (December 2026)');
     // A product we don't know is named, so that the total doesn't look complete.
@@ -91,7 +91,7 @@ describe('SupermarketPage', () => {
     const page = await PageDriver.open(SupermarketPage);
     expect(page.text).toContain('Chopped tomatoes ≈ €0.90 / 400 g');
     expect(page.text).toContain('Chopped tomatoes In the same pack');
-    expect(page.text).toContain('About €1 in total');
+    expect(page.text).toContain('with what you ticked ≈ €1');
   });
 
   it('adds what was typed, without spaces around it, and clears the field', async () => {
@@ -124,7 +124,7 @@ describe('SupermarketPage', () => {
     );
     expect(page.input('Add an item').value).toBe('');
     expect(document.activeElement).toBe(page.input('Add an item'));
-    expect(page.element.querySelector('.suggestions')).toBeNull();
+    expect(page.element.querySelector('app-suggestion-list')).toBeNull();
   });
 
   it('does not add a suggestion that is already on the list', async () => {

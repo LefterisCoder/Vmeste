@@ -1,21 +1,22 @@
 <h1 class="page-title">{{ i18n.translate('food.title') }}</h1>
 <div class="links">
-  <a routerLink="tonight">{{ i18n.translate('dinner.title') }}</a>
-  <a class="week" routerLink="week">{{ i18n.translate('week.title') }}</a>
+  <a class="button button--strong" routerLink="tonight">{{ i18n.translate('dinner.title') }}</a>
+  <a class="button" routerLink="week">{{ i18n.translate('week.title') }}</a>
 </div>
 <input
   type="search"
+  class="text-field"
   autocomplete="off"
   enterkeyhint="search"
   [attr.aria-label]="i18n.translate('food.search')"
   [placeholder]="i18n.translate('food.search')"
   [formField]="form.query"
 />
-<div class="chips" role="group" [attr.aria-label]="i18n.translate('food.filter')">
+<div class="tabs" role="group" [attr.aria-label]="i18n.translate('food.filter')">
   @for (option of filters; track option.id) {
     <button
       type="button"
-      class="chip"
+      class="tab"
       [attr.aria-pressed]="option.id === filter()"
       (click)="filter.set(option.id)"
     >
@@ -34,6 +35,7 @@
     @for (card of cards(); track card.id) {
       <li>
         <a [routerLink]="card.id">
+          <span class="tile"><app-picture [name]="card.picture" /></span>
           <span class="name">{{ card.name }}</span>
           <span class="time">
             <span>{{ card.time }}</span> · <span>{{ card.calories }}</span>

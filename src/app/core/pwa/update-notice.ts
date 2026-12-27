@@ -49,7 +49,7 @@ import { AppUpdates } from './app-updates';
     }
 
     .button:focus-visible {
-      outline-color: var(--color-person-b);
+      outline-color: var(--color-surface);
     }
   `,
 })

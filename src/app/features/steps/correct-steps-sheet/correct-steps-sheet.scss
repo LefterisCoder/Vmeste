@@ -9,19 +9,10 @@ label {
   font-weight: 600;
 }
 
-input {
-  width: 100%;
-  height: 4rem;
-  padding: 0 1rem;
-  border: 2px solid var(--color-ink);
-  border-radius: var(--radius-field);
-  background: var(--color-surface);
-  font-size: 1.875rem;
-  font-weight: 700;
-
-  &[aria-invalid='true'] {
-    border-color: var(--color-error);
-  }
+.text-field {
+  height: 3.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
 }
 
 .error {

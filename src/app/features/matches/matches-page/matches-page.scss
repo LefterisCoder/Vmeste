@@ -1,26 +1,5 @@
-.page-header {
-  display: flex;
-  align-items: center;
-}
-
-.back {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-ink);
-}
-
-.page-title {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
 .content {
-  padding: 1.25rem var(--space-page)
+  padding: 0.25rem var(--space-page)
     max(var(--space-page), calc(1rem + env(safe-area-inset-bottom)));
 }
 
@@ -57,19 +36,17 @@ li {
 
 .day {
   color: var(--color-muted);
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
 }
 
 .hours {
-  font-size: 1.375rem;
+  font-size: 1.125rem;
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .teams {
   overflow-wrap: anywhere;
-  font-weight: 600;
 }
 
 .competition {

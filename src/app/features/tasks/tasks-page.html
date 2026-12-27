@@ -1,4 +1,4 @@
-<header class="page-header">
+<header class="page-header page-header--back">
   <a class="back" routerLink="/today" [attr.aria-label]="i18n.translate('tasks.back')">
     <app-icon name="back" />
   </a>
@@ -6,11 +6,11 @@
   <button
     #addButton
     type="button"
-    class="icon-button"
-    [attr.aria-label]="i18n.translate('tasks.add')"
+    class="button button--strong button--small"
+    [attr.aria-label]="i18n.translate('supermarket.addButton') + ': ' + i18n.translate('tasks.add')"
     (click)="adding.set(true)"
   >
-    <app-icon name="add" />
+    {{ i18n.translate('supermarket.addButton') }}
   </button>
 </header>
 
@@ -48,6 +48,7 @@
                       (change)="tick(row.task.id, checkbox)"
                     />
                   </label>
+                  <app-picture [name]="row.picture" />
                   <button
                     type="button"
                     class="title"

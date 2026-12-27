@@ -11,7 +11,6 @@ import { I18n } from '../../core/i18n/i18n';
 import { People, PersonId } from '../../core/people/people';
 import { Connectivity } from '../../shared/connectivity/connectivity';
 import { saveFailedMessage } from '../../shared/connectivity/save-failed-message';
-import { Icon } from '../../shared/icon/icon';
 import { liveResource } from '../../shared/live-resource/live-resource';
 import { LoadError } from '../../shared/load-error/load-error';
 import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
@@ -24,6 +23,8 @@ import { Wish, WishOwner } from './data/wish';
 import { WISHLIST_REPOSITORY } from './data/wishlist-repository';
 import { shopOf } from './parse-link';
 import { centsToBuy, filterWishes, WishFilter } from './wish-filter';
+import { pictureForText } from '../../shared/picture/picture-for-text';
+import { Picture } from '../../shared/picture/picture';
 
 const OWNERS: Readonly<Record<WishOwner, readonly PersonId[]>> = {
   a: ['a'],
@@ -33,7 +34,7 @@ const OWNERS: Readonly<Record<WishOwner, readonly PersonId[]>> = {
 
 @Component({
   selector: 'app-wishlist-page',
-  imports: [Icon, LoadError, OfflineNotice, PersonMark, SwipeToRemove, UndoBar, WishSheet],
+  imports: [Picture, LoadError, OfflineNotice, PersonMark, SwipeToRemove, UndoBar, WishSheet],
   templateUrl: './wishlist-page.html',
   styleUrl: './wishlist-page.scss',
 })
@@ -79,6 +80,7 @@ export class WishlistPage {
       id: wish.id,
       wish,
       name: this.i18n.pick(wish.name),
+      picture: pictureForText(this.i18n.pick(wish.name)) ?? 'shopping-bags',
       note: this.i18n.pick(wish.note),
       shop: wish.link ? { link: wish.link, name: shopOf(wish.link) } : null,
       hidden: wish.surprise

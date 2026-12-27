@@ -6,6 +6,7 @@ import { atHome, step, toBuy } from '../recipe-parts';
 export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   {
     id: 'borscht',
+    picture: 'pot-of-food',
     cuisine: 'ukrainian',
     name: { el: 'Μπορς', en: 'Borscht', ru: 'Борщ' },
     minutes: 150,
@@ -85,6 +86,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'varenyky',
+    picture: 'dumpling',
     cuisine: 'ukrainian',
     name: { el: 'Βαρένικι με πατάτα', en: 'Varenyky with potato', ru: 'Вареники с картофелем' },
     minutes: 90,
@@ -142,6 +144,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'holubtsi',
+    picture: 'leafy-green',
     cuisine: 'ukrainian',
     name: { el: 'Χολουμπτσί (λαχανοντολμάδες)', en: 'Holubtsi (cabbage rolls)', ru: 'Голубцы' },
     minutes: 130,
@@ -206,6 +209,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'deruny',
+    picture: 'potato',
     cuisine: 'ukrainian',
     name: { el: 'Ντερουνί (πατατοκεφτέδες)', en: 'Deruny (potato pancakes)', ru: 'Деруны' },
     minutes: 35,
@@ -255,6 +259,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'chicken-kyiv',
+    picture: 'poultry-leg',
     cuisine: 'ukrainian',
     name: { el: 'Κοτόπουλο Κιέβου', en: 'Chicken Kyiv', ru: 'Котлета по-киевски' },
     minutes: 100,
@@ -317,6 +322,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'syrnyky',
+    picture: 'pancakes',
     cuisine: 'ukrainian',
     name: { el: 'Σίρνικι (τηγανίτες με τυρί)', en: 'Syrnyky (cheese pancakes)', ru: 'Сырники' },
     minutes: 25,
@@ -372,6 +378,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'banosh',
+    picture: 'ear-of-corn',
     cuisine: 'ukrainian',
     name: { el: 'Μπάνος (καλαμποκάλευρο με κρέμα)', en: 'Banosh (creamy cornmeal)', ru: 'Банош' },
     minutes: 45,
@@ -431,6 +438,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'nalysnyky',
+    picture: 'pancakes',
     cuisine: 'ukrainian',
     name: {
       el: 'Ναλίσνικι (κρέπες με τυρί)',
@@ -486,6 +494,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'kulish',
+    picture: 'pot-of-food',
     cuisine: 'ukrainian',
     name: { el: 'Κουλίς (κεχρί με πατάτες)', en: 'Kulish (millet and potato stew)', ru: 'Кулеш' },
     minutes: 55,
@@ -537,6 +546,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'pechenia',
+    picture: 'potato',
     cuisine: 'ukrainian',
     name: {
       el: 'Πετσένια (χοιρινό με πατάτες)',
@@ -603,6 +613,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'vinehret',
+    picture: 'green-salad',
     cuisine: 'ukrainian',
     name: { el: 'Βινεγκρέτ (σαλάτα με παντζάρι)', en: 'Vinehret (beetroot salad)', ru: 'Винегрет' },
     minutes: 110,
@@ -649,6 +660,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'lazy-varenyky',
+    picture: 'dumpling',
     cuisine: 'ukrainian',
     name: { el: 'Τεμπέλικα βαρένικι', en: 'Lazy varenyky', ru: 'Ленивые вареники' },
     minutes: 25,
@@ -695,6 +707,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'green-borscht',
+    picture: 'herb',
     cuisine: 'ukrainian',
     name: { el: 'Πράσινο μπορς', en: 'Green borscht', ru: 'Зелёный борщ' },
     minutes: 45,
@@ -756,6 +769,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'kapusniak',
+    picture: 'pot-of-food',
     cuisine: 'ukrainian',
     name: { el: 'Καπουσνιάκ με ξινολάχανο', en: 'Kapusniak (sauerkraut soup)', ru: 'Капустняк' },
     minutes: 110,
@@ -822,6 +836,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'mlyntsi',
+    picture: 'pancakes',
     cuisine: 'ukrainian',
     name: {
       el: 'Μλίντσι (λεπτές κρέπες)',
@@ -879,6 +894,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'pampushky',
+    picture: 'garlic',
     cuisine: 'ukrainian',
     name: { el: 'Παμπούσκι με σκόρδο', en: 'Pampushky (garlic rolls)', ru: 'Пампушки с чесноком' },
     minutes: 125,
@@ -941,6 +957,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'buckwheat-mushrooms',
+    picture: 'brown-mushroom',
     cuisine: 'ukrainian',
     name: { el: 'Φαγόπυρο με μανιτάρια', en: 'Buckwheat with mushrooms', ru: 'Гречка с грибами' },
     minutes: 35,
@@ -993,6 +1010,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'olivier',
+    picture: 'green-salad',
     cuisine: 'ukrainian',
     name: { el: 'Σαλάτα Ολιβιέ', en: 'Olivier salad', ru: 'Салат Оливье' },
     minutes: 70,
@@ -1044,6 +1062,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'medivnyk',
+    picture: 'honey-pot',
     cuisine: 'ukrainian',
     name: {
       el: 'Μεντίβνικ (κέικ με μέλι)',
@@ -1101,6 +1120,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'chicken-noodle-soup',
+    picture: 'steaming-bowl',
     cuisine: 'ukrainian',
     name: { el: 'Κοτόσουπα με φιδέ', en: 'Chicken noodle soup', ru: 'Куриный бульон с вермишелью' },
     minutes: 75,
@@ -1159,6 +1179,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'okroshka',
+    picture: 'cucumber',
     cuisine: 'ukrainian',
     name: { el: 'Οκρόσκα (κρύα σούπα)', en: 'Okroshka (cold soup)', ru: 'Окрошка на кефире' },
     minutes: 40,
@@ -1211,6 +1232,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'sichenyky',
+    picture: 'poultry-leg',
     cuisine: 'ukrainian',
     name: {
       el: 'Κεφτέδες κοτόπουλου με πουρέ',
@@ -1266,6 +1288,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'mushroom-barley-soup',
+    picture: 'brown-mushroom',
     cuisine: 'ukrainian',
     name: {
       el: 'Μανιταρόσουπα με κριθάρι',
@@ -1320,6 +1343,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'goulash-buckwheat',
+    picture: 'cut-of-meat',
     cuisine: 'ukrainian',
     name: { el: 'Γκούλας με φαγόπυρο', en: 'Goulash with buckwheat', ru: 'Гуляш с гречкой' },
     minutes: 115,
@@ -1384,6 +1408,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'braised-cabbage',
+    picture: 'hot-dog',
     cuisine: 'ukrainian',
     name: {
       el: 'Λάχανο με λουκάνικο',
@@ -1445,6 +1470,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'eggplant-spread',
+    picture: 'eggplant',
     cuisine: 'ukrainian',
     name: {
       el: 'Μελιτζάνα σε άλειμμα',
@@ -1502,6 +1528,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'beetroot-prune-salad',
+    picture: 'green-salad',
     cuisine: 'ukrainian',
     name: {
       el: 'Παντζάρια με δαμάσκηνα και καρύδια',
@@ -1547,6 +1574,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'cheese-bake',
+    picture: 'cheese-wedge',
     cuisine: 'ukrainian',
     name: {
       el: 'Ζαπεκάνκα (γλυκό με τυρί)',
@@ -1603,6 +1631,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'sharlotka',
+    picture: 'red-apple',
     cuisine: 'ukrainian',
     name: { el: 'Σαρλότκα (μηλόπιτα)', en: 'Sharlotka (apple cake)', ru: 'Шарлотка с яблоками' },
     minutes: 65,
@@ -1658,6 +1687,7 @@ export const UKRAINIAN_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'kutia',
+    picture: 'bowl-with-spoon',
     cuisine: 'ukrainian',
     name: {
       el: 'Κούτια (γλυκό των Χριστουγέννων)',

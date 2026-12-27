@@ -106,7 +106,7 @@
       <button type="button" class="button" (click)="cancel()">
         {{ i18n.translate('common.cancel') }}
       </button>
-      <button type="submit" class="button button--primary" [disabled]="form().submitting()">
+      <button type="submit" class="button button--strong" [disabled]="form().submitting()">
         {{ i18n.translate(task() ? 'wishlist.saveChanges' : 'tasks.save') }}
       </button>
     </div>

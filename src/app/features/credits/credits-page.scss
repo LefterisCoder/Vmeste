@@ -1,0 +1,19 @@
+ul {
+  margin: 0;
+  padding: 0.5rem var(--space-page) 1.25rem;
+  list-style: none;
+}
+
+li {
+  border-bottom: 1px solid var(--color-line);
+}
+
+li a {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding-block: 0.375rem;
+  color: var(--color-accent);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}

@@ -1,6 +1,7 @@
 import { Amount } from '../../../core/amounts/amount';
 import { LocalizedText } from '../../../core/i18n/language';
 import { PersonId } from '../../../core/people/people';
+import { PictureName } from '../../../shared/picture/picture-names';
 import { Aisle } from '../../supermarket/data/shopping-item';
 
 export interface Ingredient {
@@ -25,6 +26,7 @@ export type Cuisine = 'greek' | 'ukrainian' | 'other';
 /** The part of a recipe that comes with the app. */
 export interface RecipeDetails {
   readonly id: string;
+  readonly picture: PictureName;
   readonly cuisine: Cuisine;
   readonly name: LocalizedText;
   readonly minutes: number;

@@ -19,13 +19,14 @@ import { recipeCard } from '../recipe-card';
 import { RecipePicker } from '../recipe-picker/recipe-picker';
 import { RecipeSessions } from '../session/recipe-sessions';
 import { ingredientsFor } from '../week-ingredients';
+import { Picture } from '../../../shared/picture/picture';
 
 const DAYS = 7;
 
 /** What we eat today and the six days after, with all ingredients in one go. */
 @Component({
   selector: 'app-week-page',
-  imports: [Icon, LoadError, OfflineNotice, RecipePicker, RouterLink],
+  imports: [Picture, Icon, LoadError, OfflineNotice, RecipePicker, RouterLink],
   templateUrl: './week-page.html',
   styleUrl: './week-page.scss',
 })

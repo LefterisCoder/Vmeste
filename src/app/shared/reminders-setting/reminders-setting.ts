@@ -47,7 +47,7 @@ import { Reminders } from '../../core/push/reminders';
     }
 
     h2 {
-      font-size: 1.25rem;
+      font-size: 1.125rem;
       font-weight: 600;
       line-height: 1.25;
     }

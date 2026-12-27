@@ -7,16 +7,18 @@ import { Icon } from '../../../shared/icon/icon';
 import { liveResource } from '../../../shared/live-resource/live-resource';
 import { LoadError } from '../../../shared/load-error/load-error';
 import { OfflineNotice } from '../../../shared/offline-notice/offline-notice';
+import { productPicture } from '../../supermarket/product-picture';
 import { SUPERMARKET_REPOSITORY } from '../../supermarket/data/supermarket-repository';
 import { Recipe } from '../data/recipe';
 import { RECIPES_REPOSITORY } from '../data/recipes-repository';
 import { caloriesIn, caloriesPerPerson } from '../calories';
 import { MAX_SERVINGS, MIN_SERVINGS, scaleAmount } from '../scale-amount';
 import { hasAtHome, RecipeSessions } from '../session/recipe-sessions';
+import { Picture } from '../../../shared/picture/picture';
 
 @Component({
   selector: 'app-recipe-page',
-  imports: [Icon, LoadError, OfflineNotice, RouterLink],
+  imports: [Picture, Icon, LoadError, OfflineNotice, RouterLink],
   templateUrl: './recipe-page.html',
   styleUrl: './recipe-page.scss',
 })
@@ -55,6 +57,7 @@ export class RecipePage {
       return {
         ...ingredient,
         amount,
+        picture: productPicture(ingredient.name.en),
         label: this.i18n.pick(ingredient.name),
         amountLabel: this.i18n.amount(amount),
         calories: this.#calories(Math.round(caloriesIn(ingredient, amount))),

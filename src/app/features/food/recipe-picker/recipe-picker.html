@@ -13,6 +13,7 @@
     </div>
     <input
       type="search"
+      class="text-field"
       autocomplete="off"
       enterkeyhint="search"
       [attr.aria-label]="i18n.translate('food.search')"
@@ -35,6 +36,7 @@
           [disabled]="saving()"
           (click)="choose(card.id)"
         >
+          <app-picture [name]="card.picture" />
           <span class="name">{{ card.name }}</span>
           <span class="details">
             <span>{{ card.time }}</span> · <span>{{ card.calories }}</span>

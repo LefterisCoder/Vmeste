@@ -10,6 +10,7 @@ import { ingredientsFor } from './week-ingredients';
 const NAME = { el: 'Σ', en: 'Soup', ru: 'С' };
 const SOUP: RecipeDetails = {
   id: 'soup',
+  picture: 'pot-of-food',
   cuisine: 'other',
   name: NAME,
   minutes: 10,

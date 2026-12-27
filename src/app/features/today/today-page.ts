@@ -4,7 +4,7 @@ import { STEP_GOAL_TOGETHER } from '../../core/config/goal';
 import { addDays, LocalDate, weekOf } from '../../core/dates/local-date';
 import { Today } from '../../core/dates/today';
 import { I18n } from '../../core/i18n/i18n';
-import { People, PersonId } from '../../core/people/people';
+import { PersonId } from '../../core/people/people';
 import { Icon } from '../../shared/icon/icon';
 import { liveResource } from '../../shared/live-resource/live-resource';
 import { LoadError } from '../../shared/load-error/load-error';
@@ -29,6 +29,12 @@ import { TRIPS_REPOSITORY } from '../trips/data/trips-repository';
 import { isPast, sortTrips, tripProgress, untilTrip } from '../trips/trip-progress';
 import { estimatePrices, totalPrice } from '../supermarket/estimate-prices';
 import { groupByAisle } from '../supermarket/group-by-aisle';
+import { pictureForText } from '../../shared/picture/picture-for-text';
+import { WALK_ROUTES } from '../steps/data/walk-routes';
+import { routeOfTheDay } from '../steps/logic/route-of-the-day';
+import { nextStop, routeProgress } from '../steps/logic/route-progress';
+import { RouteMap } from '../steps/route-map/route-map';
+import { Picture } from '../../shared/picture/picture';
 
 /** How many tasks and things to buy are named. */
 const NAMED_ITEMS = 3;
@@ -36,7 +42,7 @@ const NAMED_ITEMS = 3;
 /** What matters today, from all the other screens. Each part opens its own screen. */
 @Component({
   selector: 'app-today-page',
-  imports: [Icon, LoadError, OfflineNotice, RouterLink, SharedBar],
+  imports: [Picture, Icon, LoadError, OfflineNotice, RouteMap, RouterLink, SharedBar],
   templateUrl: './today-page.html',
   styleUrl: './today-page.scss',
 })
@@ -48,7 +54,6 @@ export class TodayPage {
   readonly #tripsRepository = inject(TRIPS_REPOSITORY);
   readonly #stepsRepository = inject(STEPS_REPOSITORY);
   readonly #matchesRepository = inject(MATCHES_REPOSITORY);
-  readonly #people = inject(People);
   readonly #today = inject(Today).date;
   protected readonly i18n = inject(I18n);
 
@@ -168,29 +173,27 @@ export class TodayPage {
     };
   });
 
+  protected readonly route = computed(() => routeOfTheDay(this.#today(), WALK_ROUTES));
   protected readonly steps = computed(() => {
     const entries = this.#entries.value();
     if (!entries) {
       return undefined;
     }
-    const people = this.#people.profiles().map(({ id, displayName }) => {
-      const entry = entries.find(({ person, date }) => person === id && date === this.#today());
-      const steps = effectiveSteps(entry);
-      return { id, displayName, steps };
-    });
-    const total = people.reduce((sum, { steps }) => sum + (steps ?? 0), 0);
-    const stepsOf = (id: PersonId) => people.find((person) => person.id === id)?.steps ?? 0;
+    const stepsOf = (id: PersonId) =>
+      effectiveSteps(entries.find(({ person, date }) => person === id && date === this.#today())) ??
+      0;
+    const [a, b] = [stepsOf('a'), stepsOf('b')];
+    const stop = nextStop(this.route().stops, a + b, STEP_GOAL_TOGETHER);
     return {
-      a: stepsOf('a'),
-      b: stepsOf('b'),
+      a,
+      b,
+      progress: routeProgress(a, b, STEP_GOAL_TOGETHER),
       goalNumber: STEP_GOAL_TOGETHER,
-      total: this.i18n.number(total),
+      total: this.i18n.number(a + b),
       goal: this.i18n.number(STEP_GOAL_TOGETHER),
-      people: people.map((person) => ({
-        id: person.id,
-        displayName: person.displayName,
-        steps: person.steps === null ? null : this.i18n.number(person.steps),
-      })),
+      next: stop?.label
+        ? this.i18n.translate('steps.nextStop', { stop: this.i18n.pick(stop.label.name) })
+        : this.i18n.translate('steps.finished'),
     };
   });
 
@@ -207,6 +210,7 @@ export class TodayPage {
         progress && {
           id: next.id,
           name: next.name,
+          picture: pictureForText(next.name) ?? ('luggage' as const),
           when: untilTrip(this.i18n, next, this.#today()),
           progress,
           goalCents: next.goalCents,

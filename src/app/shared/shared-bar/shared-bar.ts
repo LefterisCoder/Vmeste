@@ -12,9 +12,9 @@ import { Component, computed, input } from '@angular/core';
     :host {
       display: flex;
       overflow: hidden;
-      height: 0.75rem;
-      border-radius: var(--radius-pill);
-      background: var(--color-surface);
+      height: 0.3125rem;
+      border-radius: 0.1875rem;
+      background: var(--color-line);
     }
 
     span {

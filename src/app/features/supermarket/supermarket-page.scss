@@ -1,5 +1,10 @@
 :host {
-  --page-tint: var(--color-supermarket);
+  /* Leaves the total in view. */
+  --undo-offset: 3.5rem;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
 .heading {
@@ -11,75 +16,16 @@
 }
 
 .left {
-  font-weight: 600;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
 }
 
 form {
   display: flex;
   gap: 0.5rem;
 
-  input {
+  .text-field {
     flex: 1;
-    min-width: 0;
-    height: 3.25rem;
-    padding: 0 1rem;
-    border: 0;
-    border-radius: var(--radius-field);
-    background: var(--color-surface);
-
-    &::placeholder {
-      color: var(--color-muted);
-      opacity: 1;
-    }
-  }
-}
-
-.suggestions {
-  overflow: hidden;
-  border-radius: var(--radius-field);
-  background: var(--color-surface);
-
-  li + li {
-    border-top: 1px solid var(--color-line);
-  }
-
-  button {
-    display: flex;
-    gap: 0.75rem;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 3rem;
-    padding: 0.375rem 1rem;
-    border: 0;
-    background: none;
-    color: inherit;
-    font-weight: 500;
-    line-height: 1.3;
-    text-align: start;
-    cursor: pointer;
-
-    &:active {
-      background: var(--color-selected);
-    }
-
-    &:focus-visible {
-      outline-offset: -3px;
-    }
-
-    &:disabled {
-      color: var(--color-muted);
-      cursor: default;
-    }
-  }
-
-  .where {
-    flex-shrink: 0;
-    max-width: 45%;
-    color: var(--color-muted);
-    font-size: 0.8125rem;
-    font-weight: 400;
-    text-align: end;
   }
 }
 
@@ -125,6 +71,7 @@ form {
 }
 
 .content {
+  container-type: inline-size;
   padding: 0.25rem var(--space-page) 1rem;
 }
 
@@ -132,14 +79,11 @@ app-load-error {
   margin-top: 1rem;
 }
 
-app-list-total {
-  margin-top: 1.25rem;
-}
-
 h2 {
-  margin: 0.75rem 0 0.125rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  margin: 1rem 0 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 ul {
@@ -148,13 +92,21 @@ ul {
   list-style: none;
 }
 
+section:not(.buy-again) ul {
+  border-top: 1px solid var(--color-line);
+}
+
 /* One line that scrolls sideways, so that the list below stays where it is. */
 .buy-again {
+  h2 {
+    margin-block: 0.25rem 0;
+  }
+
   ul {
     display: flex;
-    gap: 0.5rem;
+    gap: 1.25rem;
     margin-inline: calc(-1 * var(--space-page));
-    padding: 0.25rem var(--space-page) 0.5rem;
+    padding: 0 var(--space-page);
     overflow-x: auto;
     outline: none;
     scroll-padding-inline: var(--space-page);
@@ -171,11 +123,12 @@ ul {
     align-items: center;
     max-width: 14rem;
     min-height: var(--touch-target);
-    padding: 0 1rem 0 0.75rem;
+    padding: 0;
     border: 0;
-    border-radius: var(--radius-pill);
-    background: var(--color-selected);
-    font-weight: 500;
+    background: none;
+    color: var(--color-accent);
+    font-size: 0.9375rem;
+    font-weight: 600;
     cursor: pointer;
   }
 
@@ -185,10 +138,14 @@ ul {
     white-space: nowrap;
   }
 
+  app-picture {
+    --picture-size: 1.5rem;
+  }
+
   app-icon {
     flex-shrink: 0;
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1rem;
+    height: 1rem;
   }
 }
 
@@ -204,12 +161,12 @@ label {
   display: grid;
   flex: 1;
   grid-template-areas:
-    'check name'
-    'check details';
-  grid-template-columns: auto minmax(0, 1fr);
+    'check picture name'
+    'check picture details';
+  grid-template-columns: auto auto minmax(0, 1fr);
   align-items: center;
   align-content: center;
-  column-gap: 0.75rem;
+  column-gap: 0.5rem;
   min-width: 0;
   min-height: 3.125rem;
   padding: 0.375rem 0;
@@ -220,6 +177,8 @@ label {
   display: flex;
   flex-shrink: 0;
   align-items: center;
+  /* The same with and without its buttons, so that ticking moves nothing. */
+  min-height: 3rem;
 
   app-haptic-button {
     width: var(--touch-target);
@@ -231,23 +190,45 @@ label {
     width: 1.75rem;
     height: 1.75rem;
     padding: 0.3125rem;
-    border-radius: 50%;
-    background: var(--color-selected);
+  }
+}
+
+label app-picture {
+  --picture-size: 1.75rem;
+
+  grid-area: picture;
+}
+
+/* With little width, or large text, the amount goes under the name, so names don't break into short pieces. */
+@container (max-width: 18.75rem) {
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+
+  .quantity {
+    grid-row: 2;
+    justify-self: end;
   }
 }
 
 .checkbox {
   grid-area: check;
-  accent-color: var(--color-ink);
 }
 
 .name {
   grid-area: name;
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.3;
+
+  /* Without details the name has the row to itself. */
+  &:last-child {
+    grid-row: 1 / -1;
+  }
 }
 
 .details {
@@ -264,8 +245,6 @@ label {
 /* Always one line, so that the list stays where it is when the price changes. */
 .price {
   overflow: hidden;
-  color: var(--color-ink);
-  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -295,6 +274,12 @@ label {
 .ticked .text {
   color: var(--color-muted);
   text-decoration: line-through;
+}
+
+@media (max-height: 480px) {
+  :host {
+    --undo-offset: 0rem;
+  }
 }
 
 .empty {

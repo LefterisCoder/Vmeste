@@ -2,14 +2,14 @@ import { Component, computed, input } from '@angular/core';
 
 const ICON_PATHS = {
   today:
-    'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
+    'M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4',
   steps:
-    'M5 13V8a3 3 0 0 1 6 0c0 2-1 3-1 5zM5 16h5v1a2.5 2.5 0 0 1-5 0zM14 16v-5a3 3 0 0 1 6 0c0 2-1 3-1 5zM14 19h5a2.5 2.5 0 0 1-5 0z',
-  food: 'M3 11h18a9 9 0 0 1-5 8H8a9 9 0 0 1-5-8zM9 7c-1-1.5 1-2 0-4M14 7c-1-1.5 1-2 0-4',
-  supermarket: 'M3 10h18l-2 10H5zM7 10l4-7M17 10l-4-7M10 14v3M14 14v3',
-  wishlist: 'M3 4h8l10 10-7 7L3 11zM7.5 8h.01',
+    'M4 18c3-1 2-5 6-6s4-5 9-7M2.5 18a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M18.5 4.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',
+  food: 'M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 1-3 4-3 7 0 2 1 3 3 3zM17 13v8',
+  supermarket: 'M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0',
+  wishlist: 'M6 4h12v16l-6-4-6 4z',
   settings:
-    'M4 7h9M19 7h1M4 17h1M11 17h9M18.6 7a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0M10.6 17a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0',
+    'M4 8h9M19 8h1M4 16h1M11 16h9M18.6 8a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0M10.6 16a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0',
   add: 'M12 5v14M5 12h14',
   less: 'M5 12h14',
   back: 'M15 5l-7 7 7 7',
@@ -33,8 +33,8 @@ export type IconName = keyof typeof ICON_PATHS;
   styles: `
     :host {
       display: block;
-      width: 1.625rem;
-      height: 1.625rem;
+      width: 1.5rem;
+      height: 1.5rem;
     }
 
     svg {
@@ -43,7 +43,7 @@ export type IconName = keyof typeof ICON_PATHS;
       height: 100%;
       fill: var(--icon-fill, none);
       stroke: currentColor;
-      stroke-width: 2;
+      stroke-width: var(--icon-stroke, 1.6);
       stroke-linecap: round;
       stroke-linejoin: round;
     }

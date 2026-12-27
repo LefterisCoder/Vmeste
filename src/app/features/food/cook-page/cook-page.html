@@ -1,17 +1,17 @@
 <main>
   <header>
     <a
-      class="stop"
+      class="back"
       [routerLink]="['/food', recipeId()]"
       [attr.aria-label]="i18n.translate('cook.stop')"
     >
       <app-icon name="close" />
     </a>
     @if (steps()) {
-      <div class="views" role="group" [attr.aria-label]="i18n.translate('cook.view')">
+      <div class="tabs" role="group" [attr.aria-label]="i18n.translate('cook.view')">
         <button
           type="button"
-          class="chip"
+          class="tab"
           [attr.aria-pressed]="view.current() === 'oneByOne'"
           (click)="view.use('oneByOne')"
         >
@@ -19,7 +19,7 @@
         </button>
         <button
           type="button"
-          class="chip"
+          class="tab"
           [attr.aria-pressed]="view.current() === 'allSteps'"
           (click)="view.use('allSteps')"
         >

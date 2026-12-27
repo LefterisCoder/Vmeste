@@ -6,6 +6,7 @@ import { atHome, step, toBuy } from '../recipe-parts';
 export const OTHER_RECIPES: readonly RecipeDetails[] = [
   {
     id: 'lemon-pasta',
+    picture: 'lemon',
     cuisine: 'other',
     name: { el: 'Μακαρόνια με λεμόνι', en: 'Lemon pasta', ru: 'Паста с лимоном' },
     minutes: 20,
@@ -54,6 +55,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'carbonara',
+    picture: 'bacon',
     cuisine: 'other',
     name: { el: 'Καρμπονάρα', en: 'Carbonara', ru: 'Карбонара' },
     minutes: 25,
@@ -101,6 +103,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'shakshuka',
+    picture: 'cooking',
     cuisine: 'other',
     name: { el: 'Σακσούκα', en: 'Shakshuka', ru: 'Шакшука' },
     minutes: 35,
@@ -159,6 +162,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'mushroom-risotto',
+    picture: 'brown-mushroom',
     cuisine: 'other',
     name: { el: 'Ριζότο με μανιτάρια', en: 'Mushroom risotto', ru: 'Ризотто с грибами' },
     minutes: 45,
@@ -216,6 +220,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'chicken-curry',
+    picture: 'curry-rice',
     cuisine: 'other',
     name: { el: 'Κοτόπουλο με κάρι', en: 'Chicken curry', ru: 'Куриное карри' },
     minutes: 45,
@@ -274,6 +279,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'egg-fried-rice',
+    picture: 'cooked-rice',
     cuisine: 'other',
     name: { el: 'Τηγανητό ρύζι με αυγό', en: 'Egg fried rice', ru: 'Жареный рис с яйцом' },
     minutes: 45,
@@ -339,6 +345,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'baked-salmon',
+    picture: 'fish',
     cuisine: 'other',
     name: {
       el: 'Σολομός στον φούρνο με πατάτες',
@@ -392,6 +399,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'lasagne',
+    picture: 'spaghetti',
     cuisine: 'other',
     name: { el: 'Λαζάνια', en: 'Lasagne', ru: 'Лазанья' },
     minutes: 125,
@@ -476,6 +484,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'chili',
+    picture: 'hot-pepper',
     cuisine: 'other',
     name: { el: 'Τσίλι με κιμά', en: 'Chili con carne', ru: 'Чили кон карне' },
     minutes: 60,
@@ -546,6 +555,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'chicken-tacos',
+    picture: 'taco',
     cuisine: 'other',
     name: { el: 'Τάκος με κοτόπουλο', en: 'Chicken tacos', ru: 'Тако с курицей' },
     minutes: 35,
@@ -601,6 +611,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'pad-thai',
+    picture: 'takeout-box',
     cuisine: 'other',
     name: { el: 'Παντ Τάι με γαρίδες', en: 'Pad thai with shrimp', ru: 'Пад тай с креветками' },
     minutes: 35,
@@ -680,6 +691,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'burgers',
+    picture: 'hamburger',
     cuisine: 'other',
     name: { el: 'Μπέργκερ με πατάτες', en: 'Burgers with fries', ru: 'Бургеры с картофелем' },
     minutes: 55,
@@ -734,6 +746,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'pancakes',
+    picture: 'pancakes',
     cuisine: 'other',
     name: { el: 'Αφράτα πάνκεϊκ', en: 'Fluffy pancakes', ru: 'Пышные панкейки' },
     minutes: 25,
@@ -783,6 +796,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'tuna-pasta',
+    picture: 'spaghetti',
     cuisine: 'other',
     name: { el: 'Μακαρόνια με τόνο', en: 'Tuna pasta', ru: 'Паста с тунцом' },
     minutes: 25,
@@ -839,6 +853,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'banana-bread',
+    picture: 'banana',
     cuisine: 'other',
     name: { el: 'Κέικ μπανάνας', en: 'Banana bread', ru: 'Банановый хлеб' },
     minutes: 85,
@@ -890,6 +905,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'pizza-margherita',
+    picture: 'pizza',
     cuisine: 'other',
     name: { el: 'Πίτσα μαργαρίτα', en: 'Pizza margherita', ru: 'Пицца «Маргарита»' },
     minutes: 35,
@@ -937,6 +953,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'caesar-salad',
+    picture: 'green-salad',
     cuisine: 'other',
     name: {
       el: 'Σαλάτα του Καίσαρα με κοτόπουλο',
@@ -994,6 +1011,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'red-lentil-soup',
+    picture: 'pot-of-food',
     cuisine: 'other',
     name: { el: 'Σούπα με κόκκινες φακές', en: 'Red lentil soup', ru: 'Суп из красной чечевицы' },
     minutes: 35,
@@ -1049,6 +1067,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'pumpkin-soup',
+    picture: 'pot-of-food',
     cuisine: 'other',
     name: { el: 'Κολοκυθόσουπα βελουτέ', en: 'Pumpkin soup', ru: 'Тыквенный суп-пюре' },
     minutes: 45,
@@ -1094,6 +1113,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'pesto-pasta',
+    picture: 'herb',
     cuisine: 'other',
     name: {
       el: 'Πένες με πέστο και ντοματίνια',
@@ -1137,6 +1157,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'teriyaki-chicken',
+    picture: 'bento-box',
     cuisine: 'other',
     name: {
       el: 'Κοτόπουλο τεριγιάκι με ρύζι',
@@ -1205,6 +1226,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'stroganoff',
+    picture: 'cut-of-meat',
     cuisine: 'other',
     name: { el: 'Μοσχάρι στρογγανόφ', en: 'Beef stroganoff', ru: 'Бефстроганов' },
     minutes: 35,
@@ -1269,6 +1291,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'salmon-rice-bowl',
+    picture: 'avocado',
     cuisine: 'other',
     name: { el: 'Μπολ με σολομό και ρύζι', en: 'Salmon rice bowl', ru: 'Боул с лососем и рисом' },
     minutes: 30,
@@ -1321,6 +1344,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'quesadillas',
+    picture: 'flatbread',
     cuisine: 'other',
     name: { el: 'Κεσαδίγιας με φασόλια', en: 'Bean quesadillas', ru: 'Кесадильи с фасолью' },
     minutes: 25,
@@ -1373,6 +1397,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'mushroom-omelette',
+    picture: 'egg',
     cuisine: 'other',
     name: { el: 'Ομελέτα με μανιτάρια', en: 'Mushroom omelette', ru: 'Омлет с грибами' },
     minutes: 15,
@@ -1416,6 +1441,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'paella',
+    picture: 'shallow-pan-of-food',
     cuisine: 'other',
     name: {
       el: 'Παέγια με κοτόπουλο και γαρίδες',
@@ -1494,6 +1520,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'mac-and-cheese',
+    picture: 'cheese-wedge',
     cuisine: 'other',
     name: {
       el: 'Μακαρόνια με τυρί στον φούρνο',
@@ -1546,6 +1573,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'pork-schnitzel',
+    picture: 'cut-of-meat',
     cuisine: 'other',
     name: {
       el: 'Χοιρινό σνίτσελ με πατάτες',
@@ -1602,6 +1630,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'french-toast',
+    picture: 'bread',
     cuisine: 'other',
     name: { el: 'Αυγοφέτες', en: 'French toast', ru: 'Французские тосты' },
     minutes: 15,
@@ -1645,6 +1674,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'overnight-oats',
+    picture: 'bowl-with-spoon',
     cuisine: 'other',
     name: { el: 'Βρώμη της νύχτας', en: 'Overnight oats', ru: 'Ленивая овсянка' },
     minutes: 10,
@@ -1688,6 +1718,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'brownies',
+    picture: 'chocolate-bar',
     cuisine: 'other',
     name: { el: 'Μπράουνις', en: 'Brownies', ru: 'Брауни' },
     minutes: 50,
@@ -1739,6 +1770,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'apple-crumble',
+    picture: 'pie',
     cuisine: 'other',
     name: { el: 'Μήλα με τραγανό τρίμμα', en: 'Apple crumble', ru: 'Яблочный крамбл' },
     minutes: 60,
@@ -1783,6 +1815,7 @@ export const OTHER_RECIPES: readonly RecipeDetails[] = [
   },
   {
     id: 'tiramisu',
+    picture: 'shortcake',
     cuisine: 'other',
     name: { el: 'Τιραμισού', en: 'Tiramisu', ru: 'Тирамису' },
     minutes: 270,

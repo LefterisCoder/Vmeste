@@ -11,22 +11,23 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem;
+  gap: 0.3125rem;
   height: calc(var(--tab-bar-height) - 1px);
   color: var(--color-muted);
 
   /* With large text the longest label would no longer fit its fifth of the screen. */
-  font-size: min(0.75rem, 14px);
-  font-weight: 500;
+  font-size: min(0.6875rem, 14px);
   text-align: center;
   text-decoration: none;
 
   &.active {
-    color: var(--color-accent);
+    --icon-stroke: 2;
+
+    color: var(--color-ink);
     font-weight: 600;
   }
 
   &:focus-visible {
-    outline-offset: -3px;
+    outline-offset: -2px;
   }
 }

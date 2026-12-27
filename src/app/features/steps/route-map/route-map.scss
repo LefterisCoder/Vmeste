@@ -3,29 +3,28 @@
   container-type: inline-size;
 }
 
-/* Lets the top of the picture show behind the notch. The page header cuts off the rest. */
-:host > svg {
+svg {
   display: block;
-  overflow: visible;
   width: 100%;
-  aspect-ratio: 390 / 320;
 }
 
 .line {
   fill: none;
-  stroke: var(--color-surface);
-  stroke-width: 6;
+  stroke-width: 4;
   stroke-linejoin: round;
 }
 
-.line:not([stroke-dasharray]) {
+/* Keeps the line apart from streets, rocks and water. */
+.line--halo {
+  stroke: var(--color-surface);
   stroke-linecap: round;
+  stroke-width: 7;
 }
 
-/* Keeps the line apart from streets, rocks and water in any colour. */
-.line--outline {
-  stroke: var(--color-ink);
-  stroke-width: 9;
+.line--left {
+  stroke: var(--color-muted);
+  stroke-linecap: round;
+  stroke-width: 2;
 }
 
 .line--a {
@@ -39,22 +38,23 @@
 circle {
   fill: var(--color-surface);
   stroke: var(--color-ink);
-  stroke-width: 2.5;
+  stroke-width: 1.8;
 }
 
 text {
   fill: var(--color-ink);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   paint-order: stroke;
-  stroke: rgb(255 255 255 / 88%);
+  stroke: var(--color-surface);
   stroke-linejoin: round;
-  stroke-width: 3.5px;
+  stroke-width: 3px;
 }
 
 .source {
+  fill: var(--color-muted);
   font-size: 9px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* The drawing shrinks on narrow phones, so the labels grow to stay readable. */

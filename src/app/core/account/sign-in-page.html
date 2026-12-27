@@ -37,7 +37,7 @@
         {{ i18n.translate(key) }}
       }
     </p>
-    <button type="submit" class="button button--primary" [disabled]="busy()">
+    <button type="submit" class="button button--strong" [disabled]="busy()">
       {{ i18n.translate('account.signIn') }}
     </button>
     @if (faceIdAvailable()) {

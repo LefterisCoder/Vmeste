@@ -21,16 +21,17 @@ export const en = {
 
   'today.dinner': 'Dinner',
   'today.noDinner': 'Nothing planned yet',
-  'today.choose': 'Choose together',
+  'today.choose': 'Choose',
   'today.toBuy': 'To buy',
+  'today.list': 'List',
   'today.nothingToBuy': 'Nothing to buy',
   'today.more': 'and {{ count }} more',
   'today.tasksToday': '{{ count }} for today',
   'today.tasksOpen': '{{ count }} to do',
   'today.noTasks': 'Nothing to do',
-  'today.addTask': 'Add a task',
+  'today.addTask': 'Add',
   'today.noTrip': 'No trip planned',
-  'today.planTrip': 'Plan a trip',
+  'today.planTrip': 'Plan',
   'today.steps': 'Our steps',
   'today.busy': 'We’re busy',
   'today.loading': 'Loading your day',
@@ -148,7 +149,7 @@ export const en = {
   'food.error': 'We couldn’t load the recipes.',
   'food.stale': 'We couldn’t get the latest recipes. These are the last ones we have.',
 
-  'credits.title': 'Map credits',
+  'credits.title': 'Pictures and maps',
 
   'dinner.title': 'Tonight',
   'dinner.yes': 'Yes please',
@@ -224,7 +225,7 @@ export const en = {
   'supermarket.price': '≈ {{ price }}',
   'supermarket.priceFor': '≈ {{ price }} / {{ amount }}',
   'supermarket.samePack': 'In the same pack',
-  'supermarket.total': 'About {{ price }} in total',
+  'supermarket.total': 'Total, with what you ticked',
   'supermarket.totalNote':
     'With what is ticked. An estimate from ordinary supermarket prices in Greece ({{ month }}). Brands and offers change it.',
   'supermarket.withoutPrice': 'Not included, because we don’t know the price: {{ names }}.',

@@ -4,18 +4,20 @@
     <button
       #addButton
       type="button"
-      class="icon-button"
-      [attr.aria-label]="i18n.translate('wishlist.add')"
+      class="button button--strong button--small"
+      [attr.aria-label]="
+        i18n.translate('supermarket.addButton') + ': ' + i18n.translate('wishlist.add')
+      "
       (click)="adding.set(true)"
     >
-      <app-icon name="add" />
+      {{ i18n.translate('supermarket.addButton') }}
     </button>
   </div>
-  <div class="chips" role="group" [attr.aria-label]="i18n.translate('wishlist.filter')">
+  <div class="tabs" role="group" [attr.aria-label]="i18n.translate('wishlist.filter')">
     @for (option of filters(); track option.id) {
       <button
         type="button"
-        class="chip"
+        class="tab"
         [attr.aria-pressed]="option.id === filter()"
         (click)="filter.set(option.id)"
       >
@@ -48,7 +50,17 @@
             (removed)="delete(wish.id, wish.name)"
           >
             <div class="row" [class.bought]="wish.bought">
-              <app-person-mark [people]="wish.owners" [label]="wish.ownersLabel" />
+              <label class="tick">
+                <input
+                  #checkbox
+                  type="checkbox"
+                  class="checkbox"
+                  [attr.aria-label]="i18n.translate('wishlist.bought', { item: wish.name })"
+                  [checked]="wish.bought"
+                  (change)="markBought(wish.id, checkbox)"
+                />
+              </label>
+              <app-picture [name]="wish.picture" />
               <button
                 type="button"
                 class="name"
@@ -82,16 +94,7 @@
               @if (wish.price) {
                 <span class="price">{{ wish.price }}</span>
               }
-              <label class="tick">
-                <input
-                  #checkbox
-                  type="checkbox"
-                  class="checkbox"
-                  [attr.aria-label]="i18n.translate('wishlist.bought', { item: wish.name })"
-                  [checked]="wish.bought"
-                  (change)="markBought(wish.id, checkbox)"
-                />
-              </label>
+              <app-person-mark [people]="wish.owners" [label]="wish.ownersLabel" />
             </div>
           </app-swipe-to-remove>
         </li>
@@ -115,7 +118,7 @@
 </div>
 
 @if (wishes.value()) {
-  <p class="total">
+  <p class="total-bar">
     {{ i18n.translate('wishlist.total') }} <strong>{{ total() }}</strong>
   </p>
 }

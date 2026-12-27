@@ -19,7 +19,7 @@ import type { TranslationKey } from '../../core/i18n/translations/en';
       gap: 0.75rem;
       padding: 1rem;
       border-radius: var(--radius-field);
-      background: var(--color-selected);
+      background: var(--color-field);
       line-height: 1.5;
     }
   `,

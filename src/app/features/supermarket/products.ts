@@ -65,6 +65,24 @@ export function findProduct(typed: string): Product | undefined {
     ?.product;
 }
 
+/** For "lemons" or "two lemons": the product with the longest name that is in the text. */
+export function findSimilarProduct(typed: string): Product | undefined {
+  const words = ` ${simplifyText(typed)} `;
+  const contains = (name: string) => {
+    const start = words.indexOf(` ${name}`);
+    const rest = start < 0 ? undefined : words.slice(start + name.length + 1).split(' ')[0];
+    // An ending of two letters is another form of the word. "Gin" is not "ginger".
+    return rest === '' || (rest !== undefined && rest.length <= 2 && name.length >= 4);
+  };
+  const lengthIn = (names: LocalizedText) =>
+    Math.max(
+      ...LANGUAGES.map((language) => (contains(names[language]) ? names[language].length : 0)),
+    );
+  return SEARCHABLE.map(({ product, names }) => ({ product, length: lengthIn(names) }))
+    .filter(({ length }) => length > 0)
+    .sort((a, b) => b.length - a.length)[0]?.product;
+}
+
 function hasWord(name: string, start: string): boolean {
   return ` ${name}`.includes(` ${start}`);
 }

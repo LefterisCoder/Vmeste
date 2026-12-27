@@ -7,14 +7,14 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 0;
-  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  border-radius: var(--radius-field) var(--radius-field) 0 0;
   background: var(--color-surface);
   color: var(--color-ink);
   animation: slide-up 200ms ease-out;
 }
 
 :host::backdrop {
-  background: rgb(18 52 59 / 55%);
+  background: rgb(22 36 46 / 50%);
 }
 
 .content {

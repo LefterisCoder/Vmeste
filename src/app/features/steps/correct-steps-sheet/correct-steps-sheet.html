@@ -5,6 +5,7 @@
     </label>
     <div>
       <input
+        class="text-field"
         id="correct-steps"
         type="text"
         inputmode="numeric"
@@ -22,7 +23,7 @@
       <button type="button" class="button" (click)="cancel()">
         {{ i18n.translate('common.cancel') }}
       </button>
-      <button type="submit" class="button button--primary" [disabled]="busy()">
+      <button type="submit" class="button button--strong" [disabled]="busy()">
         {{ i18n.translate('correct.save') }}
       </button>
     </div>

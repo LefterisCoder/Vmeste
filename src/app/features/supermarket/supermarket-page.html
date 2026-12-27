@@ -3,16 +3,7 @@
     <h1 class="page-title">{{ i18n.translate('nav.supermarket') }}</h1>
     @if (items.value()) {
       <p class="left" role="status">
-        @if (total(); as total) {
-          {{
-            i18n.translate('supermarket.leftWithPrice', {
-              count: i18n.number(left()),
-              price: total.price,
-            })
-          }}
-        } @else {
-          {{ i18n.translate('supermarket.left', { count: i18n.number(left()) }) }}
-        }
+        {{ i18n.translate('supermarket.left', { count: i18n.number(left()) }) }}
       </p>
     }
   </div>
@@ -20,6 +11,7 @@
     <input
       #nameField
       type="text"
+      class="text-field"
       autocomplete="off"
       autocapitalize="sentences"
       enterkeyhint="done"
@@ -39,24 +31,7 @@
     }
   </p>
   @if (suggestions().length > 0) {
-    <ul class="suggestions" [attr.aria-label]="i18n.translate('supermarket.suggestions')">
-      @for (suggestion of suggestions(); track suggestion.product.name.en) {
-        <li>
-          <!-- Keeps the keyboard open while tapping. -->
-          <button
-            type="button"
-            [disabled]="suggestion.onList"
-            (mousedown)="$event.preventDefault()"
-            (click)="addProduct(suggestion.product)"
-          >
-            <span>{{ suggestion.name }}</span>
-            <span class="where">
-              {{ suggestion.onList ? i18n.translate('supermarket.onList') : suggestion.aisle }}
-            </span>
-          </button>
-        </li>
-      }
-    </ul>
+    <app-suggestion-list [suggestions]="suggestions()" (chosen)="addProduct($event)" />
   }
 </header>
 
@@ -85,6 +60,7 @@
             <li>
               <button type="button" (click)="addAgain(offer.product)">
                 <app-icon name="add" />
+                <app-picture [name]="offer.picture" />
                 <span>{{ offer.name }}</span>
               </button>
             </li>
@@ -112,6 +88,7 @@
                       [checked]="item.ticked"
                       (change)="tick(item.id, checkbox)"
                     />
+                    <app-picture [name]="item.picture" />
                     <span class="name">
                       <span class="text">{{ item.name }}</span>
                       @if (item.waiting) {
@@ -165,7 +142,7 @@
       <p class="empty">{{ i18n.translate('supermarket.empty') }}</p>
     }
     @if (total(); as total) {
-      <app-list-total [price]="total.price" [withoutPrice]="total.without" />
+      <app-price-note [withoutPrice]="total.without" />
     }
     @if (tickedIds().length > 0) {
       <button type="button" class="button remove" (click)="removeTicked()">
@@ -183,5 +160,11 @@
     </div>
   }
 </div>
+
+@if (total(); as total) {
+  <p class="total-bar">
+    {{ i18n.translate('supermarket.total') }} <strong>≈ {{ total.price }}</strong>
+  </p>
+}
 
 <app-undo-bar [message]="removal.message()" (undone)="removal.undo()" />

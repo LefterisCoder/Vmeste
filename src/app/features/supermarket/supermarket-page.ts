@@ -20,8 +20,11 @@ import { buyAgain, productKey } from './buy-again';
 import { estimatePrices, PriceEstimate, totalPrice } from './estimate-prices';
 import { groupByAisle } from './group-by-aisle';
 import { lessOf, moreOf } from './change-amount';
-import { ListTotal } from './list-total';
+import { PriceNote } from './price-note';
+import { itemPicture } from './product-picture';
+import { SuggestionList } from './suggestion-list/suggestion-list';
 import { findProduct, Product, suggestProducts } from './products';
+import { Picture } from '../../shared/picture/picture';
 
 const AISLE_NAMES: Readonly<Record<Aisle, TranslationKey>> = {
   vegetables: 'supermarket.vegetables',
@@ -41,14 +44,16 @@ const MAX_NAME_LENGTH = 80;
 @Component({
   selector: 'app-supermarket-page',
   imports: [
+    Picture,
     FormField,
     FormRoot,
     HapticButton,
     Icon,
-    ListTotal,
+    PriceNote,
     LoadError,
     OfflineNotice,
     PersonMark,
+    SuggestionList,
     SwipeToRemove,
     UndoBar,
   ],
@@ -79,6 +84,7 @@ export class SupermarketPage {
       ? buyAgain(this.#oftenBought.value() ?? [], items).map((product) => ({
           product,
           key: productKey(product.name),
+          picture: itemPicture(product.name, product.aisle),
           name: this.i18n.pick(product.name),
         }))
       : [];
@@ -121,6 +127,7 @@ export class SupermarketPage {
     return suggestProducts(this.#model().name, this.i18n.language()).map((product) => ({
       product,
       name: this.i18n.pick(product.name),
+      picture: itemPicture(product.name, product.aisle),
       aisle: this.i18n.translate(AISLE_NAMES[product.aisle]),
       onList: toBuy.some(({ name }) => this.i18n.pick(name) === this.i18n.pick(product.name)),
     }));
@@ -152,6 +159,7 @@ export class SupermarketPage {
         ticked: item.ticked,
         waiting: item.waiting,
         name: this.i18n.pick(item.name),
+        picture: itemPicture(item.name, item.aisle),
         recipe: item.recipe
           ? this.i18n.translate('supermarket.forRecipe', {
               recipe: this.i18n.pick(item.recipe.name),

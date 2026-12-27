@@ -31,7 +31,7 @@ import { Installation } from './installation';
     section {
       padding: 1rem;
       border-radius: var(--radius-field);
-      background: var(--color-selected);
+      background: var(--color-field);
       line-height: 1.45;
     }
 

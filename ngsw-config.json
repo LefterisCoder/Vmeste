@@ -13,9 +13,7 @@
           "/*.css",
           "/*.js",
           "/maps/**",
-          "/media/*-latin-wght-*.woff2",
-          "/media/*-greek-wght-*.woff2",
-          "/media/*-cyrillic-wght-*.woff2"
+          "/pictures/**"
         ]
       }
     },

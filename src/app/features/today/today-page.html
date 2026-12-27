@@ -1,7 +1,7 @@
 <header class="page-header">
   <div>
+    <p class="date">{{ date() }}</p>
     <h1 class="page-title">{{ i18n.translate('day.today') }}</h1>
-    <p>{{ date() }}</p>
   </div>
   <a class="settings" routerLink="/settings" [attr.aria-label]="i18n.translate('settings.title')">
     <app-icon name="settings" />
@@ -17,17 +17,27 @@
     <p class="visually-hidden" role="status">{{ i18n.translate('today.loading') }}</p>
   }
 
-  @if (match(); as match) {
-    <a class="card match" routerLink="/matches">
-      <h2>{{ i18n.translate('today.busy') }}</h2>
-      <p class="main">{{ match.day }} {{ match.hours }}</p>
-      <p class="details">{{ match.teams }}</p>
+  @if (steps(); as steps) {
+    <a class="steps" routerLink="/steps">
+      <app-route-map [route]="route()" [progress]="steps.progress" [strip]="true" />
+      <h2 class="visually-hidden">{{ i18n.translate('today.steps') }}</h2>
+      <p class="walked">
+        <span>
+          <strong>{{ steps.total }}</strong>
+          {{ i18n.translate('steps.ofGoal', { goal: steps.goal }) }}
+        </span>
+        <span class="next">{{ steps.next }}</span>
+      </p>
+      <app-shared-bar [a]="steps.a" [b]="steps.b" [goal]="steps.goalNumber" />
     </a>
+  } @else if (!failed()) {
+    <div class="skeleton skeleton--steps"></div>
   }
 
   @if (dinner(); as dinner) {
     @if (dinner.recipe; as recipe) {
-      <a class="card dinner" [routerLink]="['/food', recipe.id]">
+      <a class="row" [routerLink]="['/food', recipe.id]">
+        <app-picture [name]="recipe.picture" />
         <h2>{{ i18n.translate('today.dinner') }}</h2>
         <p class="main">{{ recipe.name }}</p>
         <p class="details">
@@ -35,7 +45,8 @@
         </p>
       </a>
     } @else {
-      <a class="card dinner" routerLink="/food/tonight">
+      <a class="row" routerLink="/food/tonight">
+        <app-picture [name]="'fork-and-knife-with-plate'" />
         <h2>{{ i18n.translate('today.dinner') }}</h2>
         <p class="main">{{ i18n.translate('today.noDinner') }}</p>
         <p class="action">{{ i18n.translate('today.choose') }}</p>
@@ -45,8 +56,34 @@
     <div class="skeleton"></div>
   }
 
+  @if (match(); as match) {
+    <a class="row" routerLink="/matches">
+      <app-picture [name]="'soccer-ball'" />
+      <h2>{{ i18n.translate('today.busy') }}</h2>
+      <p class="main">{{ match.day }} {{ match.hours }}</p>
+      <p class="details">{{ match.teams }}</p>
+    </a>
+  }
+
+  @if (shopping(); as shopping) {
+    <a class="row" routerLink="/supermarket">
+      <app-picture [name]="'shopping-cart'" />
+      <h2>{{ i18n.translate('today.toBuy') }}</h2>
+      @if (shopping.isEmpty) {
+        <p class="main">{{ i18n.translate('today.nothingToBuy') }}</p>
+      } @else {
+        <p class="main">{{ shopping.summary }}</p>
+        <p class="details">{{ shopping.names }}</p>
+        <p class="action">{{ i18n.translate('today.list') }}</p>
+      }
+    </a>
+  } @else if (!failed()) {
+    <div class="skeleton"></div>
+  }
+
   @if (tasks(); as tasks) {
-    <a class="card tasks" routerLink="/today/tasks">
+    <a class="row" routerLink="/today/tasks">
+      <app-picture [name]="'memo'" />
       <h2>{{ i18n.translate('tasks.title') }}</h2>
       @if (tasks.isEmpty) {
         <p class="main">{{ i18n.translate('today.noTasks') }}</p>
@@ -60,44 +97,9 @@
     <div class="skeleton"></div>
   }
 
-  @if (shopping(); as shopping) {
-    <a class="card shopping" routerLink="/supermarket">
-      <h2>{{ i18n.translate('today.toBuy') }}</h2>
-      @if (shopping.isEmpty) {
-        <p class="main">{{ i18n.translate('today.nothingToBuy') }}</p>
-      } @else {
-        <p class="main">{{ shopping.summary }}</p>
-        <p class="details">{{ shopping.names }}</p>
-      }
-    </a>
-  } @else if (!failed()) {
-    <div class="skeleton"></div>
-  }
-
-  @if (steps(); as steps) {
-    <a class="card steps" routerLink="/steps">
-      <h2>{{ i18n.translate('today.steps') }}</h2>
-      <p class="main">
-        <span class="total">{{ steps.total }}</span>
-        {{ i18n.translate('steps.ofGoal', { goal: steps.goal }) }}
-      </p>
-      <app-shared-bar [a]="steps.a" [b]="steps.b" [goal]="steps.goalNumber" />
-      <ul class="details">
-        @for (person of steps.people; track person.id) {
-          <li>
-            <span class="dot person-mark" [attr.data-person]="person.id"></span>
-            <span class="name">{{ person.displayName }}</span>
-            <span>{{ person.steps ?? i18n.translate('steps.noData') }}</span>
-          </li>
-        }
-      </ul>
-    </a>
-  } @else if (!failed()) {
-    <div class="skeleton"></div>
-  }
-
   @if (trip(); as trip) {
-    <a class="card trip" routerLink="/today/trips">
+    <a class="row" routerLink="/today/trips">
+      <app-picture [name]="trip.next?.picture ?? 'luggage'" />
       <h2>{{ i18n.translate('trips.title') }}</h2>
       @if (trip.next; as next) {
         <p class="main">{{ next.name }}</p>

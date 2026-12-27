@@ -10,10 +10,11 @@ import { Recipe } from '../data/recipe';
 import { RECIPES_REPOSITORY } from '../data/recipes-repository';
 import { filterRecipes, RecipeFilter } from '../filter-recipes';
 import { recipeCard } from '../recipe-card';
+import { Picture } from '../../../shared/picture/picture';
 
 @Component({
   selector: 'app-food-page',
-  imports: [FormField, LoadError, OfflineNotice, RouterLink],
+  imports: [Picture, FormField, LoadError, OfflineNotice, RouterLink],
   templateUrl: './food-page.html',
   styleUrl: './food-page.scss',
 })

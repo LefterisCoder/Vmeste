@@ -41,7 +41,7 @@ li {
     width: 1.75rem;
     height: 1.75rem;
     border-radius: 50%;
-    background: var(--color-water);
+    background: var(--color-field);
     font-size: 0.9375rem;
     font-weight: 600;
   }
@@ -52,7 +52,7 @@ code {
   margin-top: 0.75rem;
   padding: 0.75rem;
   border-radius: var(--radius-field);
-  background: var(--color-selected);
+  background: var(--color-field);
   font-size: 0.875rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -77,10 +77,9 @@ code {
 .result {
   padding: 0.75rem;
   border-radius: var(--radius-field);
-  background: var(--color-selected);
+  background: var(--color-field);
 }
 
 .result--works {
-  background: var(--color-food);
   font-weight: 600;
 }

@@ -39,7 +39,7 @@ import type { TranslationKey } from '../../../core/i18n/translations/en';
     }
 
     .section-title {
-      font-size: 1.25rem;
+      font-size: 1.125rem;
       font-weight: 600;
       line-height: 1.25;
     }

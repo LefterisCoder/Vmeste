@@ -1,17 +1,4 @@
-<header>
-  <app-route-map [route]="route()" [progress]="progress()" />
-  <div class="summary">
-    @if (entries.value()) {
-      <h1>
-        <span class="total">{{ i18n.number(total()) }}</span>
-        {{ i18n.translate('steps.ofGoal', { goal: i18n.number(goalTogether) }) }}
-      </h1>
-      <p>{{ status() }}</p>
-    } @else {
-      <h1 class="visually-hidden">{{ i18n.translate('steps.title') }}</h1>
-    }
-  </div>
-</header>
+<app-route-map [route]="route()" [progress]="progress()" />
 
 <app-offline-notice />
 
@@ -20,6 +7,19 @@
     @if (entries.failed()) {
       <app-load-error message="steps.stale" (retry)="entries.retry()" />
     }
+
+    <header>
+      <p class="day">
+        <span>{{ dayName() }}</span>
+        <span>{{ updated() }}</span>
+      </p>
+      <h1>{{ routeTitle() }}</h1>
+      <p class="walked">
+        <span class="total">{{ i18n.number(total()) }}</span>
+        {{ i18n.translate('steps.ofGoal', { goal: i18n.number(goalTogether) }) }}.
+        <span>{{ status() }}</span>
+      </p>
+    </header>
 
     <ul class="people">
       @for (person of people(); track person.id) {
@@ -37,16 +37,18 @@
             }
             <span class="goal">/ {{ i18n.number(goal) }}</span>
           </span>
+          <span class="bar" aria-hidden="true">
+            <span
+              class="person-mark"
+              [attr.data-person]="person.id"
+              [style.width.%]="person.share"
+            ></span>
+          </span>
         </li>
       }
     </ul>
 
-    <section aria-labelledby="route-title">
-      <div class="day">
-        <p>{{ dayName() }}</p>
-        <h2 id="route-title">{{ routeTitle() }}</h2>
-        <p class="updated">{{ updated() }}</p>
-      </div>
+    <section [attr.aria-label]="i18n.translate('steps.week')">
       <app-week-chart [days]="days()" [goal]="goal" [(selected)]="selected" />
       @if (isEmpty()) {
         <p class="empty">{{ i18n.translate('steps.empty') }}</p>
@@ -59,11 +61,13 @@
   </div>
 } @else if (entries.failed()) {
   <div class="content">
+    <h1 class="visually-hidden">{{ i18n.translate('steps.title') }}</h1>
     <app-load-error message="steps.error" (retry)="entries.retry()" />
   </div>
 } @else {
   <div class="content" role="status">
     <span class="visually-hidden">{{ i18n.translate('steps.loading') }}</span>
+    <div class="skeleton skeleton--route"></div>
     <div class="skeleton skeleton--people"></div>
     <div class="skeleton skeleton--chart"></div>
   </div>

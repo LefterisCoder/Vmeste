@@ -1,32 +1,14 @@
 :host {
-  --page-tint: var(--color-food);
-
   display: block;
   /* A card on its way out must not make the page wider. */
   overflow-x: clip;
-}
-
-.page-header {
-  display: flex;
-  align-items: center;
-}
-
-.back {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-ink);
 }
 
 .deck {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
-  padding: 1rem var(--space-page) 0;
+  padding: 0.25rem var(--space-page) 0;
 
   > .button {
     justify-self: center;
@@ -50,22 +32,28 @@ app-swipe-card {
   align-items: center;
   justify-content: center;
   /* Room for long names, so that the buttons stay where they are. */
-  min-height: 14rem;
+  min-height: 21.5rem;
   padding: 1rem;
-  border-radius: var(--radius-sheet);
-  background: var(--color-food);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-field);
+  background: var(--color-surface);
   text-align: center;
 
+  app-picture {
+    --picture-size: 8rem;
+  }
+
   h2 {
+    margin-top: 0.75rem;
     overflow-wrap: anywhere;
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.2;
   }
 
   .details {
     margin-top: 0.25rem;
-    color: var(--color-on-food-muted);
+    color: var(--color-muted);
   }
 }
 
@@ -90,9 +78,9 @@ app-swipe-card {
 
   app-haptic-button {
     min-height: 3.25rem;
-    border: 2px solid var(--color-ink);
-    border-radius: var(--radius-pill);
-    font-size: 1.0625rem;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-field);
+    font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.2;
   }
@@ -100,8 +88,8 @@ app-swipe-card {
   .yes {
     --focus-color: var(--color-surface);
 
-    border-color: var(--color-accent);
-    background: var(--color-accent);
+    border-color: var(--color-ink);
+    background: var(--color-ink);
     color: var(--color-surface);
   }
 }
@@ -122,7 +110,7 @@ app-swipe-card {
 
 .announcement {
   color: var(--color-accent);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .how {
@@ -134,7 +122,7 @@ app-swipe-card {
 
   h2 {
     font-size: 1.125rem;
-    font-weight: 700;
+    font-weight: 600;
   }
 }
 
@@ -154,6 +142,11 @@ ul {
   > a {
     display: grid;
     flex: 1;
+    grid-template-areas:
+      'picture name'
+      'picture details';
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.875rem;
     align-content: center;
     min-width: 0;
     min-height: 4.5rem;
@@ -180,14 +173,27 @@ ul {
   }
 }
 
+li app-picture {
+  --picture-size: 2.75rem;
+
+  grid-area: picture;
+  align-self: center;
+}
+
 .name {
+  grid-area: name;
+  align-self: end;
   overflow-wrap: anywhere;
   font-weight: 600;
   line-height: 1.25;
 }
 
+li .details {
+  grid-area: details;
+}
+
 .planned {
-  color: var(--color-on-food-muted);
+  color: var(--color-muted);
 }
 
 .week {
@@ -207,18 +213,22 @@ app-load-error {
 }
 
 .skeleton {
-  height: 14rem;
-  border-radius: var(--radius-sheet);
+  height: 21.5rem;
+  border-radius: var(--radius-field);
 }
 
 /* Short phones: a new match should be in view without scrolling. */
 @media (max-height: 700px) {
   .card {
-    min-height: 12.5rem;
+    min-height: 17rem;
     padding: 0.75rem 1rem;
+
+    app-picture {
+      --picture-size: 4.5rem;
+    }
   }
 
   .skeleton {
-    height: 12.5rem;
+    height: 17rem;
   }
 }

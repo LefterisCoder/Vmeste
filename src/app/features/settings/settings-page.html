@@ -1,4 +1,4 @@
-<header>
+<header class="page-header page-header--back">
   <a class="back" routerLink="/today" [attr.aria-label]="i18n.translate('settings.back')">
     <app-icon name="back" />
   </a>
@@ -63,10 +63,10 @@
 
   <div>
     <a class="row link" routerLink="/matches">{{ i18n.translate('matches.title') }}</a>
-    <a class="row link" routerLink="/map-credits">{{ i18n.translate('credits.title') }}</a>
+    <a class="row link" routerLink="/credits">{{ i18n.translate('credits.title') }}</a>
   </div>
 
-  <button type="button" class="button button--strong set-up" (click)="settingUp.set(true)">
+  <button type="button" class="button button--strong" (click)="settingUp.set(true)">
     {{ i18n.translate('settings.setUp') }}
   </button>
 
@@ -96,6 +96,11 @@
       </p>
     </div>
   }
+
+  <p class="app-name" lang="ru-Latn">
+    <img src="favicon.svg" alt="" width="32" height="32" />
+    Vmeste
+  </p>
 </div>
 
 @if (settingUp()) {

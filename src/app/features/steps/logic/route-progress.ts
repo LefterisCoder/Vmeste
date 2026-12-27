@@ -27,6 +27,22 @@ export function nextStop(
   return stops.find((stop, index) => stop.label && distances[index] > walked) ?? null;
 }
 
+/** Where on the line someone is who walked this share of it, from 0 to 1. */
+export function pointAt(
+  stops: readonly RouteStop[],
+  share: number,
+): { readonly x: number; readonly y: number } {
+  const distances = cumulativeDistances(stops);
+  const walked = share * (distances.at(-1) ?? 0);
+  const index = Math.max(
+    1,
+    distances.findIndex((distance) => distance >= walked),
+  );
+  const [from, to] = [stops[index - 1], stops[index]];
+  const part = (walked - distances[index - 1]) / (distances[index] - distances[index - 1]);
+  return { x: from.x + (to.x - from.x) * part, y: from.y + (to.y - from.y) * part };
+}
+
 function cumulativeDistances(stops: readonly RouteStop[]): readonly number[] {
   let distance = 0;
   return stops.map((stop, index) => {

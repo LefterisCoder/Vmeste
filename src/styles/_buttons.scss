@@ -1,18 +1,19 @@
 .button {
-  min-height: 3.25rem;
-  padding: 0.375rem 1.25rem;
-  border: 2px solid var(--color-ink);
-  border-radius: var(--radius-pill);
+  min-height: 3rem;
+  padding: 0.375rem 1rem;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-field);
   background: var(--color-surface);
   color: var(--color-ink);
-  font-size: 1.0625rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
-.button--primary {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
+/* The main thing to do. One per area. */
+.button--strong {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
   color: var(--color-surface);
 }
 
@@ -28,14 +29,15 @@
   color: var(--color-surface);
 }
 
+/* Beside a title. */
+.button--small {
+  flex-shrink: 0;
+  min-height: var(--touch-target);
+}
+
 .button:disabled {
   opacity: 0.6;
   cursor: default;
-}
-
-.button--strong {
-  background: var(--color-ink);
-  color: var(--color-surface);
 }
 
 @media (max-width: 360px) {

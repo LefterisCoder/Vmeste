@@ -1,5 +1,5 @@
 :host {
-  --plot-height: 9.375rem;
+  --plot-height: 7rem;
   --column-padding: 0.5rem;
   --weekday-height: 1.0625rem;
   --weekday-gap: 0.5rem;
@@ -23,8 +23,10 @@ button {
   border-radius: var(--radius-field);
   background: transparent;
 
+  color: var(--color-muted);
+
   &[aria-pressed='true'] {
-    background: var(--color-selected);
+    color: var(--color-ink);
     font-weight: 600;
   }
 }
@@ -32,13 +34,13 @@ button {
 .bars {
   display: flex;
   align-items: flex-end;
-  gap: 3px;
+  gap: 2px;
   height: var(--plot-height);
 }
 
 .bar {
-  width: 0.75rem;
-  border-radius: var(--radius-bar) var(--radius-bar) 0 0;
+  width: 0.5rem;
+  border-radius: 2px 2px 0 0;
 
   &.person-mark {
     min-height: 3px;
@@ -47,8 +49,7 @@ button {
 
 .weekday {
   height: var(--weekday-height);
-  font-size: 0.8125rem;
-  font-weight: inherit;
+  font-size: 0.75rem;
   line-height: var(--weekday-height);
 }
 
@@ -60,7 +61,7 @@ button {
       var(--goal-line)
   );
   left: 0;
-  border-top: 2px dashed var(--color-ink);
+  border-top: 1px dashed var(--color-muted);
   pointer-events: none;
 
   /* Above the line, so it does not cover Sunday's bars. */
@@ -69,7 +70,7 @@ button {
     right: 0;
     bottom: 4px;
     font-size: 0.75rem;
-    font-weight: 600;
+    color: var(--color-muted);
     line-height: 1.2;
     text-shadow:
       0 0 3px var(--color-surface),

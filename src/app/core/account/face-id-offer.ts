@@ -24,7 +24,7 @@ import { FaceId } from './face-id';
         }
       </p>
       <div class="actions">
-        <button type="button" class="button button--primary" [disabled]="busy()" (click)="turnOn()">
+        <button type="button" class="button button--strong" [disabled]="busy()" (click)="turnOn()">
           {{ i18n.translate('faceId.turnOn') }}
         </button>
         <button type="button" class="button button--text" [disabled]="busy()" (click)="decline()">

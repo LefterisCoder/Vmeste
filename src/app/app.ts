@@ -17,17 +17,15 @@ import { AppUpdates } from './core/pwa/app-updates';
 import { Reminders } from './core/push/reminders';
 import { Splash } from './core/pwa/splash';
 import { UpdateNotice } from './core/pwa/update-notice';
-import { BrandBar } from './core/shell/brand-bar';
 import { LoadError } from './shared/load-error/load-error';
 
 /** Opens the screens only for a signed-in person. The address stays, so links survive signing in. */
 @Component({
   selector: 'app-root',
-  imports: [BrandBar, FaceIdOffer, LoadError, RouterOutlet, SignInPage, UpdateNotice],
+  imports: [FaceIdOffer, LoadError, RouterOutlet, SignInPage, UpdateNotice],
   template: `
     @switch (account.status()) {
       @case ('signedIn') {
-        <app-brand-bar />
         <router-outlet />
         @if (faceId.offered()) {
           @defer (on immediate) {
@@ -64,8 +62,19 @@ import { LoadError } from './shared/load-error/load-error';
       margin: 0 auto;
     }
 
+    /* What scrolls doesn't show behind the clock of the phone. */
+    :host::before {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      flex-shrink: 0;
+      height: env(safe-area-inset-top);
+      background: var(--color-surface);
+      content: '';
+    }
+
     main {
-      padding: calc(var(--space-page) + env(safe-area-inset-top)) var(--space-page);
+      padding: var(--space-page);
     }
   `,
 })

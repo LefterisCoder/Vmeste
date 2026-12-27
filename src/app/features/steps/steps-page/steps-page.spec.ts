@@ -100,7 +100,7 @@ describe('StepsPage', () => {
 
   it('shows today’s total, next stop and both people', async () => {
     await open();
-    expect(page().querySelector('h1')?.textContent).toMatch(/11,200\s*of 20,000 steps together/);
+    expect(text()).toContain('11,200 of 20,000 steps together');
     expect(text()).toContain('Next stop: ');
     expect(text()).toContain('6,800 / 10,000');
     expect(text()).toContain('4,400 / 10,000');
@@ -109,7 +109,7 @@ describe('StepsPage', () => {
 
   it('shows the steps and the route of the day that is picked', async () => {
     await open();
-    const todaysRoute = page().querySelector('h2')?.textContent;
+    const todaysRoute = page().querySelector('h1')?.textContent;
 
     await click('Friday');
 
@@ -118,7 +118,7 @@ describe('StepsPage', () => {
     expect(text()).toContain('20,000 of 20,000');
     expect(text()).toContain('Route finished');
     expect(text()).not.toContain('Updated');
-    expect(page().querySelector('h2')?.textContent).not.toBe(todaysRoute);
+    expect(page().querySelector('h1')?.textContent).not.toBe(todaysRoute);
   });
 
   it('describes each day for screen readers, also without data', async () => {

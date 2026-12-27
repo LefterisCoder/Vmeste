@@ -55,7 +55,7 @@ import { HapticButton } from '../haptics/haptic-button';
       min-height: 3.25rem;
       padding-inline: 0.75rem;
       border-radius: inherit;
-      font-weight: 700;
+      font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 0.2em;
     }

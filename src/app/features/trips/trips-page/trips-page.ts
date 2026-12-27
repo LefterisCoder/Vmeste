@@ -11,11 +11,13 @@ import { Trip } from '../data/trip';
 import { TRIPS_REPOSITORY } from '../data/trips-repository';
 import { sortTrips, tripProgress, untilTrip } from '../trip-progress';
 import { TripSheet } from '../trip-sheet/trip-sheet';
+import { pictureForText } from '../../../shared/picture/picture-for-text';
+import { Picture } from '../../../shared/picture/picture';
 
 /** All trips, with how much we saved for each. */
 @Component({
   selector: 'app-trips-page',
-  imports: [Icon, LoadError, OfflineNotice, RouterLink, SharedBar, TripSheet],
+  imports: [Picture, Icon, LoadError, OfflineNotice, RouterLink, SharedBar, TripSheet],
   templateUrl: './trips-page.html',
   styleUrl: './trips-page.scss',
 })
@@ -37,6 +39,7 @@ export class TripsPage {
       return {
         id: trip.id,
         name: trip.name,
+        picture: pictureForText(trip.name) ?? ('luggage' as const),
         when: untilTrip(this.i18n, trip, this.#today()),
         progress,
         goalCents: trip.goalCents,

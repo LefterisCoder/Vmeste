@@ -7,6 +7,7 @@
   </div>
   <div class="line">
     <input
+      class="text-field"
       id="put-aside"
       type="text"
       inputmode="decimal"
@@ -16,7 +17,7 @@
       [attr.aria-invalid]="form.amount().touched() && form.amount().invalid()"
       [formField]="form.amount"
     />
-    <button type="submit" class="button button--primary" [disabled]="form().submitting()">
+    <button type="submit" class="button button--strong" [disabled]="form().submitting()">
       {{ i18n.translate('tasks.save') }}
     </button>
   </div>

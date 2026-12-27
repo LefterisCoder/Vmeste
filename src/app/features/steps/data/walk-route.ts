@@ -20,7 +20,7 @@ export interface RouteStop {
 
 /**
  * A route on the picture `public/maps/<id>.webp`, in a box of 390 x 320. The picture is 100 units
- * taller at the top, for the area behind the notch. The last stop must have a label.
+ * taller at the top, so that the map can show more there. The last stop must have a label.
  */
 export interface WalkRoute {
   readonly id: string;

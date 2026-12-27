@@ -113,7 +113,7 @@ describe('TodayPage', () => {
     expect(link(page, '/food/tonight')?.textContent).toContain('Nothing planned yet');
     expect(page.text).toContain('Nothing to buy');
     expect(page.text).toContain('0 of 20,000');
-    expect(page.text).toContain('no steps yet');
+    expect(page.text).toContain('Next stop: ');
   });
 
   it('counts the tasks for today, or all when there are none', async () => {
