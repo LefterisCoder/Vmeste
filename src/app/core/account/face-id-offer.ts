@@ -3,11 +3,12 @@ import { BottomSheet } from '../../shared/bottom-sheet/bottom-sheet';
 import { I18n } from '../i18n/i18n';
 import type { TranslationKey } from '../i18n/translations/en';
 import { FaceId } from './face-id';
+import { Haptic } from '../../shared/haptics/haptic';
 
 /** Asks once, after signing in with a password. */
 @Component({
   selector: 'app-face-id-offer',
-  imports: [BottomSheet],
+  imports: [Haptic, BottomSheet],
   template: `
     <dialog
       appBottomSheet
@@ -24,10 +25,22 @@ import { FaceId } from './face-id';
         }
       </p>
       <div class="actions">
-        <button type="button" class="button button--strong" [disabled]="busy()" (click)="turnOn()">
+        <button
+          type="button"
+          appHaptic
+          class="button button--strong"
+          [disabled]="busy()"
+          (click)="turnOn()"
+        >
           {{ i18n.translate('faceId.turnOn') }}
         </button>
-        <button type="button" class="button button--text" [disabled]="busy()" (click)="decline()">
+        <button
+          type="button"
+          appHaptic
+          class="button button--text"
+          [disabled]="busy()"
+          (click)="decline()"
+        >
           {{ i18n.translate('faceId.notNow') }}
         </button>
       </div>

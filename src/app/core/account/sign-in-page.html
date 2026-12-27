@@ -37,11 +37,11 @@
         {{ i18n.translate(key) }}
       }
     </p>
-    <button type="submit" class="button button--strong" [disabled]="busy()">
+    <button type="submit" appHaptic class="button button--strong" [disabled]="busy()">
       {{ i18n.translate('account.signIn') }}
     </button>
     @if (faceIdAvailable()) {
-      <button type="button" class="button" [disabled]="busy()" (click)="useFaceId()">
+      <button type="button" appHaptic class="button" [disabled]="busy()" (click)="useFaceId()">
         {{ i18n.translate('faceId.signIn') }}
       </button>
     }

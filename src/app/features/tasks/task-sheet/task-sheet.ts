@@ -17,6 +17,7 @@ import { BottomSheet } from '../../../shared/bottom-sheet/bottom-sheet';
 import { saveFailedMessage } from '../../../shared/connectivity/save-failed-message';
 import { Task, TaskDetails, TaskPerson } from '../data/task';
 import { TASKS_REPOSITORY } from '../data/tasks-repository';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 type DayChoice = 'none' | 'today' | 'tomorrow' | 'other';
 
@@ -34,7 +35,7 @@ const MAX_TITLE_LENGTH = 120;
 /** Adds a task, or edits the one it is given. */
 @Component({
   selector: 'app-task-sheet',
-  imports: [BottomSheet, FormField, FormRoot],
+  imports: [Haptic, BottomSheet, FormField, FormRoot],
   templateUrl: './task-sheet.html',
   styleUrl: './task-sheet.scss',
 })

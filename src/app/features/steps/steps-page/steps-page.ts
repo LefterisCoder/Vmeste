@@ -16,10 +16,11 @@ import { routeOfTheDay } from '../logic/route-of-the-day';
 import { nextStop, routeProgress } from '../logic/route-progress';
 import { RouteMap } from '../route-map/route-map';
 import { ChartDay, WeekChart } from '../week-chart/week-chart';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 @Component({
   selector: 'app-steps-page',
-  imports: [CorrectStepsSheet, LoadError, OfflineNotice, RouteMap, WeekChart],
+  imports: [Haptic, CorrectStepsSheet, LoadError, OfflineNotice, RouteMap, WeekChart],
   templateUrl: './steps-page.html',
   styleUrl: './steps-page.scss',
 })

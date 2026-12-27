@@ -21,6 +21,7 @@ import { NewWish, Wish, WishChanges, WishOwner } from '../data/wish';
 import { WISHLIST_REPOSITORY } from '../data/wishlist-repository';
 import { parseLink } from '../parse-link';
 import { parsePrice } from '../../../shared/money/parse-price';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 interface WishForm {
   readonly name: string;
@@ -42,7 +43,7 @@ const MAX_NOTE_LENGTH = 200;
 /** Adds a wish, or edits and deletes the one it is given. */
 @Component({
   selector: 'app-wish-sheet',
-  imports: [BottomSheet, FormField, FormRoot],
+  imports: [Haptic, BottomSheet, FormField, FormRoot],
   templateUrl: './wish-sheet.html',
   styleUrl: './wish-sheet.scss',
 })
@@ -54,8 +55,13 @@ export class WishSheet {
   protected readonly i18n = inject(I18n);
   protected readonly saveFailedMessage = saveFailedMessage();
 
-  private readonly keepButton = viewChild<ElementRef<HTMLButtonElement>>('keepButton');
-  private readonly deleteButton = viewChild<ElementRef<HTMLButtonElement>>('deleteButton');
+  private readonly keepButton = viewChild<unknown, ElementRef<HTMLButtonElement>>('keepButton', {
+    read: ElementRef,
+  });
+  private readonly deleteButton = viewChild<unknown, ElementRef<HTMLButtonElement>>(
+    'deleteButton',
+    { read: ElementRef },
+  );
 
   /** The wish to edit. Without one, the sheet adds a new wish. */
   readonly wish = input<Wish>();

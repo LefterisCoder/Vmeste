@@ -4,11 +4,12 @@ import { I18n } from '../../../core/i18n/i18n';
 import type { TranslationKey } from '../../../core/i18n/translations/en';
 import { BottomSheet } from '../../../shared/bottom-sheet/bottom-sheet';
 import { STEPS_CONNECTION_REPOSITORY } from '../data/steps-connection';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 /** Explains how to make this person's iPhone send its steps, and says when it works. */
 @Component({
   selector: 'app-set-up-sheet',
-  imports: [BottomSheet],
+  imports: [Haptic, BottomSheet],
   templateUrl: './set-up-sheet.html',
   styleUrl: './set-up-sheet.scss',
 })

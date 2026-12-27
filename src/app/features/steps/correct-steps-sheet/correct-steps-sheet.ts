@@ -17,10 +17,11 @@ import { BottomSheet } from '../../../shared/bottom-sheet/bottom-sheet';
 import { DailySteps, effectiveSteps } from '../data/daily-steps';
 import { STEPS_REPOSITORY } from '../data/steps-repository';
 import { MAX_STEPS, parseSteps } from '../logic/parse-steps';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 @Component({
   selector: 'app-correct-steps-sheet',
-  imports: [BottomSheet, FormField, FormRoot],
+  imports: [Haptic, BottomSheet, FormField, FormRoot],
   templateUrl: './correct-steps-sheet.html',
   styleUrl: './correct-steps-sheet.scss',
 })

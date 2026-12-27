@@ -19,6 +19,7 @@ import { saveFailedMessage } from '../../../shared/connectivity/save-failed-mess
 import { parsePrice } from '../../../shared/money/parse-price';
 import { Trip, TripDetails } from '../data/trip';
 import { TRIPS_REPOSITORY } from '../data/trips-repository';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 interface TripForm {
   readonly name: string;
@@ -32,7 +33,7 @@ const MAX_NAME_LENGTH = 80;
 /** Adds a trip, or edits and deletes the one it is given. */
 @Component({
   selector: 'app-trip-sheet',
-  imports: [BottomSheet, FormField, FormRoot],
+  imports: [Haptic, BottomSheet, FormField, FormRoot],
   templateUrl: './trip-sheet.html',
   styleUrl: './trip-sheet.scss',
 })
@@ -40,8 +41,13 @@ export class TripSheet {
   readonly #repository = inject(TRIPS_REPOSITORY);
   readonly #injector = inject(Injector);
   private readonly sheet = viewChild.required(BottomSheet);
-  private readonly keepButton = viewChild<ElementRef<HTMLButtonElement>>('keepButton');
-  private readonly deleteButton = viewChild<ElementRef<HTMLButtonElement>>('deleteButton');
+  private readonly keepButton = viewChild<unknown, ElementRef<HTMLButtonElement>>('keepButton', {
+    read: ElementRef,
+  });
+  private readonly deleteButton = viewChild<unknown, ElementRef<HTMLButtonElement>>(
+    'deleteButton',
+    { read: ElementRef },
+  );
   protected readonly i18n = inject(I18n);
   protected readonly saveFailedMessage = saveFailedMessage();
 

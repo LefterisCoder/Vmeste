@@ -25,6 +25,7 @@ import { shopOf } from './parse-link';
 import { centsToBuy, filterWishes, WishFilter } from './wish-filter';
 import { pictureForText } from '../../shared/picture/picture-for-text';
 import { Picture } from '../../shared/picture/picture';
+import { Haptic } from '../../shared/haptics/haptic';
 
 const OWNERS: Readonly<Record<WishOwner, readonly PersonId[]>> = {
   a: ['a'],
@@ -34,14 +35,26 @@ const OWNERS: Readonly<Record<WishOwner, readonly PersonId[]>> = {
 
 @Component({
   selector: 'app-wishlist-page',
-  imports: [Picture, LoadError, OfflineNotice, PersonMark, SwipeToRemove, UndoBar, WishSheet],
+  imports: [
+    Haptic,
+    Picture,
+    LoadError,
+    OfflineNotice,
+    PersonMark,
+    SwipeToRemove,
+    UndoBar,
+    WishSheet,
+  ],
   templateUrl: './wishlist-page.html',
   styleUrl: './wishlist-page.scss',
 })
 export class WishlistPage {
   readonly #repository = inject(WISHLIST_REPOSITORY);
   readonly #people = inject(People);
-  private readonly addButton = viewChild.required<ElementRef<HTMLButtonElement>>('addButton');
+  private readonly addButton = viewChild.required<unknown, ElementRef<HTMLButtonElement>>(
+    'addButton',
+    { read: ElementRef },
+  );
   protected readonly i18n = inject(I18n);
   protected readonly online = inject(Connectivity).online;
   protected readonly saveFailedMessage = saveFailedMessage();

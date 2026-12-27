@@ -79,7 +79,7 @@ app-swipe-card {
   app-haptic-button {
     min-height: 3.25rem;
     border: 1px solid var(--color-muted);
-    border-radius: var(--radius-field);
+    border-radius: var(--radius-button);
     font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.2;
@@ -88,8 +88,8 @@ app-swipe-card {
   .yes {
     --focus-color: var(--color-surface);
 
-    border-color: var(--color-ink);
-    background: var(--color-ink);
+    border-color: var(--color-accent);
+    background: var(--color-accent);
     color: var(--color-surface);
   }
 }

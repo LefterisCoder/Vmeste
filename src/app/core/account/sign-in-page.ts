@@ -5,10 +5,11 @@ import { I18n } from '../i18n/i18n';
 import type { TranslationKey } from '../i18n/translations/en';
 import { Account, SignInResult } from './account';
 import { FaceId } from './face-id';
+import { Haptic } from '../../shared/haptics/haptic';
 
 @Component({
   selector: 'app-sign-in-page',
-  imports: [FormField, FormRoot, InstallGuide],
+  imports: [Haptic, FormField, FormRoot, InstallGuide],
   templateUrl: './sign-in-page.html',
   styleUrl: './sign-in-page.scss',
 })

@@ -1,16 +1,18 @@
 import { Component, inject } from '@angular/core';
 import { I18n } from '../i18n/i18n';
 import { AppUpdates } from './app-updates';
+import { Haptic } from '../../shared/haptics/haptic';
 
 @Component({
   selector: 'app-update-notice',
+  imports: [Haptic],
   template: `
     <p role="status">{{ i18n.translate('update.ready') }}</p>
     <div>
-      <button type="button" class="button" (click)="updates.apply()">
+      <button type="button" appHaptic class="button" (click)="updates.apply()">
         {{ i18n.translate('update.apply') }}
       </button>
-      <button type="button" class="button later" (click)="updates.later()">
+      <button type="button" appHaptic class="button later" (click)="updates.later()">
         {{ i18n.translate('update.later') }}
       </button>
     </div>

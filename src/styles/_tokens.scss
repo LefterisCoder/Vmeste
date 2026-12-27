@@ -2,13 +2,13 @@
   --color-ink: #16242e;
   --color-muted: #5c6870;
   --color-surface: #fff;
-  --color-field: #f4f6f7;
+  --color-field: #f9f3f7;
   --color-line: #e1e6e9;
   --color-error: #a82a1e;
 
-  --color-person-a: #274c77;
-  --color-person-b: #c98a1b;
-  /* Links and ticked boxes. */
+  --color-person-a: #6a2c5b;
+  --color-person-b: #d8628a;
+  /* The main buttons, links and everything that is chosen. */
   --color-accent: var(--color-person-a);
 
   /* An iPhone uses its own font, which has Greek and Cyrillic. */
@@ -17,6 +17,7 @@
   --space-page: 1.5rem;
   --touch-target: 2.75rem;
   --radius-field: 0.625rem;
+  --radius-button: 1rem;
   --radius-picture: 0.5rem;
   --tab-bar-height: 4.75rem;
   --page-max-width: 30rem;

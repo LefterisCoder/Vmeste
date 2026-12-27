@@ -1,14 +1,16 @@
 import { Component, inject, input, output } from '@angular/core';
 import { I18n } from '../../core/i18n/i18n';
 import type { TranslationKey } from '../../core/i18n/translations/en';
+import { Haptic } from '../haptics/haptic';
 
 /** Says what could not be loaded and offers another try. */
 @Component({
   selector: 'app-load-error',
+  imports: [Haptic],
   host: { role: 'alert' },
   template: `
     <p>{{ i18n.translate(message()) }}</p>
-    <button type="button" class="button" (click)="retry.emit()">
+    <button type="button" appHaptic class="button" (click)="retry.emit()">
       {{ i18n.translate('common.retry') }}
     </button>
   `,

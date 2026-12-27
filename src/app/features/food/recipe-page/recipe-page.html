@@ -92,13 +92,14 @@
       <div class="actions">
         <button
           type="button"
+          appHaptic
           class="button add"
           [disabled]="missing().length === 0"
           (click)="addMissing(recipe)"
         >
           <span aria-live="polite">{{ addLabel() }}</span>
         </button>
-        <a class="button button--strong" routerLink="cook">
+        <a appHaptic class="button button--strong" routerLink="cook">
           {{ i18n.translate(session().step === null ? 'recipe.cook' : 'recipe.continue') }}
         </a>
       </div>

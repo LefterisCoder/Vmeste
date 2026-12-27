@@ -6,11 +6,12 @@ import { Recipe } from '../data/recipe';
 import { filterRecipes } from '../filter-recipes';
 import { recipeCard } from '../recipe-card';
 import { Picture } from '../../../shared/picture/picture';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 /** A sheet to choose the recipe for a day. What both people like comes first. */
 @Component({
   selector: 'app-recipe-picker',
-  imports: [Picture, BottomSheet, FormField],
+  imports: [Haptic, Picture, BottomSheet, FormField],
   templateUrl: './recipe-picker.html',
   styleUrl: './recipe-picker.scss',
 })

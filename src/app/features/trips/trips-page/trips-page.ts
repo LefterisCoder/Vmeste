@@ -13,11 +13,12 @@ import { sortTrips, tripProgress, untilTrip } from '../trip-progress';
 import { TripSheet } from '../trip-sheet/trip-sheet';
 import { pictureForText } from '../../../shared/picture/picture-for-text';
 import { Picture } from '../../../shared/picture/picture';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 /** All trips, with how much we saved for each. */
 @Component({
   selector: 'app-trips-page',
-  imports: [Picture, Icon, LoadError, OfflineNotice, RouterLink, SharedBar, TripSheet],
+  imports: [Haptic, Picture, Icon, LoadError, OfflineNotice, RouterLink, SharedBar, TripSheet],
   templateUrl: './trips-page.html',
   styleUrl: './trips-page.scss',
 })

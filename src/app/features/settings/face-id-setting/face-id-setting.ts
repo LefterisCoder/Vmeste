@@ -2,10 +2,12 @@ import { Component, computed, inject, resource, signal } from '@angular/core';
 import { FaceId } from '../../../core/account/face-id';
 import { I18n } from '../../../core/i18n/i18n';
 import type { TranslationKey } from '../../../core/i18n/translations/en';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 /** Turns signing in with Face ID on or off. Shows nothing where it isn't supported. */
 @Component({
   selector: 'app-face-id-setting',
+  imports: [Haptic],
   template: `
     @if (on() !== undefined) {
       <h2 class="section-title">{{ i18n.translate('faceId.title') }}</h2>
@@ -14,6 +16,7 @@ import type { TranslationKey } from '../../../core/i18n/translations/en';
       </p>
       <button
         type="button"
+        appHaptic
         class="button"
         aria-describedby="face-id-state"
         [disabled]="busy()"

@@ -19,11 +19,13 @@ import { TRIPS_REPOSITORY } from '../data/trips-repository';
 import { PutAside } from '../put-aside/put-aside';
 import { tripProgress, untilTrip } from '../trip-progress';
 import { TripSheet } from '../trip-sheet/trip-sheet';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 /** One trip: what we saved, who saved it and what is still missing. */
 @Component({
   selector: 'app-trip-page',
   imports: [
+    Haptic,
     Icon,
     LoadError,
     OfflineNotice,

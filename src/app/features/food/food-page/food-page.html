@@ -1,7 +1,9 @@
 <h1 class="page-title">{{ i18n.translate('food.title') }}</h1>
 <div class="links">
-  <a class="button button--strong" routerLink="tonight">{{ i18n.translate('dinner.title') }}</a>
-  <a class="button" routerLink="week">{{ i18n.translate('week.title') }}</a>
+  <a appHaptic class="button button--strong" routerLink="tonight">{{
+    i18n.translate('dinner.title')
+  }}</a>
+  <a appHaptic class="button" routerLink="week">{{ i18n.translate('week.title') }}</a>
 </div>
 <input
   type="search"

@@ -15,10 +15,20 @@ import { FaceIdSetting } from './face-id-setting/face-id-setting';
 import { STEPS_CONNECTION_REPOSITORY, StepsConnection } from './data/steps-connection';
 import { lastSent } from './last-sent';
 import { SetUpSheet } from './set-up-sheet/set-up-sheet';
+import { Haptic } from '../../shared/haptics/haptic';
 
 @Component({
   selector: 'app-settings-page',
-  imports: [FaceIdSetting, Icon, LoadError, OfflineNotice, PersonMark, RouterLink, SetUpSheet],
+  imports: [
+    Haptic,
+    FaceIdSetting,
+    Icon,
+    LoadError,
+    OfflineNotice,
+    PersonMark,
+    RouterLink,
+    SetUpSheet,
+  ],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.scss',
 })

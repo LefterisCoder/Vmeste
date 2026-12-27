@@ -11,10 +11,11 @@ import { RECIPES_REPOSITORY } from '../data/recipes-repository';
 import { filterRecipes, RecipeFilter } from '../filter-recipes';
 import { recipeCard } from '../recipe-card';
 import { Picture } from '../../../shared/picture/picture';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 @Component({
   selector: 'app-food-page',
-  imports: [Picture, FormField, LoadError, OfflineNotice, RouterLink],
+  imports: [Haptic, Picture, FormField, LoadError, OfflineNotice, RouterLink],
   templateUrl: './food-page.html',
   styleUrl: './food-page.scss',
 })

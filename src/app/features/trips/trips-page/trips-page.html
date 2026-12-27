@@ -5,6 +5,7 @@
   <h1 class="page-title">{{ i18n.translate('trips.title') }}</h1>
   <button
     type="button"
+    appHaptic
     class="button button--strong button--small"
     [attr.aria-label]="i18n.translate('supermarket.addButton') + ': ' + i18n.translate('trips.add')"
     (click)="adding.set(true)"

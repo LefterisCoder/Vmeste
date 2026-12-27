@@ -7,7 +7,7 @@
   <div class="top">
     <div class="heading">
       <h2>{{ i18n.translate('week.chooseFor', { day: day() }) }}</h2>
-      <button type="button" class="button button--text" (click)="sheet().close()">
+      <button type="button" appHaptic class="button button--text" (click)="sheet().close()">
         {{ i18n.translate('week.close') }}
       </button>
     </div>
@@ -23,7 +23,13 @@
     <p class="field-error" role="alert">{{ error() }}</p>
   </div>
   @if (current()) {
-    <button type="button" class="button clear" [disabled]="saving()" (click)="cleared.emit()">
+    <button
+      type="button"
+      appHaptic
+      class="button clear"
+      [disabled]="saving()"
+      (click)="cleared.emit()"
+    >
       {{ i18n.translate('week.clear') }}
     </button>
   }

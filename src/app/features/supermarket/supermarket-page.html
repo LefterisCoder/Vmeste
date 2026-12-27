@@ -19,7 +19,7 @@
       [placeholder]="i18n.translate('supermarket.add')"
       [formField]="form.name"
     />
-    <button type="submit" class="button button--strong">
+    <button type="submit" appHaptic class="button button--strong">
       {{ i18n.translate('supermarket.addButton') }}
     </button>
   </form>
@@ -145,7 +145,7 @@
       <app-price-note [withoutPrice]="total.without" />
     }
     @if (tickedIds().length > 0) {
-      <button type="button" class="button remove" (click)="removeTicked()">
+      <button type="button" appHaptic class="button remove" (click)="removeTicked()">
         {{ i18n.translate('supermarket.removeTicked') }}
       </button>
     }

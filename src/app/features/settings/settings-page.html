@@ -66,7 +66,7 @@
     <a class="row link" routerLink="/credits">{{ i18n.translate('credits.title') }}</a>
   </div>
 
-  <button type="button" class="button button--strong" (click)="settingUp.set(true)">
+  <button type="button" appHaptic class="button button--strong" (click)="settingUp.set(true)">
     {{ i18n.translate('settings.setUp') }}
   </button>
 
@@ -77,15 +77,21 @@
       @if (unsent(); as warning) {
         <p role="alert">{{ warning }}</p>
         <div class="choices">
-          <button type="button" class="button button--strong" (click)="unsent.set(null)">
+          <button type="button" appHaptic class="button button--strong" (click)="unsent.set(null)">
             {{ i18n.translate('account.stay') }}
           </button>
-          <button type="button" class="button" (click)="signOut()">
+          <button type="button" appHaptic class="button" (click)="signOut()">
             {{ i18n.translate('account.signOutAnyway') }}
           </button>
         </div>
       } @else {
-        <button type="button" class="button" [disabled]="signingOut()" (click)="askToSignOut()">
+        <button
+          type="button"
+          appHaptic
+          class="button"
+          [disabled]="signingOut()"
+          (click)="askToSignOut()"
+        >
           {{ i18n.translate('account.signOut') }}
         </button>
       }

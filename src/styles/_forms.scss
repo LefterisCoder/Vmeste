@@ -6,7 +6,7 @@
   height: 3rem;
   padding: 0 0.875rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-field);
+  border-radius: var(--radius-button);
   background: var(--color-field);
   font-size: 1rem;
   font-weight: 400;
@@ -85,7 +85,7 @@
   white-space: nowrap;
 
   &[aria-pressed='true'] {
-    color: var(--color-ink);
+    color: var(--color-accent);
     font-weight: 600;
 
     /* As wide as the word. The space around it is only for the thumb. */
@@ -93,7 +93,7 @@
       position: absolute;
       inset: auto var(--tab-padding) 0;
       height: 2px;
-      background: var(--color-ink);
+      background: var(--color-accent);
       content: '';
     }
   }
@@ -118,7 +118,7 @@
   height: var(--touch-target);
   padding: 0 0.75rem;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-field);
+  border-radius: var(--radius-button);
   background: var(--color-surface);
   color: var(--color-ink);
   font-size: 0.9375rem;
@@ -126,8 +126,8 @@
 
   &[aria-pressed='true'],
   &:has(input:checked) {
-    border-color: var(--color-ink);
-    background: var(--color-ink);
+    border-color: var(--color-accent);
+    background: var(--color-accent);
     color: var(--color-surface);
     font-weight: 600;
   }

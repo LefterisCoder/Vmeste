@@ -4,6 +4,7 @@ import { I18n } from '../../../core/i18n/i18n';
 import { saveFailedMessage } from '../../../shared/connectivity/save-failed-message';
 import { parsePrice } from '../../../shared/money/parse-price';
 import { TRIPS_REPOSITORY } from '../data/trips-repository';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 /** Common amounts, in cents. */
 const QUICK_AMOUNTS = [10_00, 20_00, 50_00];
@@ -11,7 +12,7 @@ const QUICK_AMOUNTS = [10_00, 20_00, 50_00];
 /** Notes that the signed-in person put something aside for a trip. */
 @Component({
   selector: 'app-put-aside',
-  imports: [FormField, FormRoot],
+  imports: [Haptic, FormField, FormRoot],
   templateUrl: './put-aside.html',
   styleUrl: './put-aside.scss',
 })

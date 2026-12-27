@@ -10,13 +10,14 @@ import { RECIPES_REPOSITORY } from '../data/recipes-repository';
 import { CookingView } from '../session/cooking-view';
 import { RecipeSessions } from '../session/recipe-sessions';
 import { StepTimer } from './step-timer';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 /** From this many characters a step gets smaller letters, so that it fits above the buttons. */
 const LONG_TEXT = 110;
 
 @Component({
   selector: 'app-cook-page',
-  imports: [Icon, LoadError, RouterLink, StepTimer],
+  imports: [Haptic, Icon, LoadError, RouterLink, StepTimer],
   templateUrl: './cook-page.html',
   styleUrl: './cook-page.scss',
 })

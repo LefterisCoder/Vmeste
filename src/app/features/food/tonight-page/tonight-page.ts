@@ -20,6 +20,7 @@ import { WEEK_PLAN_REPOSITORY } from '../data/week-plan-repository';
 import { dinnerDeck, dinnerMatches } from '../dinner-deck';
 import { recipeCard } from '../recipe-card';
 import { Picture } from '../../../shared/picture/picture';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 const DINNERS = RECIPES.filter(({ sweet }) => !sweet);
 /** How many ingredients give an idea of the dish. */
@@ -28,7 +29,7 @@ const INGREDIENTS_ON_CARD = 4;
 /** Both people swipe through the same dishes. What both want tonight is a match. */
 @Component({
   selector: 'app-tonight-page',
-  imports: [Picture, HapticButton, Icon, LoadError, OfflineNotice, RouterLink, SwipeCard],
+  imports: [Haptic, Picture, HapticButton, Icon, LoadError, OfflineNotice, RouterLink, SwipeCard],
   templateUrl: './tonight-page.html',
   styleUrl: './tonight-page.scss',
 })

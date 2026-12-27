@@ -29,6 +29,7 @@ import { groupTasks, isLate, TaskGroupId, whenToDo } from './group-tasks';
 import { TaskSheet } from './task-sheet/task-sheet';
 import { pictureForText } from '../../shared/picture/picture-for-text';
 import { Picture } from '../../shared/picture/picture';
+import { Haptic } from '../../shared/haptics/haptic';
 
 const GROUP_NAMES: Readonly<Record<TaskGroupId, TranslationKey>> = {
   today: 'day.today',
@@ -41,6 +42,7 @@ const GROUP_NAMES: Readonly<Record<TaskGroupId, TranslationKey>> = {
 @Component({
   selector: 'app-tasks-page',
   imports: [
+    Haptic,
     Picture,
     Icon,
     LoadError,
@@ -60,7 +62,10 @@ export class TasksPage {
   readonly #people = inject(People);
   readonly #today = inject(Today).date;
   readonly #reminders = inject(Reminders);
-  private readonly addButton = viewChild.required<ElementRef<HTMLButtonElement>>('addButton');
+  private readonly addButton = viewChild.required<unknown, ElementRef<HTMLButtonElement>>(
+    'addButton',
+    { read: ElementRef },
+  );
   protected readonly i18n = inject(I18n);
 
   protected readonly tasks = liveResource<readonly Task[], 'list'>({

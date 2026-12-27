@@ -2,10 +2,12 @@ import { Component, computed, effect, inject, input, signal } from '@angular/cor
 import { I18n } from '../../../core/i18n/i18n';
 import { RecipeSessions } from '../session/recipe-sessions';
 import { formatClock, isRunning, timeLeft, toggleTimer } from '../session/timer-state';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 /** The timer of one cooking step. It keeps running while other steps are on the screen. */
 @Component({
   selector: 'app-step-timer',
+  imports: [Haptic],
   template: `
     <div>
       <p class="time-up" role="alert">
@@ -15,7 +17,7 @@ import { formatClock, isRunning, timeLeft, toggleTimer } from '../session/timer-
       </p>
       <span class="clock" role="timer">{{ clock() }}</span>
     </div>
-    <button type="button" class="button" (click)="toggle()">{{ action() }}</button>
+    <button type="button" appHaptic class="button" (click)="toggle()">{{ action() }}</button>
   `,
   styleUrl: './step-timer.scss',
 })

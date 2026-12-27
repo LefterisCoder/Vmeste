@@ -10,6 +10,7 @@
         <code>{{ code }}</code>
         <button
           type="button"
+          appHaptic
           class="button button--strong"
           aria-describedby="code-note"
           (click)="copy(code)"
@@ -22,6 +23,7 @@
         </p>
         <button
           type="button"
+          appHaptic
           class="button button--strong"
           aria-describedby="code-note"
           [disabled]="creating()"
@@ -45,7 +47,7 @@
       <h3>{{ i18n.translate('setUp.shortcutTitle') }}</h3>
       @if (shortcutLink) {
         <p>{{ i18n.translate('setUp.shortcutText') }}</p>
-        <a class="button" [href]="shortcutLink" target="_blank" rel="noopener">
+        <a appHaptic class="button" [href]="shortcutLink" target="_blank" rel="noopener">
           {{ i18n.translate('setUp.getShortcut') }}
         </a>
       } @else {
@@ -70,7 +72,7 @@
     </li>
   </ol>
 
-  <button type="button" class="button close" (click)="close()">
+  <button type="button" appHaptic class="button close" (click)="close()">
     {{ i18n.translate('common.close') }}
   </button>
 </dialog>

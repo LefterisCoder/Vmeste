@@ -49,7 +49,7 @@
             </li>
           }
         </ol>
-        <button type="button" class="button button--strong finish" (click)="finish()">
+        <button type="button" appHaptic class="button button--strong finish" (click)="finish()">
           {{ i18n.translate('cook.finish') }}
         </button>
       </div>
@@ -79,6 +79,7 @@
         <div class="actions">
           <button
             type="button"
+            appHaptic
             class="button previous"
             [disabled]="index() === 0"
             (click)="goTo(index() - 1)"
@@ -86,11 +87,16 @@
             {{ i18n.translate('cook.previous') }}
           </button>
           @if (isLast()) {
-            <button type="button" class="button button--strong" (click)="finish()">
+            <button type="button" appHaptic class="button button--strong" (click)="finish()">
               {{ i18n.translate('cook.finish') }}
             </button>
           } @else {
-            <button type="button" class="button button--strong" (click)="goTo(index() + 1)">
+            <button
+              type="button"
+              appHaptic
+              class="button button--strong"
+              (click)="goTo(index() + 1)"
+            >
               {{ i18n.translate('cook.next') }}
             </button>
           }

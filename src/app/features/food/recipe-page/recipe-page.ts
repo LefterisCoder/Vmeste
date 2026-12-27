@@ -15,10 +15,11 @@ import { caloriesIn, caloriesPerPerson } from '../calories';
 import { MAX_SERVINGS, MIN_SERVINGS, scaleAmount } from '../scale-amount';
 import { hasAtHome, RecipeSessions } from '../session/recipe-sessions';
 import { Picture } from '../../../shared/picture/picture';
+import { Haptic } from '../../../shared/haptics/haptic';
 
 @Component({
   selector: 'app-recipe-page',
-  imports: [Picture, Icon, LoadError, OfflineNotice, RouterLink],
+  imports: [Haptic, Picture, Icon, LoadError, OfflineNotice, RouterLink],
   templateUrl: './recipe-page.html',
   styleUrl: './recipe-page.scss',
 })

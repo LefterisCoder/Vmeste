@@ -2,10 +2,12 @@ import { Component, computed, inject, input, resource, signal } from '@angular/c
 import { I18n } from '../../core/i18n/i18n';
 import type { TranslationKey } from '../../core/i18n/translations/en';
 import { Reminders } from '../../core/push/reminders';
+import { Haptic } from '../haptics/haptic';
 
 /** Turns all reminders on or off, for this phone only. */
 @Component({
   selector: 'app-reminders-setting',
+  imports: [Haptic],
   template: `
     <h2>{{ i18n.translate('reminders.title') }}</h2>
     <p>{{ i18n.translate(about()) }}</p>
@@ -24,6 +26,7 @@ import { Reminders } from '../../core/push/reminders';
         </p>
         <button
           type="button"
+          appHaptic
           class="button"
           [class.button--strong]="!on()"
           aria-describedby="reminders-state"

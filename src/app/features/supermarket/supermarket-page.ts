@@ -25,6 +25,7 @@ import { itemPicture } from './product-picture';
 import { SuggestionList } from './suggestion-list/suggestion-list';
 import { findProduct, Product, suggestProducts } from './products';
 import { Picture } from '../../shared/picture/picture';
+import { Haptic } from '../../shared/haptics/haptic';
 
 const AISLE_NAMES: Readonly<Record<Aisle, TranslationKey>> = {
   vegetables: 'supermarket.vegetables',
@@ -44,6 +45,7 @@ const MAX_NAME_LENGTH = 80;
 @Component({
   selector: 'app-supermarket-page',
   imports: [
+    Haptic,
     Picture,
     FormField,
     FormRoot,

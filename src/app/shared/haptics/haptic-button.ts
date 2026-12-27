@@ -1,4 +1,5 @@
 import { Component, inject, input, output } from '@angular/core';
+import { HapticSwitch } from './haptic-switch';
 import { Haptics } from './haptics';
 
 /**
@@ -8,13 +9,12 @@ import { Haptics } from './haptics';
  */
 @Component({
   selector: 'app-haptic-button',
+  imports: [HapticSwitch],
   template: `
     <button type="button" [attr.aria-label]="label()" (click)="press()">
       <ng-content />
     </button>
-    @if (haptics.needsSwitch) {
-      <input type="checkbox" switch aria-hidden="true" tabindex="-1" (click)="pressed.emit()" />
-    }
+    <app-haptic-switch (tapped)="pressed.emit()" />
   `,
   styles: `
     :host {
@@ -35,24 +35,15 @@ import { Haptics } from './haptics';
         outline-offset: -4px;
       }
     }
-
-    input {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      opacity: 0;
-    }
   `,
 })
 export class HapticButton {
-  protected readonly haptics = inject(Haptics);
+  readonly #haptics = inject(Haptics);
   readonly label = input.required<string>();
   readonly pressed = output();
 
   protected press(): void {
-    this.haptics.pulse();
+    this.#haptics.pulse();
     this.pressed.emit();
   }
 }
