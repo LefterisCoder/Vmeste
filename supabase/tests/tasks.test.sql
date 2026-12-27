@@ -79,6 +79,33 @@ update tasks set day = '2100-06-11' where id = pg_temp.task(1);
 select set_config('role', 'service_role', true);
 select is(pg_temp.due('2100-06-12 06:00Z'), '', 'nothing that is hours old');
 
+-- Every hour --------------------------------------------------------------------------------------
+select pg_temp.sign_in('a');
+delete from tasks;
+select lives_ok($$ insert into tasks (id, title, person, day, remind_at, repeat_hourly)
+  values (pg_temp.task(4), 'Bins', 'a', '2100-06-20', '20:30', true) $$, 'a reminder can repeat');
+select set_config('role', 'service_role', true);
+select is(pg_temp.due('2100-06-20 17:29Z'), '', 'nothing before the first');
+select is(pg_temp.due('2100-06-20 17:30Z'), 'a4', 'the first at half past eight');
+select is(pg_temp.due('2100-06-20 18:29Z'), '', 'then an hour of silence');
+select is(pg_temp.due('2100-06-20 18:30Z'), 'a4', 'the next one an hour later');
+select is(pg_temp.due('2100-06-20 18:31Z'), '', 'once');
+select is(pg_temp.due('2100-06-20 20:40Z'), 'a4', 'only the latest one after an interruption');
+select is(pg_temp.due('2100-06-20 21:30Z'), '', 'none after midnight in Athens');
+select is(pg_temp.due('2100-06-21 17:30Z'), '', 'and none the next day');
+select pg_temp.sign_in('a');
+update tasks set day = '2100-06-22', remind_at = '09:00' where id = pg_temp.task(4);
+select set_config('role', 'service_role', true);
+select is(pg_temp.due('2100-06-22 06:00Z'), 'a4', 'again on a new day');
+select pg_temp.sign_in('a');
+update tasks set done = true where id = pg_temp.task(4);
+select set_config('role', 'service_role', true);
+select is(pg_temp.due('2100-06-22 07:00Z'), '', 'silent once it is done');
+select pg_temp.sign_in('a');
+update tasks set done = false, remind_at = null where id = pg_temp.task(4);
+select set_config('role', 'service_role', true);
+select is(pg_temp.due('2100-06-22 08:00Z'), '', 'and without a time');
+
 select set_config('role', 'postgres', true);
 select results_eq($$ select schedule from cron.job where jobname = 'task-reminders' $$,
   $$ values ('* * * * *') $$, 'runs every minute');

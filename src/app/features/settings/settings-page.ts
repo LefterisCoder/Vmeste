@@ -6,6 +6,8 @@ import { I18n } from '../../core/i18n/i18n';
 import { Language, LANGUAGE_NAMES, LANGUAGES } from '../../core/i18n/language';
 import { People } from '../../core/people/people';
 import { Icon } from '../../shared/icon/icon';
+import { IphoneTimerSheet } from '../../shared/iphone-timer/iphone-timer-sheet';
+import { IphoneTimerShortcut } from '../../shared/iphone-timer/iphone-timer-shortcut';
 import { liveResource } from '../../shared/live-resource/live-resource';
 import { LoadError } from '../../shared/load-error/load-error';
 import { OfflineNotice } from '../../shared/offline-notice/offline-notice';
@@ -25,6 +27,7 @@ import { Haptic } from '../../shared/haptics/haptic';
     Haptic,
     FaceIdSetting,
     Icon,
+    IphoneTimerSheet,
     LoadError,
     OfflineNotice,
     PersonMark,
@@ -45,6 +48,8 @@ export class SettingsPage {
   protected readonly languages = LANGUAGES.map((id) => ({ id, name: LANGUAGE_NAMES[id] }));
   protected readonly failed = signal(false);
   protected readonly settingUp = signal(false);
+  protected readonly addingTimer = signal(false);
+  protected readonly iphoneTimer = inject(IphoneTimerShortcut);
   protected readonly account = inject(Account);
   protected readonly signingOut = signal(false);
   protected readonly signOutFailed = signal(false);

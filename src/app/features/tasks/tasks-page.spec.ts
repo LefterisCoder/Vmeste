@@ -32,6 +32,7 @@ describe('TasksPage', () => {
     person: 'both',
     day: null,
     remindAt: null,
+    repeatHourly: false,
     done: false,
     ...details,
   });
@@ -82,6 +83,7 @@ describe('TasksPage', () => {
       person: 'both',
       day: addDays(today, 1),
       remindAt: '07:30',
+      repeatHourly: false,
     });
     expect(page.element.querySelector('dialog')).toBeNull();
   });
@@ -108,7 +110,13 @@ describe('TasksPage', () => {
     await page.type('What needs doing?', 'Pay rent');
     await save();
     const { day, remindAt, person } = old;
-    expect(update).toHaveBeenLastCalledWith('Rent', { title: 'Pay rent', day, remindAt, person });
+    expect(update).toHaveBeenLastCalledWith('Rent', {
+      title: 'Pay rent',
+      day,
+      remindAt,
+      repeatHourly: false,
+      person,
+    });
     await page.click(page.button('Edit Rent'));
     await page.click(page.input('Any day'));
     await save();
@@ -116,8 +124,32 @@ describe('TasksPage', () => {
       title: 'Rent',
       day: null,
       remindAt: null,
+      repeatHourly: false,
       person,
     });
+  });
+
+  it('reminds every hour, only with a day and a time', async () => {
+    await open([task('Rent')]);
+    await page.click(page.button('Edit Rent'));
+    expect(page.text).not.toContain('Remind every hour');
+    await page.click(page.input('Tomorrow'));
+    await page.click(page.input('Remind every hour'));
+    await save();
+    expect(page.text).toContain('Choose the time of the first reminder.');
+    expect(update).not.toHaveBeenCalled();
+    await page.type('Remind at', '09:00');
+    await save();
+    const day = addDays(today, 1);
+    expect(update.mock.lastCall?.[1]).toMatchObject({ day, remindAt: '09:00', repeatHourly: true });
+
+    await open([task('Rent', { day, remindAt: '09:00', repeatHourly: true })]);
+    expect(page.text).toContain('Tomorrow · from 09:00, hourly');
+    await page.click(page.button('Edit Rent'));
+    expect(page.input('Remind every hour').checked).toBe(true);
+    await page.click(page.input('Any day'));
+    await save();
+    expect(update.mock.lastCall?.[1]).toMatchObject({ remindAt: null, repeatHourly: false });
   });
 
   it('keeps the sheet open when saving fails', async () => {

@@ -11,6 +11,10 @@ interface AppleNavigator extends Navigator {
 export class Installation {
   readonly #navigator = inject(DOCUMENT).defaultView?.navigator as AppleNavigator | undefined;
 
+  /** An iPhone or iPad, in Safari and from the Home Screen. */
+  readonly appleTouchDevice =
+    this.#navigator?.standalone !== undefined && this.#navigator.maxTouchPoints > 0;
+
   /** True in Safari on an iPhone, where the app can still be added to the Home Screen. */
   readonly possible = this.#navigator?.standalone === false && this.#navigator.maxTouchPoints > 0;
 }

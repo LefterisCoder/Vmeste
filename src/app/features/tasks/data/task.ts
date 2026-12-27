@@ -12,6 +12,8 @@ export interface Task {
   readonly day: LocalDate | null;
   /** Such as "18:00", on `day`. Each phone reminds at that time where it is. */
   readonly remindAt: string | null;
+  /** Reminds again every hour after `remindAt`, until it is done or `day` is over. */
+  readonly repeatHourly: boolean;
   readonly done: boolean;
 }
 

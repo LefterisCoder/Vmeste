@@ -90,10 +90,17 @@
         />
         <p id="task-remind-at-error" class="field-error" role="alert">
           @if (form.remindAt().touched() && form.remindAt().invalid()) {
-            {{ i18n.translate('tasks.past') }}
+            {{ i18n.translate(form.remindAt().value() ? 'tasks.past' : 'tasks.timeMissing') }}
           }
         </p>
       </div>
+      <label class="hourly">
+        <input type="checkbox" class="checkbox" [formField]="form.repeatHourly" />
+        <span>
+          {{ i18n.translate('tasks.hourly') }}
+          <span class="note">{{ i18n.translate('tasks.hourlyNote') }}</span>
+        </span>
+      </label>
     }
 
     <p class="field-error" role="alert">

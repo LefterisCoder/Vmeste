@@ -26,8 +26,14 @@ export function isLate({ day, done }: Task, today: LocalDate): boolean {
 }
 
 /** When to do it, such as "Tomorrow · 18:00", or null when any day is fine. */
-export function whenToDo(i18n: I18n, { day, remindAt }: Task, today: LocalDate): string | null {
-  return day && [dayName(i18n, day, today), remindAt].filter(Boolean).join(' · ');
+export function whenToDo(
+  i18n: I18n,
+  { day, remindAt, repeatHourly }: Task,
+  today: LocalDate,
+): string | null {
+  const time =
+    remindAt && repeatHourly ? i18n.translate('tasks.hourlyFrom', { time: remindAt }) : remindAt;
+  return day && [dayName(i18n, day, today), time].filter(Boolean).join(' · ');
 }
 
 function dayName(i18n: I18n, day: LocalDate, today: LocalDate): string {

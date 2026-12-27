@@ -4,11 +4,13 @@ import { I18n } from '../../../core/i18n/i18n';
 import { RecipeSessions } from '../session/recipe-sessions';
 import { formatClock, isRunning, timeLeft, toggleTimer } from '../session/timer-state';
 import { Haptic } from '../../../shared/haptics/haptic';
+import { IphoneTimerButton } from '../../../shared/iphone-timer/iphone-timer-button';
+import { IphoneTimerShortcut } from '../../../shared/iphone-timer/iphone-timer-shortcut';
 
 /** The timer of one cooking step. It keeps running while other steps are on the screen. */
 @Component({
   selector: 'app-step-timer',
-  imports: [Haptic],
+  imports: [Haptic, IphoneTimerButton],
   template: `
     <div>
       <p class="time-up" role="alert">
@@ -19,11 +21,15 @@ import { Haptic } from '../../../shared/haptics/haptic';
       <span class="clock" role="timer">{{ clock() }}</span>
     </div>
     <button type="button" appHaptic class="button" (click)="toggle()">{{ action() }}</button>
+    @if (iphoneTimer.supported) {
+      <app-iphone-timer-button [milliseconds]="left() || duration()" (started)="start()" />
+    }
   `,
   styleUrl: './step-timer.scss',
 })
 export class StepTimer {
   readonly #sessions = inject(RecipeSessions);
+  protected readonly iphoneTimer = inject(IphoneTimerShortcut);
   protected readonly i18n = inject(I18n);
 
   readonly recipeId = input.required<string>();
@@ -34,10 +40,10 @@ export class StepTimer {
   readonly minutes = input.required<number>();
 
   readonly #now = signal(Date.now());
-  readonly #duration = computed(() => this.minutes() * 60_000);
+  protected readonly duration = computed(() => this.minutes() * 60_000);
   readonly #session = computed(() => this.#sessions.get(this.recipeId()));
   readonly #timer = computed(
-    () => this.#session().timers[this.step()] ?? { left: this.#duration() },
+    () => this.#session().timers[this.step()] ?? { left: this.duration() },
   );
   readonly #running = computed(() => isRunning(this.#timer(), this.#now()));
   protected readonly left = computed(() => timeLeft(this.#timer(), this.#now()));
@@ -60,9 +66,16 @@ export class StepTimer {
     });
   }
 
+  /** The clock on this screen goes along with the one of the iPhone. */
+  protected start(): void {
+    if (!this.#running()) {
+      this.toggle();
+    }
+  }
+
   protected toggle(): void {
     const now = Date.now();
-    const timer = toggleTimer(this.#timer(), this.#duration(), now);
+    const timer = toggleTimer(this.#timer(), this.duration(), now);
     this.#now.set(now);
     this.#sessions.update(this.recipeId(), {
       dish: this.dish(),

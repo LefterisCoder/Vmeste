@@ -78,6 +78,11 @@
   <button type="button" appHaptic class="button button--strong" (click)="settingUp.set(true)">
     {{ i18n.translate('settings.setUp') }}
   </button>
+  @if (iphoneTimer.supported) {
+    <button type="button" appHaptic class="button" (click)="addingTimer.set(true)">
+      {{ i18n.translate('iphoneTimer.title') }}
+    </button>
+  }
 
   @if (account.required) {
     <app-face-id-setting />
@@ -113,6 +118,9 @@
   }
 </div>
 
+@if (addingTimer()) {
+  <app-iphone-timer-sheet (closed)="addingTimer.set(false)" />
+}
 @if (settingUp()) {
   <app-set-up-sheet [lastSentAt]="myLastSentAt()" (closed)="settingUp.set(false)" />
 }

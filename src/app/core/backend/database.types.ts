@@ -320,6 +320,7 @@ export type Database = {
           id: string;
           person: string;
           remind_at: string | null;
+          repeat_hourly: boolean;
           title: string;
         };
         ComputedFields: never;
@@ -330,6 +331,7 @@ export type Database = {
           id?: string;
           person?: string;
           remind_at?: string | null;
+          repeat_hourly?: boolean;
           title: string;
         };
         Update: {
@@ -339,6 +341,7 @@ export type Database = {
           id?: string;
           person?: string;
           remind_at?: string | null;
+          repeat_hourly?: boolean;
           title?: string;
         };
         Relationships: [];

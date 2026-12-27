@@ -16,7 +16,7 @@ export class SupabaseTasksRepository implements TasksRepository {
   async load(): Promise<readonly Task[]> {
     const { data } = await this.#backend.client
       .from('tasks')
-      .select('id, title, person, day, remindAt:remind_at, done')
+      .select('id, title, person, day, remindAt:remind_at, repeatHourly:repeat_hourly, done')
       .order('created_at')
       .order('id')
       .overrideTypes<{ person: TaskPerson; day: LocalDate | null }[]>()
@@ -67,6 +67,6 @@ export class SupabaseTasksRepository implements TasksRepository {
   }
 }
 
-function toRow({ title, person, day, remindAt }: TaskDetails) {
-  return { title, person, day, remind_at: remindAt };
+function toRow({ title, person, day, remindAt, repeatHourly }: TaskDetails) {
+  return { title, person, day, remind_at: remindAt, repeat_hourly: repeatHourly };
 }

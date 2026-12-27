@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 import { I18n } from '../../../core/i18n/i18n';
 import type { TimerNotice } from '../../../core/push/reminders';
 import { Haptic } from '../../../shared/haptics/haptic';
+import { keepScreenAwake } from '../../../shared/wake-lock/keep-screen-awake';
 import { RecipeSessions } from '../session/recipe-sessions';
 import { AlarmSound } from './alarm-sound';
 import { type RunningTimer, runningTimers } from './running-timers';
@@ -86,7 +87,11 @@ export class TimerAlarm {
     { equal: (a, b) => JSON.stringify(a) === JSON.stringify(b) },
   );
 
+  readonly #isWaiting = computed(() => this.#waiting().length > 0);
+
   constructor() {
+    // A phone that locks itself cannot ring.
+    keepScreenAwake(this.#isWaiting);
     effect((onCleanup) => {
       const next = this.#waiting().at(0);
       if (next) {

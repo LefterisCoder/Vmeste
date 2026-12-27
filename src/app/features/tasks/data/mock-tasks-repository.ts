@@ -14,7 +14,11 @@ export class MockTasksRepository implements TasksRepository {
   readonly #ready = mockLatency();
   readonly #today = inject(Today).date();
   #tasks: readonly Task[] = [
-    this.#sample('Pay the electricity', { day: this.#today, remindAt: '18:00' }),
+    this.#sample('Pay the electricity', {
+      day: this.#today,
+      remindAt: '18:00',
+      repeatHourly: true,
+    }),
     this.#sample('Call the plumber', { person: 'a', day: addDays(this.#today, -1) }),
     this.#sample('Take out the recycling', { person: 'b', day: addDays(this.#today, 1) }),
     this.#sample('Fix the lamp in the hall', {}),
@@ -61,6 +65,7 @@ export class MockTasksRepository implements TasksRepository {
       person: 'both',
       day: null,
       remindAt: null,
+      repeatHourly: false,
       done: false,
       ...details,
     };

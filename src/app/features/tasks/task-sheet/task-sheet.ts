@@ -28,6 +28,7 @@ interface TaskForm {
   /** Only for the choice "other". */
   readonly day: string;
   readonly remindAt: string;
+  readonly repeatHourly: boolean;
 }
 
 const MAX_TITLE_LENGTH = 120;
@@ -61,7 +62,13 @@ export class TaskSheet {
   });
 
   readonly #model = linkedSignal<TaskForm>(() => {
-    const { title = '', person = 'both', day = null, remindAt = null } = this.task() ?? {};
+    const {
+      title = '',
+      person = 'both',
+      day = null,
+      remindAt = null,
+      repeatHourly = false,
+    } = this.task() ?? {};
     const choice = this.#choiceOf(day);
     return {
       title,
@@ -69,6 +76,7 @@ export class TaskSheet {
       choice,
       day: choice === 'other' ? (day ?? '') : '',
       remindAt: remindAt ?? '',
+      repeatHourly,
     };
   });
   protected readonly form = form(
@@ -82,6 +90,9 @@ export class TaskSheet {
       // Nobody can be reminded in the past. An old reminder may stay as it was.
       validate(path.remindAt, () => {
         const { day, remindAt } = this.#details(this.#model());
+        if (day && !remindAt && this.#model().repeatHourly) {
+          return { kind: 'required' };
+        }
         const task = this.task();
         const same = task?.day === day && task.remindAt === remindAt;
         return day && remindAt && !same && Date.parse(`${day}T${remindAt}`) <= Date.now()
@@ -135,7 +146,7 @@ export class TaskSheet {
     this.sheet().close();
   }
 
-  #details({ title, person, choice, day, remindAt }: TaskForm): TaskDetails {
+  #details({ title, person, choice, day, remindAt, repeatHourly }: TaskForm): TaskDetails {
     const days: Readonly<Record<DayChoice, LocalDate | null>> = {
       none: null,
       today: this.#today(),
@@ -143,12 +154,14 @@ export class TaskSheet {
       other: day ? (day as LocalDate) : null,
     };
     const chosen = days[choice];
+    // Some browsers add seconds.
+    const time = chosen && remindAt ? remindAt.slice(0, 5) : null;
     return {
       title: title.trim(),
       person,
       day: chosen,
-      // Some browsers add seconds.
-      remindAt: chosen && remindAt ? remindAt.slice(0, 5) : null,
+      remindAt: time,
+      repeatHourly: time !== null && repeatHourly,
     };
   }
 

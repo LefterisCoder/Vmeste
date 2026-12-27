@@ -53,6 +53,7 @@ describe('TodayPage', () => {
     person: 'both',
     day,
     remindAt: null,
+    repeatHourly: false,
     done,
   });
   const link = (page: PageDriver, path: string) =>

@@ -11,6 +11,7 @@ describe('SupabaseTasksRepository', () => {
     person: 'a',
     day: '2026-12-30' as LocalDate,
     remindAt: '18:00',
+    repeatHourly: true,
   };
 
   beforeEach(() => localStorage.clear());
@@ -44,6 +45,7 @@ describe('SupabaseTasksRepository', () => {
       person: 'a',
       day: '2026-12-30',
       remind_at: '18:00',
+      repeat_hourly: true,
     });
     expect(requests[1].body).toMatchObject({ day: null, remind_at: null });
     expect(listener).toHaveBeenCalledTimes(2);
